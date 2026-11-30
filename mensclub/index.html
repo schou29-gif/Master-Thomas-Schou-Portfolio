@@ -406,7 +406,10 @@
 .lookup .demo-select .input { width: 100%; margin-top: 4px; }
 .demo-purchase { display: flex; align-items: end; flex-wrap: wrap; gap: 10px; margin-top: 12px; }
 .demo-purchase .field { margin: 0; }
-#lookup-first, #nav-personale, .hicon.staffbtn { display: none !important; }
+#lookup-first, .hicon.staffbtn { display: none !important; }
+#nav-personale { display:inline-block; text-decoration:underline; padding:8px 2px; }
+#slogin-row label { display:block; width:min(100%,340px); }
+#demo-staff-picker { width:100%; margin-top:6px; }
 </style>
 </head>
 <body>
@@ -674,7 +677,8 @@
 
   <section class="slogin wrap" id="staff-login">
     <div class="eyebrow">Personale-login</div>
-    <h2>Hvem er du?</h2>
+    <h2>Vælg medarbejder</h2>
+    <p class="muted">Offentlig demo. Brug PIN 1234 og kun fiktive kunder. Køb gemmes i denne browser.</p>
     <div class="slogin-row" id="slogin-row"></div>
     <form id="slogin-form" class="slogin-form" autocomplete="off" hidden>
       <div class="slogin-who" id="slogin-who"></div>
@@ -805,7 +809,7 @@
     </div>
     <div class="bottom">
       <span>© 2026 Supermen.dk · CVR 29780285</span>
-      <span><a href="https://www.facebook.com/supermendk/">Facebook</a> · <a href="https://www.instagram.com/MEN_horsens/">Instagram</a> · <a href="#personale" id="nav-personale">Personale</a></span>
+      <span><a href="https://www.facebook.com/supermendk/">Facebook</a> · <a href="https://www.instagram.com/MEN_horsens/">Instagram</a> · <a href="#personale" id="nav-personale">Medarbejderlogin</a></span>
     </div>
   </div>
 </footer>
@@ -817,7 +821,7 @@
     <div class="field"><label for="m-name">Navn</label><input class="input" id="m-name" required></div>
     <div class="field"><label for="m-phone">Telefonnummer</label><input class="input" id="m-phone" type="tel" inputmode="numeric" pattern="[0-9 ]*" required></div>
     <div class="field"><label for="m-email">E-mail (valgfri)</label><input class="input" id="m-email" type="email"></div>
-    <div class="field"><label for="m-pin" id="m-pin-lbl">Kundens kode (valgfri, 4 cifre)</label><input class="input" id="m-pin" type="password" inputmode="numeric" pattern="[0-9]*" autocomplete="off" maxlength="4" placeholder="Kunden kan også selv vælge den første gang"></div>
+    <div class="field" hidden><label for="m-pin" id="m-pin-lbl">Kundens kode (valgfri, 4 cifre)</label><input class="input" id="m-pin" type="password" inputmode="numeric" pattern="[0-9]*" autocomplete="off" maxlength="4" placeholder="Kunden kan også selv vælge den første gang"></div>
     <label id="m-reset-wrap" hidden><input type="checkbox" id="m-reset"> Nulstil PIN og lav ny engangskode (lad ny PIN stå tom)</label>
     <div class="field"><label>Størrelser (valgfri)</label><div class="sizes-grid" id="m-sizes"></div></div>
     <div class="err" id="m-err"></div>
@@ -880,7 +884,7 @@ const demoApi = (() => {
     const totalKr = index * 500;
     const history = [{ t: joined, type: 'join' }];
     if (index) history.push({ t: joined, type: 'purchase', amount: totalKr, clicks: index });
-    const member = { number, phone, name, email: '', joined, clicks: index % 5, totalKr, history, sizes: {}, coupons: [] };
+    const member = { number, phone, name, email: '', joined, hasPin:true, clicks: index % 5, totalKr, history, sizes: {}, coupons: [] };
     for (let count = 0; count < Math.floor(index / 5); count++) addCoupon(member, joined);
     return [phone, member];
   }));
@@ -892,7 +896,29 @@ const demoApi = (() => {
     document.getElementById('lookup-err').textContent = '';
     if (picker.value) document.getElementById('lookup-pin').focus();
   });
-  let member;
+  const storageKey = 'men-mensclub-demo-members-v1';
+  const team = ['Klaus', 'Henrik', 'Silas', 'Jesper'].map(name => ({ id:name.toLowerCase(), name, access:'write', role:'Medarbejder', hasPin:true }));
+  let staff, memberId;
+  function loadMembers() {
+    try {
+      const entries = JSON.parse(localStorage.getItem(storageKey) || 'null');
+      if (Array.isArray(entries)) for (const [phone, item] of entries) {
+        if (/^000[0-9]{5}$/.test(phone) && item?.phone === phone && Array.isArray(item.history) && Array.isArray(item.coupons)) customers.set(phone, item);
+      }
+    } catch {}
+  }
+  function persist() {
+    try { localStorage.setItem(storageKey, JSON.stringify([...customers])); } catch {}
+  }
+  function updatePicker() {
+    const selected = picker.value;
+    picker.length = 1;
+    for (const [phone, item] of customers) picker.add(new Option(item.name + ' · ' + phone, phone));
+    picker.value = selected;
+  }
+  loadMembers();
+  updatePicker();
+  window.addEventListener('storage', event => { if (event.key === storageKey) { loadMembers(); updatePicker(); } });
 
   function addCoupon(account, time) {
     const code = `DEMO-${account.number}-${account.coupons.length + 1}`;
@@ -904,53 +930,109 @@ const demoApi = (() => {
     throw Object.assign(new Error(message), { status });
   }
 
+  function log(account, entry) { account.history.push({ t:Date.now(), by:staff?.name, ...entry }); }
+  function points(account, n, rewards) {
+    const total = account.clicks + n;
+    if (total < 0) fail(400, 'Kunden har ingen klip at fjerne.');
+    account.clicks = total % 5;
+    for (let i = 0; i < Math.floor(total / 5); i++) {
+      addCoupon(account, Date.now());
+      rewards.push(account.coupons.at(-1).code);
+    }
+  }
+  function useCoupon(account, code, used) {
+    const coupon = account.coupons.find(item => item.code === code);
+    if (!coupon || coupon.used === used) fail(400, 'Kuponen kan ikke bruges til denne handling.');
+    coupon.used = used;
+    coupon.usedAt = used ? Date.now() : null;
+    log(account, {type:used ? 'redeem' : 'unredeem', code});
+  }
+  function purchase(account, ore, code, rewards) {
+    if (!Number.isSafeInteger(ore) || ore < 1 || ore > 10000000) fail(400, 'Indtast et beløb mellem 0,01 og 100.000 kr.');
+    if (code) useCoupon(account, code, true);
+    const earned = code ? 0 : Math.floor(ore / 50000);
+    account.totalKr = (Math.round(account.totalKr * 100) + ore) / 100;
+    log(account, {type:'purchase', amount:ore / 100, clicks:earned, coupon:code});
+    points(account, earned, rewards);
+    return earned;
+  }
   return async (path, data) => {
-    switch (path) {
-      case 'team':
-        return { team: [] };
-      case 'staff':
-        fail(401, 'Personalevisningen er lukket i demoen.');
-        break;
-      case 'member/login': {
-        const account = customers.get(data.id);
-        if (!account || data.pin !== pin) fail(401, 'Kontrollér testtelefonnummeret og PIN-koden.');
-        member = structuredClone(account);
-        return { ok: true };
-      }
-      case 'member/logout':
-        member = undefined;
-        return { ok: true };
+    loadMembers();
+    if (path === 'team' && !data) return {team};
+    if (path === 'staff/login') {
+      const person = team.find(item => item.id === data.id);
+      if (!person || data.pin !== pin) fail(401, 'Vælg medarbejder og brug demo-PIN 1234.');
+      staff = person;
+      return {ok:true};
     }
-
+    if (path === 'staff/logout') { staff = undefined; return {ok:true}; }
+    if (path === 'staff') {
+      if (!staff) fail(401, 'Log ind som medarbejder.');
+      return {staff, members:structuredClone([...customers.values()])};
+    }
+    if (path === 'members' || path.startsWith('members/')) {
+      if (!staff) fail(401, 'Log ind som medarbejder.');
+      const id = path.split('/')[1] || data.phone;
+      if (!/^000[0-9]{5}$/.test(id)) fail(400, 'Brug kun et fiktivt testnummer, der starter med 000.');
+      let account = customers.get(id);
+      const rewards = [];
+      if (data.action === 'profile') {
+        if (!data.name) fail(400, 'Skriv testkundens navn.');
+        if (data.email && !/@example\.(com|org|net)$/i.test(data.email)) fail(400, 'Brug kun en fiktiv e-mail på example.com, eller lad feltet være tomt.');
+        if (path === 'members' && account) fail(400, 'Testnummeret er allerede i brug.');
+        if (!account) {
+          account = {number:Math.max(0, ...[...customers.values()].map(item => item.number)) + 1, phone:id, clicks:0, totalKr:0, history:[], sizes:{}, coupons:[], joined:Date.now(), hasPin:true};
+          customers.set(id, account);
+          log(account, {type:'join'});
+        }
+        Object.assign(account, {name:data.name, email:data.email || '', sizes:data.sizes || {}, hasPin:true});
+        updatePicker();
+      } else {
+        if (!account) fail(404, 'Testkunden findes ikke.');
+        const before = {clicks:account.clicks, totalKr:account.totalKr, coupons:structuredClone(account.coupons)};
+        if (data.action === 'purchase') purchase(account, data.amountOre, data.coupon, rewards);
+        else if (data.action === 'click') {
+          if (![1,-1].includes(data.delta)) fail(400, 'Ugyldigt antal klip.');
+          log(account, {type:'click', clicks:data.delta});
+          points(account, data.delta, rewards);
+        } else if (data.action === 'redeem' || data.action === 'unredeem') useCoupon(account, data.code, data.action === 'redeem');
+        else if (data.action === 'undo') {
+          if (!account.undo || account.undo.id !== data.undoId) fail(400, 'Handlingen kan ikke fortrydes.');
+          Object.assign(account, account.undo.before);
+          log(account, {type:'undo', what:account.undo.what});
+          delete account.undo;
+        } else fail(404, 'Handlingen er ikke tilgængelig i demoen.');
+        if (data.action !== 'undo') account.undo = {id:crypto.randomUUID(), what:data.action === 'purchase' ? 'Køb' : 'Rettelse', before};
+      }
+      persist();
+      return {member:structuredClone(account), rewards};
+    }
+    if (path === 'member/login') {
+      if (!customers.has(data.id) || data.pin !== pin) fail(401, 'Kontrollér testtelefonnummeret og PIN-koden.');
+      memberId = data.id;
+      return {ok:true};
+    }
+    if (path === 'member/logout') { memberId = undefined; return {ok:true}; }
+    const member = customers.get(memberId);
     if (!member) fail(401, 'Log ind for at fortsætte.');
-    const time = Date.now();
-    switch (path) {
-      case 'member':
-        return { member: structuredClone(member) };
-      case 'member/profile':
-        member.name = data.name.trim();
-        member.email = data.email.trim();
-        member.history.push({ t: time, type: 'profile' });
-        return { member: structuredClone(member) };
-      case 'member/sizes':
-        member.sizes = { ...data.sizes };
-        member.history.push({ t: time, type: 'sizes' });
-        return { member: structuredClone(member) };
-      case 'member/demo-purchase': {
-        const ore = Math.round(data.amount * 100);
-        if (!Number.isFinite(ore) || ore < 1 || ore > 99_999_900) fail(400, 'Indtast et gyldigt demobeløb.');
-        const earned = Math.floor(ore / 50_000);
-        const clicks = member.clicks + earned;
-        const coupons = Math.floor(clicks / 5);
-        member.totalKr = (Math.round(member.totalKr * 100) + ore) / 100;
-        member.clicks = clicks % 5;
-        member.history.push({ t: time, type: 'purchase', amount: ore / 100, clicks: earned });
-        for (let count = 0; count < coupons; count++) addCoupon(member, time);
-        return { result: `Demokøbet gav ${earned} klip og ${coupons} ${coupons === 1 ? 'kupon' : 'kuponer'}.` };
-      }
-      default:
-        fail(404, 'Handlingen er ikke tilgængelig i demoen.');
+    const view = () => { const {undo, ...data} = member; return {member:structuredClone(data)}; };
+    if (path === 'member') return view();
+    if (path === 'member/profile') {
+      const email = data.email.trim();
+      if (email && !/@example\.(com|org|net)$/i.test(email)) fail(400, 'Brug kun en fiktiv e-mail på example.com, eller lad feltet være tomt.');
+      member.name = data.name.trim();
+      member.email = email; log(member,{type:'profile'}); persist(); updatePicker(); return view();
     }
+    if (path === 'member/sizes') { member.sizes = {...data.sizes}; log(member,{type:'sizes'}); persist(); return view(); }
+    if (path === 'member/demo-purchase') {
+      const rewards = [];
+      const earned = purchase(member, Math.round(data.amount * 100), '', rewards);
+      delete member.undo;
+      persist();
+      return {result:'Demokøbet gav ' + earned + ' klip og ' + rewards.length + ' ' + (rewards.length === 1 ? 'kupon.' : 'kuponer.')};
+    }
+    if (path === 'member/pin') fail(400, 'Alle testkunder bruger demo-PIN 1234.');
+    fail(404, 'Handlingen er ikke tilgængelig i demoen.');
   };
 })();
 
@@ -1070,7 +1152,8 @@ const demoApi = (() => {
   const isPin = s => /^\d{4}$/.test(s);
   function renderTeam(){
     $('who-row').innerHTML = cashier ? `<span class="who-btn on"><span class="avatar">${av(cashier)}</span>${esc(cashier)}</span>` : '';
-    $('slogin-row').innerHTML = team.map((t, i) => `<button type="button" data-login="${i}"><div class="avatar">${av(t.name)}</div>${esc(t.name)}<small>${t.hasPin ? esc(t.role || '') : 'Vælg PIN første gang'}</small></button>`).join('');
+    const picker = $('demo-staff-picker');
+    if (!picker && team.every(person => person.id)) $('slogin-row').innerHTML = '<label>Medarbejder<select class="input" id="demo-staff-picker"><option value="">Vælg medarbejder</option>' + team.map(person => '<option value="' + esc(person.id) + '">' + esc(person.name) + '</option>').join('') + '</select></label>';
   }
   function staffLoggedIn(){ return !!staff; }
 
@@ -1146,7 +1229,7 @@ const demoApi = (() => {
   }
   function route(){
     markStaffDevice();
-    const v = 'medlem';
+    const v = location.hash === '#personale' ? 'personale' : 'medlem';
     $('view-medlem').hidden = v !== 'medlem';
     $('view-personale').hidden = v !== 'personale';
     $('nav-medlem').classList.toggle('on', v === 'medlem');
@@ -1156,7 +1239,8 @@ const demoApi = (() => {
     render();
     if (v === 'personale') setTimeout(() => $('s-search').focus(), 50);
   }
-  window.addEventListener('hashchange', route);
+  window.addEventListener('hashchange', () => { route(); void refresh(); });
+  window.addEventListener('storage', event => { if (event.key === 'men-mensclub-demo-members-v1') void refresh(); });
 
   /* ---------- Rendering ---------- */
   function render(){ renderMember(); renderStaff(); }
@@ -1373,7 +1457,7 @@ const demoApi = (() => {
     $('m-sizes').innerHTML = sizesSelectHTML('ms', m ? m.sizes : null);
     $('m-pin').value = '';
     $('m-reset').checked = false;
-    $('m-reset-wrap').hidden = !m;
+    $('m-reset-wrap').hidden = true;
     $('m-pin-lbl').textContent = m ? (m.hasPin ? 'Ny kode til kunden (lad stå tomt for at beholde)' : 'Kundens kode (valgfri, 4 cifre)') : 'Kundens kode (valgfri, 4 cifre)';
     $('m-err').textContent = '';
     $('m-bg').classList.add('open');
@@ -1480,10 +1564,9 @@ const demoApi = (() => {
   $('burger').onclick = () => { const o = $('mainnav').classList.toggle('open'); $('burger').setAttribute('aria-expanded', o); };
 
   let staffLoginId = null;
-  $('slogin-row').addEventListener('click', e => {
-    const button = e.target.closest('[data-login]');
-    if (!button) return;
-    const person = team[Number(button.dataset.login)];
+  $('slogin-row').addEventListener('change', e => {
+    if (e.target.id !== 'demo-staff-picker') return;
+    const person = team.find(person => person.id === e.target.value);
     if (!person) return;
     staffLoginId = person.id;
     $('slogin-row').hidden = true;
@@ -1499,6 +1582,7 @@ const demoApi = (() => {
   });
   $('slogin-back').onclick = () => {
     staffLoginId = null;
+    $('demo-staff-picker').value = '';
     $('slogin-form').hidden = true;
     $('slogin-row').hidden = false;
   };

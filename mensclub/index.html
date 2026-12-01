@@ -669,6 +669,7 @@
         <h1>Registrér klip</h1>
       </div>
       <div style="display:flex;gap:10px;flex-wrap:wrap">
+        <a class="btn small" id="staff-crm-link" href="https://mensclub-production.up.railway.app/mensclub/#personale" style="border-color:#fff;text-decoration:none">Åbn CRM</a>
         <button class="btn ghost small" id="btn-new" type="button" style="border-color:#fff">+ Ny kunde</button>
         <a class="btn small" href="#medlem" style="border-color:#fff;text-decoration:none">← Til kundesiden</a>
       </div>
@@ -676,7 +677,7 @@
   </div>
 
   <section class="slogin wrap" id="staff-login">
-    <div class="eyebrow">Personale-login</div>
+    <div class="eyebrow">Demo-login</div>
     <h2>Vælg medarbejder</h2>
     <p class="muted">Offentlig demo. Brug PIN 1234 og kun fiktive kunder. Køb gemmes i denne browser.</p>
     <div class="slogin-row" id="slogin-row"></div>
@@ -1237,7 +1238,6 @@ const demoApi = (() => {
     document.querySelectorAll('.staffbtn').forEach(b => b.classList.toggle('on', v === 'personale'));
     window.scrollTo(0, 0);
     render();
-    if (v === 'personale') setTimeout(() => $('s-search').focus(), 50);
   }
   window.addEventListener('hashchange', () => { route(); void refresh(); });
   window.addEventListener('storage', event => { if (event.key === 'men-mensclub-demo-members-v1') void refresh(); });

@@ -413,6 +413,54 @@
     .proj-all{display:block;margin:20px auto 0;font:700 15px var(--sans);padding:14px 22px;border-radius:999px;border:1.5px solid var(--ink);background:transparent;color:var(--ink);cursor:pointer}
   }
   .proj-all{display:none}
+
+  /* KONSULENT */
+  #konsulent{background:var(--paper-2);scroll-margin-top:64px}
+  .k-intro{display:grid;grid-template-columns:240px 1fr;gap:32px;margin:-24px 0 48px}
+  .k-intro p{font-size:19px;line-height:1.55;color:var(--ink-2);max-width:760px}
+  .k-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+  .k-card{background:#fff;border:1px solid var(--line);border-radius:20px;padding:28px 26px;display:flex;flex-direction:column;transition:transform .3s, box-shadow .3s}
+  .k-card:hover{transform:translateY(-4px);box-shadow:0 22px 44px -26px rgba(21,24,29,.4)}
+  .k-card h4{font-family:var(--serif);font-weight:400;font-size:28px;line-height:1.08;margin:0 0 12px}
+  .k-card p{font-size:15px;color:var(--ink-2);flex:1}
+  .k-card .val-proof{margin-top:16px}
+  .k-price{margin-top:18px;display:flex;align-items:baseline;gap:6px;font-family:var(--serif);font-size:34px;line-height:1;color:var(--ink)}
+  .k-price small{font-family:var(--sans);font-size:13px;font-weight:600;color:var(--ink-2)}
+  .k-card.offer{background:var(--paper);border:1.5px solid var(--ink-2)}
+  .k-tag{display:inline-block;align-self:flex-start;font-size:11px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;background:var(--paper-2);color:var(--ink-2);padding:4px 10px;border-radius:999px;margin-bottom:14px}
+  #konsulent .plan{background:#fff;color:var(--ink);border:1px solid var(--line)}
+  #konsulent .plan h3 em{color:var(--accent)}
+  #konsulent .step{border-top-color:var(--line)}
+  #konsulent .step-k{color:var(--ink-2)}
+  #konsulent .step p{opacity:1;color:var(--ink-2)}
+  #konsulent .k-cta .btn-primary,.c-form button.btn-primary{background:var(--ink)}
+  #konsulent .k-cta .btn-primary:hover,.c-form button.btn-primary:hover{background:var(--deep)}
+  .k-note{margin-top:18px;font-size:13px;color:var(--ink-2)}
+  .k-cta{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:20px;margin-top:28px}
+  .k-cta p{font-size:15px;opacity:.85;max-width:560px}
+  .hero-note{margin-top:22px;font-size:15px;color:var(--ink-2)}
+  .hero-note a{color:var(--accent);font-weight:700;text-decoration:none;border-bottom:1.5px solid currentColor}
+  @media (max-width:980px){.k-grid{grid-template-columns:1fr 1fr}}
+  @media (max-width:760px){.k-intro{grid-template-columns:1fr}.k-grid{grid-template-columns:1fr}}
+
+  /* KONTAKTFORMULAR */
+  .c-form{margin-top:56px;background:#fff;color:var(--ink);border-radius:24px;padding:36px;display:grid;grid-template-columns:1fr 1fr;gap:18px 20px}
+  .c-form h3{grid-column:1/-1;font-family:var(--serif);font-weight:400;font-size:clamp(30px,3.6vw,42px);line-height:1}
+  .c-form h3 em{color:var(--accent)}
+  .c-form label{display:flex;flex-direction:column;gap:6px;font-size:12px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--ink-2)}
+  .c-form label.full{grid-column:1/-1}
+  .c-form input,.c-form select,.c-form textarea{font:500 16px var(--sans);color:var(--ink);background:var(--paper);border:1.5px solid var(--line);border-radius:12px;padding:13px 14px;letter-spacing:0;text-transform:none;width:100%}
+  .c-form textarea{min-height:140px;resize:vertical}
+  .c-form input:focus,.c-form select:focus,.c-form textarea:focus{outline:none;border-color:var(--accent);background:#fff}
+  .c-form .hp{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}
+  .c-form .f-foot{grid-column:1/-1;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:16px}
+  .c-form .f-foot small{font-size:13px;color:var(--ink-2);max-width:480px}
+  .c-form button{border:none;cursor:pointer;font-family:var(--sans)}
+  .c-form button[disabled]{opacity:.6;cursor:wait}
+  .f-status{grid-column:1/-1;font-weight:700;font-size:15px}
+  .f-status.ok{color:#1E7A46}
+  .f-status.err{color:var(--accent)}
+  @media (max-width:760px){.c-form{grid-template-columns:1fr;padding:26px 20px}}
 </style>
   <script defer src="/analytics.js"></script>
 </head>
@@ -429,6 +477,7 @@
       <li><a href="#anbefaling">Anbefaling</a></li>
       <li><a href="#kompetencer">Kompetencer</a></li>
       <li><a href="#om-mig">Om mig</a></li>
+      <li><a href="#konsulent">Konsulent</a></li>
       <li class="lang-li"><a href="en/" class="lang" hreflang="en" lang="en" title="Read this page in English">EN</a></li>
       <li><a href="#kontakt" class="nav-cta">Kontakt mig</a></li>
     </ul>
@@ -447,6 +496,7 @@
           <a href="#kontakt" class="btn btn-primary">Lad os tage en snak →</a>
           <a href="#erfaring" class="btn btn-ghost">Se min erfaring</a>
         </div>
+        <p class="hero-note">Har din virksomhed brug for hjælp på projektbasis? <a href="#konsulent">Se mine konsulentydelser →</a></p>
       </div>
       <div class="hero-meta">
         <img class="portrait" src="images/portraet.jpg" alt="Portræt af Thomas Hansen">
@@ -1086,6 +1136,68 @@
   </div>
 </section>
 
+<section class="block" id="konsulent">
+  <div class="wrap">
+    <div class="sec-head reveal"><div class="idx">09 — Konsulent</div><h2>Hjælp på<br><em>projektbasis</em>.</h2></div>
+    <div class="k-intro reveal">
+      <div></div>
+      <p>Jeg tager også udvalgte opgaver som freelancekonsulent for virksomheder, der har brug for orden i produktdata, en webshop der sælger mere, eller AI-værktøjer, der sparer tid. Du får erfaringen fra masterdata, PIM og e-handel uden et stort bureau imellem.</p>
+    </div>
+    <div class="k-grid reveal">
+      <div class="k-card">
+        <h4>Masterdata-oprydning &amp; governance</h4>
+        <p>Rodede produktdata bliver struktureret i ensartede felter, dubletter og fejl ryddes op, og I får standarder og workflows, så data bliver ved med at være korrekte.</p>
+        <div class="val-proof">Se: <a class="plink" href="#p-governance">25.000 produkter hos Plast-Line</a></div>
+        <div class="k-price">950 kr.<small>/ time</small></div>
+      </div>
+      <div class="k-card">
+        <h4>PIM &amp; klar til nyt ERP</h4>
+        <p>Datamapping, test og validering, når data skal flyttes til et PIM eller et nyt ERP. Jeg sørger for, at de kritiske data er rene, før migreringen, og oplærer brugerne bagefter.</p>
+        <div class="val-proof">Se: <a class="plink" href="#p-pim">Fra ERP til Struct PIM</a> · <a class="plink" href="#p-setup">4 systemer til 1</a></div>
+        <div class="k-price">950 kr.<small>/ time</small></div>
+      </div>
+      <div class="k-card">
+        <h4>Webshop-vækst &amp; CRO</h4>
+        <p>Bedre produktdata, filtre og søgning, konverteringsoptimering og marketing automation til B2B- og B2C-webshops, der skal sælge mere.</p>
+        <div class="val-proof">Se: <a class="plink" href="#p-webshop">Fra 15 til 120 mio. kr.</a> · <a class="plink" href="#p-automation">Marketing automation</a></div>
+        <div class="k-price">950 kr.<small>/ time</small></div>
+      </div>
+      <div class="k-card">
+        <h4>AI-værktøjer &amp; automatisering</h4>
+        <p>Små, skræddersyede værktøjer bygget med AI: kundeklubber, tilmeldingsflows, dataoprydning og automatisering af tunge, manuelle opgaver.</p>
+        <div class="val-proof">Se: <a class="plink" href="#p-supermen">Kundeklub til Supermen.dk</a></div>
+        <div class="k-price">750 kr.<small>/ time</small></div>
+      </div>
+      <div class="k-card">
+        <h4>Dashboards &amp; KPI'er</h4>
+        <p>Overblik over salg og datakvalitet i Power BI eller Klipfolio, så I kan prioritere ud fra fakta i stedet for mavefornemmelse.</p>
+        <div class="val-proof">Se: <a class="plink" href="#p-dashboards">Rapportering og dashboards</a></div>
+        <div class="k-price">850 kr.<small>/ time</small></div>
+      </div>
+      <div class="k-card offer">
+        <span class="k-tag">Godt sted at starte</span>
+        <h4>Datatjek</h4>
+        <p>Jeg gennemgår jeres produktdata og systemer og giver jer en prioriteret handlingsplan: hvad halter, hvad koster det, og hvad skal rettes først. 8 timer til fast pris.</p>
+        <div class="k-price">7.600 kr.<small>fast pris</small></div>
+      </div>
+    </div>
+    <p class="k-note reveal">Alle priser er ekskl. moms. Den første snak på 30 minutter er altid gratis og uforpligtende.</p>
+
+    <div class="plan reveal">
+      <h3>Sådan <em>arbejder</em> vi sammen</h3>
+      <div class="plan-steps">
+        <div class="step"><div class="step-k">Trin 1</div><h5>Gratis snak</h5><p>30 minutter, hvor vi taler om jeres udfordring, og jeg vurderer ærligt, om jeg er den rette til opgaven.</p></div>
+        <div class="step"><div class="step-k">Trin 2</div><h5>Plan &amp; tilbud</h5><p>I får et konkret forslag med omfang, tidsplan og et timeestimat, så der ikke kommer overraskelser på fakturaen.</p></div>
+        <div class="step"><div class="step-k">Trin 3</div><h5>Levering &amp; overdragelse</h5><p>Jeg løser opgaven, dokumenterer den og træner jeres folk, så I selv kan holde fast i resultatet bagefter.</p></div>
+      </div>
+      <div class="k-cta">
+        <p>Fortæl kort, hvad I står med, så vender jeg tilbage inden for én arbejdsdag.</p>
+        <a href="#kontakt" class="btn btn-primary" data-emne="Konsulentopgave">Book en gratis snak →</a>
+      </div>
+    </div>
+  </div>
+</section>
+
 <section class="contact" id="kontakt">
   <div class="wrap">
     <div class="eyebrow" style="color:#fff">Kontakt</div>
@@ -1098,6 +1210,27 @@
         <div class="c-item"><div><small>Lokation</small><span class="v">Horsens, Danmark</span></div></div>
       </div>
     </div>
+    <form class="c-form reveal" id="kontaktform" novalidate>
+      <h3>Skriv til mig <em>her</em></h3>
+      <label>Navn *<input type="text" name="navn" autocomplete="name" required></label>
+      <label>E-mail *<input type="email" name="email" autocomplete="email" required></label>
+      <label>Telefon<input type="tel" name="telefon" autocomplete="tel"></label>
+      <label>Virksomhed<input type="text" name="virksomhed" autocomplete="organization"></label>
+      <label class="full">Hvad drejer det sig om?
+        <select name="emne" id="f-emne">
+          <option value="Konsulentopgave">Konsulentopgave</option>
+          <option value="Job / stilling">Job / stilling</option>
+          <option value="Andet">Andet</option>
+        </select>
+      </label>
+      <label class="full">Besked *<textarea name="besked" required placeholder="Fortæl kort, hvad du har brug for hjælp til …"></textarea></label>
+      <div class="hp" aria-hidden="true"><label>Lad dette felt være tomt<input type="text" name="_honey" tabindex="-1" autocomplete="off"></label></div>
+      <div class="f-foot">
+        <small>Jeg bruger kun dine oplysninger til at svare dig og deler dem ikke med andre.</small>
+        <button type="submit" class="btn btn-primary">Send besked →</button>
+      </div>
+      <div class="f-status" role="status" aria-live="polite"></div>
+    </form>
   </div>
 </section>
 
@@ -1155,6 +1288,30 @@
   pa.addEventListener('click',showAll);
   document.querySelectorAll('.filters button').forEach(b=>b.addEventListener('click',showAll));
   document.querySelectorAll('a.plink').forEach(a=>a.addEventListener('click',()=>{if(document.getElementById(a.getAttribute('href').slice(1))?.classList.contains('proj'))showAll();},true));
+  // Kontaktformular (sendes via FormSubmit til schou29@gmail.com)
+  (function(){
+    const f=document.getElementById('kontaktform'); if(!f) return;
+    const st=f.querySelector('.f-status'), btn=f.querySelector('button[type=submit]'), emne=document.getElementById('f-emne');
+    document.querySelectorAll('a[data-emne]').forEach(a=>a.addEventListener('click',()=>{emne.value=a.dataset.emne;}));
+    f.addEventListener('submit', async e=>{
+      e.preventDefault();
+      st.className='f-status';
+      if(!f.checkValidity()){ st.classList.add('err'); st.textContent='Udfyld venligst navn, en gyldig e-mail og en besked.'; f.reportValidity(); return; }
+      const d=Object.fromEntries(new FormData(f));
+      if(d._honey) return;
+      d._subject='Ny besked fra hjemmesiden: '+d.emne+' – '+d.navn;
+      d._replyto=d.email; d._template='table';
+      btn.disabled=true; btn.textContent='Sender …';
+      try{
+        const r=await fetch('https://formsubmit.co/ajax/schou29@gmail.com',{method:'POST',headers:{'Content-Type':'application/json','Accept':'application/json'},body:JSON.stringify(d)});
+        const j=await r.json().catch(()=>({}));
+        if(!r.ok || j.success===false || j.success==='false') throw new Error(j.message||'fejl');
+        f.reset(); st.classList.add('ok'); st.textContent='Tak for din besked! Jeg vender tilbage inden for én arbejdsdag.';
+      }catch(err){
+        st.classList.add('err'); st.textContent='Beskeden kunne ikke sendes. Skriv i stedet direkte til schou29@gmail.com.';
+      }finally{ btn.disabled=false; btn.textContent='Send besked →'; }
+    });
+  })();
 </script>
 </body>
 </html>

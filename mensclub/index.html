@@ -411,6 +411,31 @@
 #slogin-row label { display:block; width:min(100%,340px); }
 #demo-staff-picker { width:100%; margin-top:6px; }
 </style>
+<style>
+#men-chat{position:fixed;z-index:60;right:max(1rem,env(safe-area-inset-right));bottom:max(1rem,env(safe-area-inset-bottom));display:grid;justify-items:end;gap:.7rem;max-width:calc(100vw - 2rem);font:1rem/1.45 system-ui,sans-serif}
+#men-chat [hidden]{display:none!important}
+#men-chat button{font:inherit;cursor:pointer}
+#men-chat .men-chat-toggle,#men-chat button[type=submit]{border:1px solid #263b31;border-radius:.65rem;background:#263b31;color:white;padding:.75rem 1rem;font-weight:650}
+#men-chat .men-chat-panel{width:min(24rem,calc(100vw - 2rem));max-height:calc(100dvh - 6rem);overflow:auto;border:1px solid #ced8d0;border-radius:.85rem;background:white;color:#232b25;box-shadow:0 .6rem 2rem #17291d38;grid-row:1}
+#men-chat .men-chat-header{background:#263b31;color:white;display:flex;align-items:center;justify-content:space-between;padding:.75rem 1rem}
+#men-chat h2{margin:0;font:650 1.15rem/1.3 system-ui,sans-serif}
+#men-chat .men-chat-close{background:transparent;color:inherit;border:0;font-size:1.55rem;min-width:2.4rem;min-height:2.4rem}
+#men-chat .men-chat-messages{max-height:min(34dvh,18rem);min-height:4rem;overflow:auto;display:flex;flex-direction:column;gap:.6rem;padding:.9rem 1rem .6rem;overscroll-behavior:contain}
+#men-chat .men-chat-answer,#men-chat .men-chat-user{max-width:93%;overflow-wrap:anywhere;white-space:pre-wrap;padding:.6rem .75rem;border-radius:.6rem}
+#men-chat .men-chat-answer{background:#eef1ea;align-self:start}
+#men-chat .men-chat-answer a{display:block;color:#264738;margin-top:.35rem;text-decoration:underline}
+#men-chat .men-chat-user{background:#263b31;color:white;align-self:end}
+#men-chat .men-chat-topics{display:flex;flex-wrap:wrap;gap:.35rem;padding:.2rem 1rem .6rem}
+#men-chat .men-chat-topics button{background:white;border:1px solid #779082;color:#263b31;border-radius:1rem;padding:.32rem .62rem;font-size:.86rem}
+#men-chat .men-chat-form{padding:.75rem 1rem;border-top:1px solid #e1e6e1;display:grid;gap:.4rem}
+#men-chat .men-chat-input{display:flex;gap:.45rem}
+#men-chat input{flex:1;min-width:0;font:inherit;border:1px solid #779082;border-radius:.45rem;padding:.55rem;color:#232b25}
+#men-chat label{font-weight:600}
+#men-chat small{font-size:.77rem;color:#4b564f}
+#men-chat .men-chat-status{margin:0;color:#7a2c20}
+#men-chat .men-chat-status:empty{display:none}
+#men-chat :focus-visible{outline:2px solid #61826c;outline-offset:2px}
+</style>
 </head>
 <body>
 
@@ -1857,6 +1882,133 @@ const demoApi = (() => {
   setInterval(() => { if (!document.hidden && !busy) void refresh(); }, 5000);
   document.addEventListener('visibilitychange', () => { if (!document.hidden) void refresh(); });
 })();
+
+</script>
+<div id="men-chat">
+  <button type="button" class="men-chat-toggle" aria-expanded="false" aria-controls="men-chat-panel" hidden>Spørg Mens Club</button>
+  <section class="men-chat-panel" id="men-chat-panel" aria-labelledby="men-chat-title" hidden>
+    <div class="men-chat-header">
+      <h2 id="men-chat-title">Spørg Mens Club</h2>
+      <button type="button" class="men-chat-close" aria-label="Luk chat">×</button>
+    </div>
+    <div class="men-chat-messages" role="log" aria-label="Samtale">
+      <div class="men-chat-answer">Hej! Jeg kan hjælpe med åbningstider, kundeklub, klip, retur og levering.</div>
+    </div>
+    <div class="men-chat-topics" aria-label="Forslag til spørgsmål">
+      <button type="button" data-question="Hvad er jeres åbningstider?">Åbningstider</button>
+      <button type="button" data-question="Hvordan fungerer klip i kundeklubben?">Klip</button>
+      <button type="button" data-question="Hvordan bytter jeg en vare?">Retur og bytte</button>
+    </div>
+    <form class="men-chat-form">
+      <label for="men-chat-question">Dit spørgsmål</label>
+      <div class="men-chat-input">
+        <input id="men-chat-question" type="text" maxlength="400" required autocomplete="off" placeholder="Skriv dit spørgsmål">
+        <button type="submit">Send</button>
+      </div>
+      <small>Automatiske svar · Undlad kontaktoplysninger og ordrenumre.</small>
+    </form>
+  </section>
+</div>
+
+<script type="module">
+const faq = {
+  hours: {
+    match: /åben|åbent|åbning|lukker|lukket|mandag|tirsdag|onsdag|torsdag|fredag|lørdag|søndag/i,
+    text: 'Butikkens normale åbningstider er mandag–torsdag 10.00–17.30, fredag 10.00–18.00 og lørdag 10.00–14.00. Søndag er der lukket. På helligdage kan tiderne variere.'
+  },
+  location: {
+    match: /adresse|hvor (ligger|finder)|parkering|kontakt|ringe|telefon|mail/i,
+    text: 'MEN ligger på Søndergade 15, 8700 Horsens. Du kan ringe til butikken på 76 27 91 11.'
+  },
+  join: {
+    match: /bliv medlem|melde (mig|sig)|tilmeld|oprette (mig|medlem)|medlemskab/i,
+    text: 'Du kan finde tilmelding og information om kundeklubben på Supermen.dk under “Bliv medlem”.',
+    url: 'https://www.supermen.dk/pages/kundeklub',
+    label: 'Bliv medlem'
+  },
+  points: {
+    match: /klip|kupon|bonus|rabat|fordel/i,
+    text: 'I kundeklubdemoen giver hver hele 500 kr. ét klip, og fem klip udløser en demokupon på 500 kr. Kontakt butikken for de gældende vilkår.'
+  },
+  returns: {
+    match: /retur|bytte|returnere|reklamation/i,
+    text: 'Du finder butikkens aktuelle vilkår på siden “Retur og bytte”.',
+    url: 'https://www.supermen.dk/pages/retur',
+    label: 'Retur og bytte'
+  },
+  delivery: {
+    match: /fragt|levering|send(er|es)|afhent/i,
+    text: 'Se butikkens aktuelle muligheder, priser og tider under “Levering”.',
+    url: 'https://www.supermen.dk/policies/shipping-policy',
+    label: 'Levering'
+  }
+};
+const publicFallback = {
+  text: 'Jeg kunne ikke finde et sikkert svar på det. Du kan spørge om åbningstider, kundeklub, klip, retur eller levering. Butikken kan kontaktes på 76 27 91 11.'
+};
+const privateFallback = {
+  text: 'Jeg kan hjælpe med generelle spørgsmål. Kontakt butikken på 76 27 91 11 for hjælp til en konkret ordre, din klipsaldo eller din konto.'
+};
+
+function appearsPrivate(value) {
+  return /[\w.+-]+@[\w.-]+\.[a-z]{2,}|(?:\d[ .-]?){8}|min (saldo|ordre|profil|konto|kupon)|mine (ordrer|klip)|hvor mange klip har jeg|ordre(nummer|status)|mit medlemsnummer|hvor er min pakke/i.test(value);
+}
+
+function answerQuestion(question) {
+  if (appearsPrivate(question)) return privateFallback;
+  return Object.values(faq).find(answer => answer.match.test(question)) ?? publicFallback;
+}
+const widget = document.querySelector('#men-chat');
+const find = selector => widget.querySelector(selector);
+const toggle = find('.men-chat-toggle');
+const panel = find('.men-chat-panel');
+const form = find('.men-chat-form');
+const input = find('input');
+const messages = find('.men-chat-messages');
+const quick = [...widget.querySelectorAll('[data-question]')];
+
+function setOpen(open) {
+  panel.hidden = !open;
+  toggle.setAttribute('aria-expanded', String(open));
+  (open ? input : toggle).focus();
+}
+
+function addMessage(text, kind) {
+  const bubble = document.createElement('div');
+  bubble.className = 'men-chat-' + kind;
+  bubble.textContent = text;
+  messages.append(bubble);
+  messages.scrollTop = messages.scrollHeight;
+  return bubble;
+}
+
+function ask(question) {
+  question = question.trim();
+  if (!question || question.length > 400) return;
+  const isPrivate = appearsPrivate(question);
+  addMessage(isPrivate ? 'Spørgsmål om en personlig henvendelse' : question, 'user');
+  const answer = answerQuestion(question);
+  const bubble = addMessage(answer.text, 'answer');
+  if (answer.url) {
+    const link = document.createElement('a');
+    link.href = answer.url;
+    link.textContent = answer.label;
+    bubble.append(link);
+  }
+  input.value = '';
+  messages.scrollTop = messages.scrollHeight;
+  input.focus();
+}
+
+toggle.addEventListener('click', () => setOpen(panel.hidden));
+find('.men-chat-close').addEventListener('click', () => setOpen(false));
+widget.addEventListener('keydown', event => { if (event.key === 'Escape' && !panel.hidden) setOpen(false); });
+form.addEventListener('submit', event => {
+  event.preventDefault();
+  void ask(input.value);
+});
+for (const button of quick) button.addEventListener('click', () => void ask(button.dataset.question));
+toggle.hidden = false;
 
 </script>
 </body>

@@ -31,7 +31,7 @@
     .signup-card .btn { min-height:52px; width:100%; font-size:1rem; text-decoration:none }
     .signup-card :focus-visible { outline:2px solid var(--primary); outline-offset:3px }
     .signup-card p { margin:0 0 1rem }
-    .signup-card .signup-privacy { margin:0; color:var(--muted); font-size:.875rem }
+    .signup-card .signup-privacy, .signup-card .signup-help { margin:0; color:var(--muted); font-size:.875rem }
     #signup-error { color:var(--warn); margin:0 }
     #signup-done { border-left:4px solid var(--primary); padding:.75rem 1rem; background:var(--mint); margin:0 0 1.25rem }
     @media (min-width:52rem) {
@@ -73,6 +73,11 @@
         <div class="field">
           <label for="signup-name">Navn</label>
           <input class="input" type="text" id="signup-name" name="name" maxlength="120" required>
+        </div>
+        <div class="field">
+          <label for="signup-amount">Købsbeløb i kr. (valgfrit)</label>
+          <input class="input" type="text" inputmode="decimal" id="signup-amount" name="purchaseAmount" placeholder="Fx 1.700,00" maxlength="20" aria-describedby="signup-amount-help">
+          <p class="signup-help" id="signup-amount-help">Har du handlet i dag? Skriv beløbet fra kvitteringen. Klippene lægges til, når personalet har godkendt købet.</p>
         </div>
         <p role="alert" id="signup-error" hidden></p>
         <button class="btn" type="submit">Gem tilmelding</button>

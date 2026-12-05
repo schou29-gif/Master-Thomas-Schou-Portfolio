@@ -70,7 +70,7 @@
   @keyframes pop{0%{transform:scale(.6)}60%{transform:scale(1.15)}100%{transform:scale(1)}}
   .punches.big .punch{width:84px;height:84px;font-size:24px}
   .punches.big .punch.on svg{width:34px;height:34px}
-  .mini{display:inline-flex;gap:4px;vertical-align:middle}
+  .mini{display:inline-grid;grid-template-columns:repeat(5,max-content);gap:4px;vertical-align:middle}
   .mini i{width:12px;height:12px;border-radius:50%;border:1.5px solid #bdb8af;display:inline-block}
   .mini i.on{background:var(--primary);border-color:var(--primary)}
 
@@ -540,7 +540,7 @@
 
 <!-- ============ MEDLEM ============ -->
 <main id="view-medlem">
-  <p class="demo-notice">Offentlig demo med fiktive testkunder og kuponer<br><a href="https://mensclub-production.up.railway.app/mensclub/#personale" style="color:inherit;text-decoration:underline">Åbn CRM</a></p>
+  <p class="demo-notice">Offentlig demo med fiktive testkunder og gavekort<br><a href="https://mensclub-production.up.railway.app/mensclub/#personale" style="color:inherit;text-decoration:underline">Åbn CRM</a></p>
   <div class="wrap">
     <section class="lookup" id="lookup">
       <h2 id="login-title">Log ind på dit klippekort</h2>
@@ -572,7 +572,7 @@
         <div class="row">
           <div>
             <div class="eyebrow" style="margin-bottom:8px">Dine klip</div>
-            <div class="count"><span id="st-count">0</span><small> / 5</small></div>
+            <div class="count"><span id="st-count">0</span><small> / 10</small></div>
           </div>
           <div class="punches big" id="st-punches"></div>
         </div>
@@ -597,7 +597,7 @@
             <div><dt>Medlemsnummer</dt><dd id="kk-no2"></dd></div>
             <div><dt>Medlem siden</dt><dd id="kk-since"></dd></div>
             <div><dt>Handlet i alt</dt><dd id="kk-total"></dd></div>
-            <div><dt>Aktive rabatkuponer</dt><dd id="kk-coupons"></dd></div>
+            <div><dt>Aktive gavekort</dt><dd id="kk-coupons"></dd></div>
             <div class="wide"><dt>Profiloplysninger</dt><dd>
               <button type="button" class="sz-toggle" id="profile-toggle" aria-expanded="false" aria-controls="profile-form">Redigér min profil</button>
               <form id="profile-form" hidden>
@@ -639,7 +639,7 @@
       </div>
 
       <div class="card">
-        <h3 class="sec-title">Dine rabatkuponer</h3>
+        <h3 class="sec-title">Dine gavekort</h3>
         <div id="st-coupons"></div>
       </div>
 
@@ -659,11 +659,11 @@
     <div class="wrap">
       <div class="eyebrow">MEN Kundeklub</div>
       <h1>Et klippekort til butikken i Horsens</h1>
-      <p>For hver hele 500 kr, du handler for i butikken på Søndergade, får du et klip. Når du har samlet 5 klip, får du en rabatkupon på 500 kr til din næste handel.</p>
+      <p>For hver hele 500 kr, du handler for i butikken på Søndergade, får du et klip. Når du har samlet 10 klip, får du et gavekort på 500 kr. til din næste handel.</p>
       <div class="steps">
         <div class="step"><h3>Oplys dit nummer</h3><p>Brug dit telefonnummer ved kassen.</p></div>
-        <div class="step"><h3>Saml klip</h3><p>Et køb på 1.700 kr giver 3 klip. Ved køb med en kupon optjener du 0 klip.</p></div>
-        <div class="step"><h3>Brug din kupon</h3><p>Vis koden på dit klippekort, når du vil bruge kuponen i butikken.</p></div>
+        <div class="step"><h3>Saml klip</h3><p>Et køb på 1.700 kr giver 3 klip. Ved køb med gavekort optjener du 0 klip.</p></div>
+        <div class="step"><h3>Brug dit gavekort</h3><p>Vis koden på dit klippekort, når du vil bruge gavekortet i butikken.</p></div>
       </div>
     </div>
   </section>
@@ -744,7 +744,7 @@
         <div id="s-detail" hidden>
           <div class="reward" id="s-reward" hidden>
             <div>
-              <div class="eyebrow" style="color:#e8e6d8">Ny rabatkupon optjent – giv kunden besked</div>
+              <div class="eyebrow" style="color:#e8e6d8">Nyt gavekort optjent – giv kunden besked</div>
               <div class="code" id="s-reward-code"></div>
             </div>
             <div style="font-family:var(--head);font-size:28px;font-weight:700">500 kr</div>
@@ -761,7 +761,7 @@
             <div class="chips" id="s-sizes"></div>
 
             <div class="bigcount">
-              <div class="count"><span id="s-count">0</span><small> / 5 klip</small></div>
+              <div class="count"><span id="s-count">0</span><small> / 10 klip</small></div>
               <div class="punches big" id="s-punches"></div>
             </div>
             <div class="muted" id="s-sub" style="margin-bottom:22px"></div>
@@ -780,8 +780,8 @@
               <button type="button" data-amt="2000">2.000 kr</button>
             </div>
             <div class="field" id="s-usecoupon-wrap" hidden style="margin-top:12px">
-              <label for="s-usecoupon">Rabatkupon til købet</label>
-              <select class="input" id="s-usecoupon"><option value="">Ingen kupon</option></select>
+              <label for="s-usecoupon">Gavekort til købet</label>
+              <select class="input" id="s-usecoupon"><option value="">Intet gavekort</option></select>
             </div>
             <div class="preview" id="s-preview"></div>
 
@@ -793,7 +793,7 @@
           </div>
 
           <div class="card">
-            <h3 class="sec-title">Rabatkuponer</h3>
+            <h3 class="sec-title">Gavekort</h3>
             <div id="s-coupons"></div>
           </div>
 
@@ -905,14 +905,15 @@ const demoApi = (() => {
   ];
   const pin = '1234';
   const joined = Date.parse('2026-11-25T09:00:00+01:00');
+  const demoClicksPerGiftCard = 10;
   const customers = new Map(names.map((name, index) => {
     const number = index + 1;
     const phone = String(12001 + index).padStart(8, '0');
     const totalKr = index * 500;
     const history = [{ t: joined, type: 'join' }];
     if (index) history.push({ t: joined, type: 'purchase', amount: totalKr, clicks: index });
-    const member = { number, phone, name, email: '', joined, hasPin:true, clicks: index % 5, totalKr, history, sizes: {}, coupons: [] };
-    for (let count = 0; count < Math.floor(index / 5); count++) addCoupon(member, joined);
+    const member = { number, phone, name, email: '', joined, hasPin:true, clicks: index % demoClicksPerGiftCard, totalKr, history, sizes: {}, coupons: [] };
+    for (let count = 0; count < Math.floor(index / demoClicksPerGiftCard); count++) addCoupon(member, joined);
     return [phone, member];
   }));
 
@@ -961,8 +962,8 @@ const demoApi = (() => {
   function points(account, n, rewards) {
     const total = account.clicks + n;
     if (total < 0) fail(400, 'Kunden har ingen klip at fjerne.');
-    account.clicks = total % 5;
-    for (let i = 0; i < Math.floor(total / 5); i++) {
+    account.clicks = total % demoClicksPerGiftCard;
+    for (let i = 0; i < Math.floor(total / demoClicksPerGiftCard); i++) {
       addCoupon(account, Date.now());
       rewards.push(account.coupons.at(-1).code);
     }
@@ -1056,7 +1057,7 @@ const demoApi = (() => {
       const earned = purchase(member, Math.round(data.amount * 100), '', rewards);
       delete member.undo;
       persist();
-      return {result:'Demokøbet gav ' + earned + ' klip og ' + rewards.length + ' ' + (rewards.length === 1 ? 'kupon.' : 'kuponer.')};
+      return {result:'Demokøbet gav ' + earned + ' klip og ' + rewards.length + ' gavekort.'};
     }
     if (path === 'member/pin') fail(400, 'Alle testkunder bruger demo-PIN 1234.');
     fail(404, 'Handlingen er ikke tilgængelig i demoen.');
@@ -1064,7 +1065,7 @@ const demoApi = (() => {
 })();
 
 (() => {
-  const KR_PER_CLICK = 500, CLICKS_FOR_COUPON = 5, COUPON_VALUE = 500;
+  const KR_PER_CLICK = 500, CLICKS_FOR_COUPON = 10, COUPON_VALUE = 500;
   const CHECK = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>';
 
   const $ = id => document.getElementById(id);
@@ -1096,11 +1097,11 @@ const demoApi = (() => {
 
   function histLabel(h){
     switch (h.type){
-      case 'purchase': return `Køb på ${kr(h.amount)}` + (h.coupon ? ` med kupon ${h.coupon} · ingen klip` : (h.clicks ? ` · +${h.clicks} klip` : ' · ingen nye klip'));
+      case 'purchase': return `Køb på ${kr(h.amount)}` + (h.coupon ? ` med gavekort ${h.coupon} · ingen klip` : (h.clicks ? ` · +${h.clicks} klip` : ' · ingen nye klip'));
       case 'click': return h.clicks > 0 ? `+${h.clicks} klip (manuelt)` : `${h.clicks} klip (rettelse)`;
-      case 'coupon': return `Rabatkupon optjent: ${h.code}`;
-      case 'redeem': return `Kupon brugt: ${h.code}`;
-      case 'unredeem': return `Kupon genaktiveret: ${h.code}`;
+      case 'coupon': return `Gavekort optjent: ${h.code}`;
+      case 'redeem': return `Gavekort brugt: ${h.code}`;
+      case 'unredeem': return `Gavekort genaktiveret: ${h.code}`;
       case 'undo': return `Fortrudt: ${h.what || 'sidste handling'}`;
       case 'join': return 'Blev medlem';
       case 'profile': return 'Kundeoplysninger opdateret';
@@ -1285,7 +1286,7 @@ const demoApi = (() => {
     const toGo = left * KR_PER_CLICK;
     $('st-msg').innerHTML = left === CLICKS_FOR_COUPON
       ? `Handl for <b>${kr(KR_PER_CLICK)}</b> for at få dit første klip.`
-      : `Du mangler <b>${left} klip</b> – handl for <b>${kr(toGo)}</b> mere, så får du en rabatkupon på <b>${kr(COUPON_VALUE)}</b>.`;
+      : `Du mangler <b>${left} klip</b> – handl for <b>${kr(toGo)}</b> mere, så får du et gavekort på <b>${kr(COUPON_VALUE)}</b>.`;
     const progress = (c / CLICKS_FOR_COUPON) * 100;
     $('st-bar').style.width = Math.min(100, progress) + '%';
     // Kundekort
@@ -1305,9 +1306,9 @@ const demoApi = (() => {
     const coupons = (m.coupons || []).slice().sort((a, b) => (a.used - b.used) || (b.created - a.created));
     $('st-coupons').innerHTML = coupons.length ? coupons.map(cp => `
       <div class="coupon ${cp.used ? 'used' : ''}">
-        <div><div class="lbl">${cp.used ? 'Brugt ' + esc(fmtDate(cp.usedAt)) : 'Demokupon · 500 kr.'}</div><div class="code">${esc(cp.code)}</div></div>
+        <div><div class="lbl">${cp.used ? 'Brugt ' + esc(fmtDate(cp.usedAt)) : 'Demogavekort · 500 kr.'}</div><div class="code">${esc(cp.code)}</div></div>
         <div class="val">${kr(cp.value || COUPON_VALUE)}</div>
-      </div>`).join('') : '<p class="muted" style="margin:0">Du har ingen kuponer endnu. Ved 5 klip får du automatisk en kupon på 500 kr.</p>';
+      </div>`).join('') : '<p class="muted" style="margin:0">Du har ingen gavekort endnu. Ved 10 klip får du automatisk et gavekort på 500 kr.</p>';
     $('st-hist').innerHTML = histHTML(m.history, 8);
     if (!sizesDirty || sizesFor !== myPhone){
       $('st-sizes').innerHTML = sizesPickHTML(m.sizes);
@@ -1340,7 +1341,7 @@ const demoApi = (() => {
       const open = (m.coupons || []).filter(c => !c.used).length;
       return `<li data-id="${esc(m.id)}" class="${m.id === selectedId ? 'sel' : ''}">
         <div><div class="nm">${esc(m.name || 'Uden navn')}</div><div class="ph">${esc(fmtPhone(m.id))}</div></div>
-        <div style="text-align:right">${miniHTML(m.clicks || 0)}${open ? `<div style="margin-top:5px"><span class="badge">${open} kupon${open > 1 ? 'er' : ''}</span></div>` : ''}</div>
+        <div style="text-align:right">${miniHTML(m.clicks || 0)}${open ? `<div style="margin-top:5px"><span class="badge">${open} gavekort</span></div>` : ''}</div>
       </li>`;
     }).join('');
     if (!loaded) html = '<li class="empty" style="cursor:default">Henter medlemmer…</li>';
@@ -1365,7 +1366,7 @@ const demoApi = (() => {
     $('s-punches').innerHTML = punchesHTML(c, pop);
     lastClicksShown.staff = c; lastClicksShown.staffId = selectedId;
     const open = (m.coupons || []).filter(x => !x.used).length;
-    $('s-sub').innerHTML = `Handlet for ${kr(m.totalKr)} i alt · ${m.hasPin ? 'Login-kode valgt' : 'Har ikke valgt login-kode endnu'}` + (open ? ` · <b style="color:var(--primary)">${open} ubrugt${open > 1 ? 'e' : ''} kupon${open > 1 ? 'er' : ''}</b>` : '');
+    $('s-sub').innerHTML = `Handlet for ${kr(m.totalKr)} i alt · ${m.hasPin ? 'Login-kode valgt' : 'Har ikke valgt login-kode endnu'}` + (open ? ` · <b style="color:var(--primary)">${open} ubrugt${open > 1 ? 'e' : ''} gavekort</b>` : '');
 
     const showReward = lastReward && lastReward.id === selectedId;
     $('s-reward').hidden = !showReward;
@@ -1377,11 +1378,11 @@ const demoApi = (() => {
         <div><div class="lbl">${cp.used ? 'Brugt ' + esc(fmtDate(cp.usedAt)) : 'Optjent ' + esc(fmtDate(cp.created))}</div><div class="code">${esc(cp.code)}</div></div>
         <div style="display:flex;align-items:center;gap:14px"><div class="val">${kr(cp.value || COUPON_VALUE)}</div>
         ${cp.used ? (cp.linked ? '' : `<button class="btn ghost small" data-unredeem="${esc(cp.code)}">Fortryd</button>`) : `<button class="btn small" data-redeem="${esc(cp.code)}">Markér brugt</button>`}</div>
-      </div>`).join('') : '<p class="muted" style="margin:0">Ingen kuponer endnu.</p>';
+      </div>`).join('') : '<p class="muted" style="margin:0">Ingen gavekort endnu.</p>';
     $('s-hist').innerHTML = histHTML(m.history, 25, true);
     const picker = $('s-usecoupon');
     const selectedCode = picker.value;
-    const options = '<option value="">Ingen kupon</option>' + coupons.filter(cp => !cp.used)
+    const options = '<option value="">Intet gavekort</option>' + coupons.filter(cp => !cp.used)
       .map(cp => '<option value="' + esc(cp.code) + '">' + esc(cp.code) + ' · 500 kr</option>').join('');
     if (picker.innerHTML !== options){
       picker.innerHTML = options;
@@ -1397,14 +1398,14 @@ const demoApi = (() => {
     if (!m) return;
     const a = parseAmount($('s-amount').value);
     const useCoupon = $('s-usecoupon').value;
-    if (!(a > 0)){ $('s-preview').innerHTML = '<span class="muted">' + (useCoupon ? 'Skriv beløbet – købet giver ingen klip, fordi kunden bruger en kupon.' : 'Skriv beløbet – klip beregnes automatisk (1 klip pr. hele 500 kr i købet).') + '</span>'; return; }
-    if (useCoupon){ $('s-preview').innerHTML = `Kunden bruger en rabatkupon – købet giver <b>0 klip</b>. Kunden har stadig <b>${(m.clicks || 0)}/5 klip</b>.`; return; }
+    if (!(a > 0)){ $('s-preview').innerHTML = '<span class="muted">' + (useCoupon ? 'Skriv beløbet – købet giver ingen klip, fordi kunden bruger et gavekort.' : 'Skriv beløbet – klip beregnes automatisk (1 klip pr. hele 500 kr i købet).') + '</span>'; return; }
+    if (useCoupon){ $('s-preview').innerHTML = `Kunden bruger et gavekort – købet giver <b>0 klip</b>. Kunden har stadig <b>${(m.clicks || 0)}/${CLICKS_FOR_COUPON} klip</b>.`; return; }
     const n = Math.floor(a / KR_PER_CLICK);
     const after = (m.clicks || 0) + n;
     const coupons = Math.floor(after / CLICKS_FOR_COUPON);
     let s = `Giver <b>${n} klip</b>`;
-    s += ` → kunden får <b>${after % CLICKS_FOR_COUPON}/5 klip</b>`;
-    if (coupons) s += ` og <b style="color:var(--primary)">${coupons} rabatkupon${coupons > 1 ? 'er' : ''} på 500 kr</b>`;
+    s += ` → kunden får <b>${after % CLICKS_FOR_COUPON}/${CLICKS_FOR_COUPON} klip</b>`;
+    if (coupons) s += ` og <b style="color:var(--primary)">${coupons} gavekort på 500 kr</b>`;
     s += '.';
     $('s-preview').innerHTML = s;
   }
@@ -1449,7 +1450,7 @@ const demoApi = (() => {
       if (!result) return false;
       const codes = result.rewards || [];
       lastReward = codes.length ? {id, codes} : null;
-      toast(codes.length ? (codes.length === 1 ? 'En ny rabatkupon er klar' : codes.length + ' nye rabatkuponer er klar') : success);
+      toast(codes.length ? (codes.length === 1 ? 'Et nyt gavekort er klar' : codes.length + ' nye gavekort er klar') : success);
       render();
       return true;
     } catch (error){
@@ -1814,9 +1815,9 @@ const demoApi = (() => {
     const id = selectedId;
     const redeem = e.target.closest('[data-redeem]');
     const restore = e.target.closest('[data-unredeem]');
-    if (redeem) confirmBox('Markér kupon som brugt?', 'Kupon ' + redeem.dataset.redeem + ' på 500 kr markeres som brugt.',
-      () => wallet(id, {action:'redeem', code:redeem.dataset.redeem}, 'Kupon markeret som brugt'));
-    if (restore) wallet(id, {action:'unredeem', code:restore.dataset.unredeem}, 'Kupon er aktiv igen');
+    if (redeem) confirmBox('Markér gavekort som brugt?', 'Gavekort ' + redeem.dataset.redeem + ' på 500 kr markeres som brugt.',
+      () => wallet(id, {action:'redeem', code:redeem.dataset.redeem}, 'Gavekort markeret som brugt'));
+    if (restore) wallet(id, {action:'unredeem', code:restore.dataset.unredeem}, 'Gavekortet er aktivt igen');
   });
 
   /* ---------- Webshop ---------- */
@@ -1928,8 +1929,8 @@ const faq = {
     label: 'Bliv medlem'
   },
   points: {
-    match: /klip|kupon|bonus|rabat|fordel/i,
-    text: 'I kundeklubdemoen giver hver hele 500 kr. ét klip, og fem klip udløser en demokupon på 500 kr. Kontakt butikken for de gældende vilkår.'
+    match: /klip|kupon|gavekort|bonus|rabat|fordel/i,
+    text: 'I kundeklubdemoen giver hver hele 500 kr. ét klip, og 10 klip udløser et demogavekort på 500 kr. Kontakt butikken for de gældende vilkår.'
   },
   returns: {
     match: /retur|bytte|returnere|reklamation/i,

@@ -172,7 +172,10 @@ Link i BIO. #maskinsnak #MakitaXGT</div>
 <script>
 document.querySelectorAll('.reel').forEach(function(r){
   var sc=r.dataset.scenes.split('|').map(function(s){return s.split('~');}), i=0, small=r.querySelector('.scene small'), p=r.querySelector('.scene p'), bar=r.querySelector('.prog div');
-  var dur=sc.length*2800, t0=Date.now();
+  var dur=sc.length*2800, t0=Date.now(), v=r.querySelector('video');
+  function show(n){if(n===i)return;i=n;p.style.opacity=0;setTimeout(function(){small.textContent=sc[i][0];p.textContent=sc[i][1];p.style.opacity=1;},250);}
+  if(v){var st=sc.map(function(x){return parseFloat(x[0]);});
+    v.addEventListener('timeupdate',function(){var t=v.currentTime,n=0;st.forEach(function(s0,k){if(t>=s0)n=k;});show(n);if(v.duration)bar.style.width=(t/v.duration*100)+'%';});return;}
   if(matchMedia('(prefers-reduced-motion: reduce)').matches) return;
   setInterval(function(){
     var el=(Date.now()-t0)%dur, n=Math.floor(el/2800);

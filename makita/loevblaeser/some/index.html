@@ -108,18 +108,18 @@
   <div class="phones three">
     <div class="pcol">
       <span class="spor">Bruger</span>
-      <h3>Reel med en anlægsgartner</h3>
+      <h3>Reel 1: klargøring og brug</h3>
       <div class="phone"><div class="screen">
-        <div class="reel" style="background-image:url('../img/UB004G_action_poster.jpg')" data-scenes="0–3 s~Våde blade i græsset. Mandagens yndlingsopgave 😅|3–8 s~Fladdysen tager de våde blade|8–12 s~Batteri 1 tomt, blæseren skifter selv|12–15 s~Solidt håndværk kræver solide maskiner">
-          <video src="../img/UB004G_action.mp4" muted loop playsinline autoplay preload="metadata" poster="../img/UB004G_action_poster.jpg"></video>
+        <div class="reel" style="background-image:url('../img/UB004G_action_poster.jpg')" data-scenes="0–2 s~Løvsæson. Hele stien skal ryddes 🍂|2–7 s~Klargøring: batterierne i, selen på, grebet justeret|7–11 s~Kraft som en 65 cm³ benzinblæser|11–13 s~Solidt håndværk kræver solide maskiner">
+          <video src="../img/reel1_klargoering.mp4" muted loop playsinline autoplay preload="metadata" poster="../img/UB004G_action_poster.jpg"></video>
           <div class="prog"><div></div></div>
           <div class="rtop">Reels</div>
-          <div class="scene"><small>0–3 s</small><p>Våde blade i græsset. Mandagens yndlingsopgave 😅</p></div>
+          <div class="scene"><small>0–2 s</small><p>Løvsæson. Hele stien skal ryddes 🍂</p></div>
           <div class="side"><span><i>♡</i>Synes</span><span><i>💬</i></span><span><i>↗</i></span></div>
           <div class="rfoot"><b>anlægsgartner_ambassadør</b><br>Reklame for @makitadanmark 🍂 #MakitaXGT</div>
         </div>
       </div></div>
-      <p class="under">Manus på 15 sekunder. Teksten skifter med scenerne.</p>
+      <p class="under">Reel på 13 sekunder. Teksten følger videoen.</p>
     </div><div class="pcol">
       <span class="spor">Bruger</span>
       <h3>Karrusel: 3 fordele</h3>
@@ -172,7 +172,10 @@ Link i BIO. #maskinsnak #MakitaXGT</div>
 <script>
 document.querySelectorAll('.reel').forEach(function(r){
   var sc=r.dataset.scenes.split('|').map(function(s){return s.split('~');}), i=0, small=r.querySelector('.scene small'), p=r.querySelector('.scene p'), bar=r.querySelector('.prog div');
-  var dur=sc.length*2800, t0=Date.now();
+  var dur=sc.length*2800, t0=Date.now(), v=r.querySelector('video');
+  function show(n){if(n===i)return;i=n;p.style.opacity=0;setTimeout(function(){small.textContent=sc[i][0];p.textContent=sc[i][1];p.style.opacity=1;},250);}
+  if(v){var st=sc.map(function(x){return parseFloat(x[0]);});
+    v.addEventListener('timeupdate',function(){var t=v.currentTime,n=0;st.forEach(function(s0,k){if(t>=s0)n=k;});show(n);if(v.duration)bar.style.width=(t/v.duration*100)+'%';});return;}
   if(matchMedia('(prefers-reduced-motion: reduce)').matches) return;
   setInterval(function(){
     var el=(Date.now()-t0)%dur, n=Math.floor(el/2800);

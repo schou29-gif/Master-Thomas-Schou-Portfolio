@@ -11,6 +11,16 @@
 <link rel="stylesheet" href="../kampagne.css">
   <script defer src="/analytics.js"></script>
 <script defer src="/makita/flow.js"></script>
+<style id="cbuy">
+.buy.compact{padding:34px 0;background:var(--light)}
+.cbuy{display:grid;grid-template-columns:1fr 1fr;gap:34px;align-items:center}
+.cbuy h3{font-size:24px;margin:2px 0 12px}
+.cbuy form{display:flex;gap:8px;max-width:440px}
+.cbuy input{flex:1;min-width:0;padding:11px 12px;border:1px solid var(--line);font-size:16px}
+.cbuy .cp{display:grid;gap:8px;font-size:15px;color:var(--grey)}
+.cbuy .cp b{color:var(--dark)}
+@media (max-width:760px){.cbuy{grid-template-columns:1fr;gap:16px}}
+</style>
 </head>
 <body>
 
@@ -91,56 +101,7 @@
   </div>
 </div></section>
 
-<section class="buy" id="koeb"><div class="wrap">
-  <div class="kicker">Køb</div>
-  <h2>Hvor kan jeg købe den?</h2>
-  <p class="sub">Blæseren sælges hos Makitas autoriserede forhandlere. Find den nærmeste, og vælg den pakke, der passer til jer.</p>
 
-  <div class="finder">
-    <div class="search">
-      <h3>Find nærmeste forhandler</h3>
-      <p>Skriv dit postnummer. Du kommer videre til Makitas forhandlersøgning.</p>
-      <form id="finderForm">
-        <input type="text" inputmode="numeric" maxlength="4" placeholder="Postnummer, fx 8700" aria-label="Postnummer">
-        <button class="btn" type="submit">Find forhandler</button>
-      </form>
-      <div class="types" data-group="type">
-        <button class="chip" aria-pressed="true" data-v="alle">Alle</button>
-        <button class="chip" aria-pressed="false" data-v="have">Skov og have</button>
-      </div>
-      <div class="msg" id="finderMsg" aria-live="polite"></div>
-    </div>
-    <div class="steps">
-      <div class="bstep"><div class="n">1</div><div><b>Find forhandleren</b><span>Prøv blæseren på ryggen, og få selen tilpasset.</span></div></div>
-      <div class="bstep"><div class="n">2</div><div><b>Vælg pakke</b><span>Har I XGT-batterier, køber I blæseren alene. Ellers tager I den komplette pakke.</span></div></div>
-      <div class="bstep"><div class="n">3</div><div><b>Klar til arbejdsdagen</b><span>Sæt to opladede batterier i. Blæseren skifter selv, når det første er brugt.</span></div></div>
-    </div>
-  </div>
-
-  <div class="packs">
-    <div class="pack">
-      <div class="k">Har I allerede XGT</div>
-      <h4>Blæseren alene</h4>
-      <ul>
-        <li><b>UB004GZ</b> – passer til jeres 40V-batterier</li>
-        <li><b>Støttebælte</b> 1917R2-6</li>
-        <li><b>Dyse 81</b> (1918E9-7) som ekstra</li>
-      </ul>
-      <a href="#koeb" class="btn line">Find forhandler</a>
-    </div>
-    <div class="pack hl">
-      <div class="k">Ny i XGT · Komplet</div>
-      <h4>Klar til arbejdsdagen</h4>
-      <ul>
-        <li><b>UB004GZ</b> rygblæser</li>
-        <li><b>2 × batteri</b> BL4080H og <b>lader</b></li>
-        <li><b>Batteriholder</b> 1917R0-0 og <b>støttebælte</b> 1917R2-6</li>
-      </ul>
-      <a href="#koeb" class="btn">Find forhandler</a>
-    </div>
-  </div>
-  <p class="fine">Pakkerne er mit forslag til forhandlernes salg. Varenumre fra Makitas sortiment.</p>
-</div></section>
 
 <section class="demo-sec" id="demodage"><div class="wrap">
   <div class="kicker">Demodage</div>
@@ -323,6 +284,26 @@
     </div>
   </div>
   <p class="fine">Data og tilbehør fra Makitas produktside for UB004G på makita.dk og databladet.</p>
+</div></section>
+
+<section class="buy compact" id="koeb"><div class="wrap">
+  <div class="cbuy">
+    <div class="ct">
+      <div class="kicker">Køb</div>
+      <h3>Find nærmeste forhandler</h3>
+      <form id="finderForm">
+        <input type="text" inputmode="numeric" maxlength="4" placeholder="Postnummer, fx 8700" aria-label="Postnummer">
+        <button class="btn" type="submit">Find forhandler</button>
+      </form>
+      <div class="types" data-group="type" hidden><button class="chip" aria-pressed="true" data-v="alle">Alle</button><button class="chip" aria-pressed="false" data-v="have">Skov og have</button></div>
+      <div class="msg" id="finderMsg" aria-live="polite"></div>
+    </div>
+    <div class="cp">
+      <div><b>Har I XGT:</b> blæseren alene (UB004GZ) + støttebælte 1917R2-6.</div>
+      <div><b>Ny i XGT:</b> komplet med 2 × BL4080H, lader og batteriholder 1917R0-0.</div>
+      <p class="fine" style="margin-top:6px">Pakkerne er mit forslag til forhandlernes salg.</p>
+    </div>
+  </div>
 </div></section>
 
 <section class="news" id="nyhedsbrev"><div class="wrap">

@@ -310,3 +310,5 @@ footer a{color:#fff}
 .rb-flow i{font-style:normal;color:var(--teal);font-weight:700}
 .reg-bar .btn{flex-shrink:0}
 @media (max-width:760px){.reg-bar{flex-direction:column;align-items:flex-start}}
+.regsec{padding:28px 0;background:#fff}
+.regsec .reg-bar{margin-top:0}

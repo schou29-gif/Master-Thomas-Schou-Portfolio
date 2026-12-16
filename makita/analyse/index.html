@@ -191,6 +191,15 @@ footer a{color:#fff}
 .vs thead th.mk{color:#fff;background:var(--teal)}
 .vs td.mk{font-weight:700;color:var(--teal);font-family:var(--head);font-size:1.25em;background:#eef6f8}
 .vs tbody th{font-weight:400;color:var(--grey)}
+.rec{display:grid;grid-template-columns:1fr auto 1fr;gap:26px;align-items:stretch;margin-top:clamp(18px,4vh,40px)}
+.rec .st{background:#33373b;padding:clamp(20px,3.5vh,32px);border-top:6px solid var(--teal-2);position:relative}
+.rec .st:last-child{border-top-color:var(--red)}
+.rec .st span{position:absolute;right:22px;top:14px;font-family:var(--head);font-weight:700;font-size:clamp(50px,9vh,84px);line-height:1;color:#4a4f54}
+.rec small{font-family:var(--head);font-weight:700;color:var(--teal-2);text-transform:uppercase;letter-spacing:.12em;font-size:15px}
+.rec b{display:block;font-family:var(--head);text-transform:uppercase;font-size:clamp(30px,3.4vw,46px);line-height:1;margin:10px 0 12px}
+.rec p{color:#cfd3d6;font-size:clamp(17px,1.6vw,21px);max-width:440px}
+.rec .ar{align-self:center;font-size:56px;color:var(--teal-2);font-family:var(--head)}
+@media (max-width:860px){.rec{grid-template-columns:1fr}.rec .ar{transform:rotate(90deg);justify-self:center}}
 .concl{display:grid;grid-template-columns:repeat(3,1fr);gap:22px;margin-top:38px}
 .concl div{background:#33373b;padding:24px;border-top:5px solid var(--teal-2)}
 .concl small{font-family:var(--head);font-weight:700;color:var(--teal-2);text-transform:uppercase;letter-spacing:.1em;font-size:14px}
@@ -211,7 +220,7 @@ footer a{color:#fff}
   <a href="../oversigt/">← Oversigt</a>
 </div></div>
 
-<nav class="chnav" aria-label="Analysens dele"><a href="#a0" title="Spørgsmålene"></a><a href="#a1" title="Håndværkerne"></a><a href="#a2" title="Landene"></a><a href="#a3" title="Konkurrenterne på Instagram"></a><a href="#a5" title="Rygblæseren"></a><a href="#a6" title="Konklusionen"></a></nav>
+<nav class="chnav" aria-label="Analysens dele"><a href="#a0" title="Spørgsmålene"></a><a href="#a1" title="Håndværkerne"></a><a href="#a2" title="Landene"></a><a href="#a3" title="Konkurrenterne på Instagram"></a><a href="#a5" title="Rygblæseren"></a><a href="#a6" title="Anbefalingen"></a></nav>
 
 <section class="ch" id="a0"><div class="wrap">
   <div class="no">Analysen</div>
@@ -276,12 +285,12 @@ footer a{color:#fff}
 </div></section>
 
 <section class="ch dark" id="a6"><div class="wrap">
-  <div class="no">Min konklusion</div>
-  <h2>Håndværkerne skal sælge maskinerne</h2>
-  <div class="concl">
-    <div><small>Case 1</small><b>Håndværker-ambassadører</b><p>Et fast hold med hvert sit link til "Find forhandler", så vi kan måle salget.</p></div>
-    <div><small>Case 2</small><b>Anlægsgartnere og demodage</b><p>Gartnerne viser kraften. Indkøberen prøver den på en demodag.</p></div>
-    <div><small>Begge</small><b>Lær af nabolandene</b><p>Norge og Sverige har allerede gjort det. Spørg dem.</p></div>
+  <div class="no">Min anbefaling</div>
+  <h2>Lancér med influencere. Følg op med annoncer.</h2>
+  <div class="rec">
+    <div class="st"><span>1</span><small>Ved lanceringen</small><b>Influencer marketing</b><p>Håndværkere og anlægsgartnere viser maskinen i brug. Det er dét, der giver 11× flere likes.</p></div>
+    <div class="ar" aria-hidden="true">→</div>
+    <div class="st"><span>2</span><small>Derefter</small><b>Produktannoncering</b><p>Annoncer på Facebook og Instagram til dem, der har set indholdet, med klik videre til forhandleren.</p></div>
   </div>
   <p class="src" style="color:#a6a6a6;margin-top:26px">Instagram-tal er en vejledende stikprøve, set uden login i december 2026.</p>
 </div></section>

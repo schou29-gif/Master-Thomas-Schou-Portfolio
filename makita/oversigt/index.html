@@ -114,6 +114,13 @@ footer a{color:#fff}
 .ch b{display:block;font-family:var(--head);font-weight:700;text-transform:uppercase;font-size:15px}
 .ch span{color:var(--grey);font-size:13px}
 @media (max-width:900px){.chgrid{grid-template-columns:repeat(2,1fr)}}
+.smap{background:var(--light);border-bottom:1px solid var(--line);padding:18px 0}
+.smap .grid{display:grid;grid-template-columns:1fr 1fr 0.7fr;gap:22px}
+.smap h4{font-family:var(--head);font-weight:700;text-transform:uppercase;font-size:13px;letter-spacing:.12em;color:var(--teal);margin-bottom:8px}
+.smap ul{list-style:none;display:flex;flex-wrap:wrap;gap:6px}
+.smap a{display:inline-block;text-decoration:none;background:#fff;border:1px solid var(--line);border-radius:2px;padding:6px 10px;font-family:var(--head);font-weight:700;text-transform:uppercase;font-size:13px;letter-spacing:.03em}
+.smap a:hover{border-color:var(--teal);color:var(--teal)}
+@media (max-width:860px){.smap .grid{grid-template-columns:1fr;gap:14px}}
 </style>
   <script defer src="/analytics.js"></script>
 </head>
@@ -134,6 +141,12 @@ footer a{color:#fff}
     <li><a href="../dashboard/">Dashboard</a></li>
   </ul>
 </div></nav>
+
+<div class="smap" aria-label="Alle sider"><div class="wrap"><div class="grid">
+  <div><h4>Case 1 · Rundsaven</h4><ul><li><a href="../rundsav/">Kampagneside</a></li><li><a href="../rundsav/some/">Facebook og Instagram</a></li><li><a href="../rundsav/nyhedsbrev/">Nyhedsbrev</a></li><li><a href="../rundsav/#beregner">Sammenligning</a></li><li><a href="../rundsav/#koeb">Find forhandler</a></li><li><a href="../rundsav/#registrer">MyMakita</a></li><li><a href="Makita_Case1_HS014GZ.pdf" target="_blank" rel="noopener">Præsentation (PDF)</a></li></ul></div>
+  <div><h4>Case 2 · Rygblæseren</h4><ul><li><a href="../loevblaeser/">Kampagneside</a></li><li><a href="../loevblaeser/some/">Facebook og Instagram</a></li><li><a href="../loevblaeser/nyhedsbrev/">Nyhedsbrev</a></li><li><a href="../loevblaeser/#demodage">Demodage</a></li><li><a href="../loevblaeser/#beregner">Sammenligning</a></li><li><a href="../loevblaeser/#registrer">MyMakita</a></li><li><a href="Makita_Case2_UB004GZ.pdf" target="_blank" rel="noopener">Præsentation (PDF)</a></li></ul></div>
+  <div><h4>Fælles</h4><ul><li><a href="../dashboard/">KPI-dashboard</a></li><li><a href="#analyse">Analysen</a></li><li><a href="#kanaler">Kanal for kanal</a></li><li><a href="../">Jobsiden</a></li></ul></div>
+</div></div></div>
 
 <header class="hero"><div class="wrap">
   <div class="kicker" style="color:var(--teal-2)">Oversigt til samtalen · 17. december</div>

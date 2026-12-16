@@ -1,0 +1,318 @@
+<!DOCTYPE html>
+<html lang="da">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>KPI-dashboard (fiktive tal): Mit bud til Makita · Thomas Hansen</title>
+<meta name="robots" content="noindex, nofollow">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Roboto+Condensed:wght@400;700&display=swap" rel="stylesheet">
+<style>
+:root{--teal:#1F839F;--teal-2:#82BECD;--red:#EC1B24;--dark:#2A2D30;--grey:#595959;--light:#F6F6F6;--line:#E2E4E6;--white:#fff;
+  --head:'Roboto Condensed','Helvetica Neue LT Std','Helvetica Neue',Arial Narrow,Arial,sans-serif;--body:'Helvetica Neue',Helvetica,Arial,sans-serif;
+  --text-primary:#2A2D30;--text-secondary:#595959;--grid:#E9EBED;
+  --s1:#257de0;--s2:#f47230;--s3:#00b894;--s4:#f2a600}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:var(--body);color:var(--dark);background:var(--light);font-size:15px;line-height:1.5;-webkit-font-smoothing:antialiased}
+a{color:inherit}
+.wrap{max-width:1180px;margin:0 auto;padding:0 24px}
+h1,h2{font-family:var(--head);font-weight:700;text-transform:uppercase;line-height:1.05}
+.mitbud{background:var(--dark);color:#cfd3d6;font-size:13px}
+.mitbud .wrap{display:flex;justify-content:space-between;align-items:center;gap:14px;min-height:40px;padding-top:6px;padding-bottom:6px}
+.mitbud b{color:#fff}
+.mitbud a{color:#fff;text-decoration:none;border:1px solid #6b7075;border-radius:3px;padding:4px 10px;white-space:nowrap}
+.mitbud a:hover{background:#fff;color:var(--dark)}
+header.top{background:#fff;border-bottom:3px solid var(--teal);padding:22px 0 18px}
+header.top .wrap{display:flex;justify-content:space-between;align-items:flex-end;gap:16px;flex-wrap:wrap}
+.kicker{font-family:var(--head);font-weight:700;font-size:13px;letter-spacing:.14em;text-transform:uppercase;color:var(--teal);margin-bottom:4px}
+header.top h1{font-size:clamp(28px,4vw,40px)}
+.fict{display:inline-flex;align-items:center;gap:8px;background:#FFF4F4;border:1px solid var(--red);color:var(--dark);font-size:13px;padding:6px 10px;border-radius:3px}
+.fict b{color:var(--red)}
+/* Filtre */
+.filters{display:flex;flex-wrap:wrap;gap:18px;align-items:center;padding:16px 0}
+.fgroup{display:flex;align-items:center;gap:8px}
+.fgroup span{font-family:var(--head);font-weight:700;font-size:13px;text-transform:uppercase;letter-spacing:.06em;color:var(--grey)}
+.seg{display:inline-flex;border:1px solid #C7CCD0;border-radius:3px;overflow:hidden;background:#fff}
+.seg button{font:inherit;font-size:14px;border:0;background:#fff;padding:7px 12px;cursor:pointer;color:var(--dark);white-space:nowrap}
+.seg button+button{border-left:1px solid #C7CCD0}
+.seg button[aria-pressed="true"]{background:var(--teal);color:#fff;font-weight:700}
+.seg button:focus-visible{outline:2px solid var(--dark);outline-offset:-2px}
+.tbtn{margin-left:auto;font:inherit;font-size:14px;background:#fff;border:1px solid var(--teal);color:var(--teal);padding:7px 12px;border-radius:3px;cursor:pointer;font-weight:700}
+/* Kort */
+.grid{display:grid;gap:16px}
+.tiles{grid-template-columns:repeat(4,1fr)}
+.card{background:#fff;border:1px solid var(--line);padding:18px 20px}
+.card h2{font-size:18px;margin-bottom:2px}
+.card .desc{color:var(--text-secondary);font-size:13px;margin-bottom:10px}
+.tile .lbl{font-family:var(--head);font-weight:700;font-size:13px;text-transform:uppercase;letter-spacing:.06em;color:var(--text-secondary)}
+.tile .num{font-family:var(--head);font-weight:700;font-size:38px;line-height:1.1;color:var(--text-primary);margin:4px 0 2px;font-variant-numeric:tabular-nums}
+.tile .sub{font-size:13px;color:var(--text-secondary)}
+.tile.key{border-top:4px solid var(--teal)}
+.prog{height:6px;background:var(--grid);border-radius:3px;margin-top:8px;overflow:hidden}
+.prog div{height:100%;background:var(--teal);border-radius:3px}
+.two{grid-template-columns:2fr 1fr;margin-top:16px}
+.two2{grid-template-columns:1fr 1fr;margin-top:16px}
+/* Tragt */
+.funnel{display:grid;grid-template-columns:1fr auto 1fr auto 1fr;align-items:center;gap:8px;margin-top:6px}
+.fstep{background:var(--light);padding:12px 14px}
+.fstep .n{font-family:var(--head);font-weight:700;font-size:26px;font-variant-numeric:tabular-nums}
+.fstep .t{font-size:13px;color:var(--text-secondary)}
+.farrow{text-align:center;font-size:13px;color:var(--text-secondary);font-variant-numeric:tabular-nums}
+.farrow b{display:block;color:var(--teal);font-size:20px;line-height:1}
+/* Diagrammer */
+.chart{position:relative}
+.chart svg{display:block;width:100%;height:auto;overflow:visible}
+.legend{display:flex;flex-wrap:wrap;gap:6px 16px;margin:2px 0 8px;font-size:13px;color:var(--text-secondary)}
+.legend i{display:inline-block;width:12px;height:3px;border-radius:2px;margin-right:6px;vertical-align:middle}
+.tip{position:absolute;pointer-events:none;background:#fff;border:1px solid #C7CCD0;box-shadow:0 4px 14px rgba(0,0,0,.12);padding:8px 10px;font-size:13px;min-width:170px;opacity:0;transition:opacity .1s;z-index:5}
+.tip.on{opacity:1}
+.tip .h{font-weight:700;margin-bottom:4px;color:var(--text-primary)}
+.tip .r{display:flex;justify-content:space-between;gap:14px;color:var(--text-secondary);font-variant-numeric:tabular-nums}
+.tip .r i{display:inline-block;width:10px;height:3px;border-radius:2px;margin-right:6px;vertical-align:middle}
+.tip .r b{color:var(--text-primary)}
+/* Tabel */
+.tableview{display:none;margin-top:16px}
+.tableview.on{display:block}
+table{border-collapse:collapse;width:100%;font-size:14px;background:#fff}
+th,td{padding:7px 10px;border-bottom:1px solid var(--line);text-align:right;font-variant-numeric:tabular-nums}
+th:first-child,td:first-child,th:nth-child(2),td:nth-child(2){text-align:left}
+th{background:var(--dark);color:#fff;font-weight:700;font-size:13px}
+.note{font-size:13px;color:var(--text-secondary);margin:18px 0 6px}
+.how{margin-top:16px}
+.how ul{margin:6px 0 0 18px;color:var(--text-secondary);font-size:14px}
+.how li{margin:3px 0}
+footer{background:var(--dark);color:#cfd3d6;font-size:13px;padding:22px 0;margin-top:34px}
+footer .wrap{display:flex;justify-content:space-between;gap:14px;flex-wrap:wrap}
+footer a{color:#fff}
+@media (max-width:900px){.tiles{grid-template-columns:1fr 1fr}.two,.two2{grid-template-columns:1fr}}
+@media (max-width:560px){.mitbud .txt{display:none}.tiles{grid-template-columns:1fr}.funnel{grid-template-columns:1fr}.farrow b{transform:rotate(90deg)}.tbtn{margin-left:0}.filters{gap:12px}}
+</style>
+  <script defer src="/analytics.js"></script>
+</head>
+<body>
+
+<div class="mitbud"><div class="wrap">
+  <span><b>Mit bud · KPI-dashboard</b><span class="txt"> – sådan kunne opfølgningen på de sociale kampagner se ud. Lavet af Thomas Hansen, ikke en officiel Makita-side.</span></span>
+  <a href="../oversigt/">← Oversigt</a>
+</div></div>
+
+<header class="top"><div class="wrap">
+  <div>
+    <div class="kicker">Sociale kampagner · Facebook og Instagram · uge 1–8 efter lancering</div>
+    <h1>Fra klik til forhandler</h1>
+  </div>
+  <div class="fict"><b>Fiktive tal</b> Et eksempel på opsætningen, ikke Makitas data.</div>
+</div></header>
+
+<main class="wrap">
+  <div class="filters" role="group" aria-label="Filtre">
+    <div class="fgroup"><span id="lk">Kampagne</span>
+      <div class="seg" id="fCamp" aria-labelledby="lk">
+        <button aria-pressed="true" data-v="alle">Alle</button><button aria-pressed="false" data-v="saw">Rundsav</button><button aria-pressed="false" data-v="ub">Rygblæser</button>
+      </div></div>
+    <div class="fgroup"><span id="lc">Kanal</span>
+      <div class="seg" id="fChan" aria-labelledby="lc">
+        <button aria-pressed="true" data-v="alle">Alle</button><button aria-pressed="false" data-v="fb">Facebook</button><button aria-pressed="false" data-v="ig">Instagram</button>
+      </div></div>
+    <button class="tbtn" id="tToggle" aria-expanded="false" aria-controls="tableview">Vis som tabel</button>
+  </div>
+
+  <div class="grid tiles">
+    <div class="card tile"><div class="lbl">Rækkevidde</div><div class="num" id="kReach">–</div><div class="sub">personer nået, lagt sammen pr. kanal</div></div>
+    <div class="card tile"><div class="lbl">Engagement</div><div class="num" id="kEng">–</div><div class="sub" id="kEngSub">interaktioner pr. person nået</div></div>
+    <div class="card tile key"><div class="lbl">Klik til forhandler</div><div class="num" id="kClicks">–</div><div class="sub" id="kGoal">mål</div><div class="prog"><div id="kProg"></div></div></div>
+    <div class="card tile"><div class="lbl">Pris pr. klik</div><div class="num" id="kCpc">–</div><div class="sub" id="kSpend">medieforbrug</div></div>
+  </div>
+
+  <div class="card" style="margin-top:16px">
+    <h2>Tragten</h2>
+    <div class="desc">Fra annoncen bliver set, til kunden klikker videre til en forhandler.</div>
+    <div class="funnel">
+      <div class="fstep"><div class="n" id="fReach">–</div><div class="t">Rækkevidde</div></div>
+      <div class="farrow"><b>→</b><span id="fR1">–</span></div>
+      <div class="fstep"><div class="n" id="fInt">–</div><div class="t">Interaktioner</div></div>
+      <div class="farrow"><b>→</b><span id="fR2">–</span></div>
+      <div class="fstep"><div class="n" id="fClk">–</div><div class="t">Klik til "Find forhandler" / demodage</div></div>
+    </div>
+  </div>
+
+  <div class="grid two">
+    <div class="card">
+      <h2>Klik til forhandler pr. uge</h2>
+      <div class="desc">Ét spor pr. målgruppe. Gave-sporet topper op til jul, indkøberen klikker på demodage.</div>
+      <div class="legend" id="lineLegend"></div>
+      <div class="chart" id="lineChart"></div>
+    </div>
+    <div class="card">
+      <h2>Pris pr. klik</h2>
+      <div class="desc">Kroner pr. klik til forhandler, pr. spor og kanal.</div>
+      <div class="chart" id="cpcChart"></div>
+    </div>
+  </div>
+
+  <div class="grid two2">
+    <div class="card">
+      <h2>Ambassadørerne</h2>
+      <div class="desc">Klik til forhandler via hver ambassadørs eget link.</div>
+      <div class="chart" id="ambChart"></div>
+    </div>
+    <div class="card how">
+      <h2>Sådan læses det</h2>
+      <div class="desc">Hvad jeg ville følge op på hver uge.</div>
+      <ul>
+        <li><b>Klik til forhandler</b> er hovedtallet. Likes og rækkevidde er kun vejen derhen.</li>
+        <li><b>Pris pr. klik</b> afgør, hvor budgettet flyttes hen: til det spor og den kanal, der sender kunder videre billigst.</li>
+        <li><b>Ambassadørerne</b> måles på deres eget link, så vi kan se, hvem der faktisk sælger.</li>
+        <li><b>Næste skridt:</b> koble klik med sell-out fra forhandlerne og registreringer i MyMakita, så vi kan følge det hele vejen til salg.</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="tableview" id="tableview">
+    <div class="card"><h2>Tallene bag</h2><div class="desc">Samme filtre som ovenfor.</div><div id="tableWrap"></div></div>
+  </div>
+
+  <p class="note">Alle tal er fiktive og lavet til at vise opsætningen. Spor og kanaler følger kampagneplanen i de to cases.</p>
+</main>
+
+<footer><div class="wrap">
+  <span>Mit bud til Makita Elværktøj Danmark · Thomas Hansen · Fiktive tal</span>
+  <span><a href="../oversigt/">Oversigt</a> · <a href="../">Jobsiden</a></span>
+</div></footer>
+
+<script>
+(function(){
+  // ---- Fiktive data ----
+  var TRACKS=[
+    {id:'se',camp:'saw',name:'Rundsav · Erhverv',color:'var(--s1)',
+      fb:{reach:180000,int:5400,clicks:3100,spend:22000}, ig:{reach:240000,int:14200,clicks:4600,spend:28000},
+      w:[.06,.16,.18,.15,.13,.12,.10,.10]},
+    {id:'sg',camp:'saw',name:'Rundsav · Gave',color:'var(--s2)',
+      fb:{reach:260000,int:6800,clicks:4200,spend:25000}, ig:{reach:150000,int:5100,clicks:2000,spend:15000},
+      w:[.03,.05,.07,.10,.14,.18,.22,.21]},
+    {id:'ub',camp:'ub',name:'Rygblæser · Bruger',color:'var(--s3)',
+      fb:{reach:120000,int:3900,clicks:2200,spend:15000}, ig:{reach:210000,int:12600,clicks:3800,spend:22000},
+      w:[.08,.17,.18,.15,.12,.11,.10,.09]},
+    {id:'ui',camp:'ub',name:'Rygblæser · Indkøber',color:'var(--s4)',
+      fb:{reach:90000,int:1200,clicks:1400,spend:14000}, ig:{reach:40000,int:600,clicks:400,spend:5000},
+      w:[.05,.10,.12,.14,.16,.16,.14,.13]}
+  ];
+  var GOAL={alle:24000,saw:13000,ub:9000};
+  var AMB=[
+    {camp:'saw',name:'Tømrer A',v:1240},{camp:'saw',name:'Tømrer B',v:860},{camp:'saw',name:'Snedker C',v:610},{camp:'saw',name:'Tømrer D',v:330},
+    {camp:'ub',name:'Anlægsgartner A',v:980},{camp:'ub',name:'Anlægsgartner B',v:720},{camp:'ub',name:'Anlægsgartner C',v:410}
+  ];
+  var WEEKS=['Uge 1','Uge 2','Uge 3','Uge 4','Uge 5','Uge 6','Uge 7','Uge 8'];
+  var state={camp:'alle',chan:'alle'};
+  var fmt=function(n){return Math.round(n).toLocaleString('da-DK');};
+  var kr=function(n){return n.toLocaleString('da-DK',{minimumFractionDigits:2,maximumFractionDigits:2})+' kr.';};
+  var NS='http://www.w3.org/2000/svg';
+  function el(n,a,p){var e=document.createElementNS(NS,n);for(var k in a){var v=a[k];if((k==='fill'||k==='stroke')&&String(v).indexOf('var(')===0)e.style[k]=v;else e.setAttribute(k,v);}if(p)p.appendChild(e);return e;}
+  function chans(){return state.chan==='alle'?['fb','ig']:[state.chan];}
+  function tracks(){return TRACKS.filter(function(t){return state.camp==='alle'||t.camp===state.camp;});}
+  function sum(t,key){return chans().reduce(function(a,c){return a+t[c][key];},0);}
+  function weekly(t){var tot=sum(t,'clicks');var raw=t.w.map(function(x){return Math.round(tot*x);});return raw;}
+
+  function tiles(){
+    var ts=tracks(),R=0,I=0,K=0,S=0;
+    ts.forEach(function(t){R+=sum(t,'reach');I+=sum(t,'int');K+=sum(t,'clicks');S+=sum(t,'spend');});
+    document.getElementById('kReach').textContent=fmt(R);
+    document.getElementById('kEng').textContent=(I/R*100).toLocaleString('da-DK',{maximumFractionDigits:1})+' %';
+    document.getElementById('kEngSub').textContent=fmt(I)+' interaktioner';
+    document.getElementById('kClicks').textContent=fmt(K);
+    var g=GOAL[state.camp]*(state.chan==='alle'?1:(state.chan==='fb'?.45:.55));
+    document.getElementById('kGoal').textContent=Math.round(K/g*100)+' % af målet på '+fmt(g);
+    document.getElementById('kProg').style.width=Math.min(K/g*100,100)+'%';
+    document.getElementById('kCpc').textContent=kr(S/K);
+    document.getElementById('kSpend').textContent=fmt(S)+' kr. i medieforbrug';
+    document.getElementById('fReach').textContent=fmt(R);
+    document.getElementById('fInt').textContent=fmt(I);
+    document.getElementById('fClk').textContent=fmt(K);
+    document.getElementById('fR1').textContent=(I/R*100).toLocaleString('da-DK',{maximumFractionDigits:1})+' %';
+    document.getElementById('fR2').textContent=(K/I*100).toLocaleString('da-DK',{maximumFractionDigits:0})+' %';
+  }
+
+  function tipBox(host){var t=host.querySelector('.tip');if(!t){t=document.createElement('div');t.className='tip';host.appendChild(t);}return t;}
+  function placeTip(host,tip,x,y){var w=host.clientWidth,tw=tip.offsetWidth;var left=x+14;if(left+tw>w)left=x-tw-14;if(left<0)left=0;tip.style.left=left+'px';tip.style.top=Math.max(0,y-10)+'px';}
+
+  function line(){
+    var host=document.getElementById('lineChart');host.innerHTML='';
+    var ts=tracks(),data=ts.map(function(t){return {t:t,v:weekly(t)};});
+    var W=640,H=300,m={l:46,r:118,t:12,b:30},iw=W-m.l-m.r,ih=H-m.t-m.b;
+    var max=0;data.forEach(function(d){d.v.forEach(function(v){if(v>max)max=v;});});
+    var step=max>2000?500:(max>800?200:100);var top=Math.ceil(max/step)*step||step;
+    var X=function(i){return m.l+i*iw/(WEEKS.length-1);},Y=function(v){return m.t+ih-v/top*ih;};
+    var svg=el('svg',{viewBox:'0 0 '+W+' '+H,role:'img','aria-label':'Klik til forhandler pr. uge pr. spor'},host);
+    for(var g=0;g<=top;g+=step){el('line',{x1:m.l,x2:m.l+iw,y1:Y(g),y2:Y(g),stroke:'var(--grid)','stroke-width':1},svg);var tx=el('text',{x:m.l-8,y:Y(g)+4,'text-anchor':'end','font-size':11,fill:'var(--text-secondary)'},svg);tx.textContent=fmt(g);}
+    WEEKS.forEach(function(w,i){var tx=el('text',{x:X(i),y:H-8,'text-anchor':'middle','font-size':11,fill:'var(--text-secondary)'},svg);tx.textContent=w.replace('Uge ','U');});
+    // end labels, spread apart
+    var ends=data.map(function(d){return {d:d,y:Y(d.v[7])};}).sort(function(a,b){return a.y-b.y;});
+    for(var k=1;k<ends.length;k++){if(ends[k].y-ends[k-1].y<15)ends[k].y=ends[k-1].y+15;}
+    data.forEach(function(d){
+      var p=d.v.map(function(v,i){return (i?'L':'M')+X(i)+','+Y(v);}).join('');
+      el('path',{d:p,fill:'none',stroke:d.t.color,'stroke-width':2,'stroke-linejoin':'round','stroke-linecap':'round'},svg);
+    });
+    ends.forEach(function(e){var tx=el('text',{x:X(7)+8,y:e.y+4,'font-size':11,fill:'var(--text-primary)'},svg);tx.textContent=e.d.t.name.replace('Rundsav · ','Sav · ').replace('Rygblæser · ','Blæser · ');});
+    var cross=el('line',{y1:m.t,y2:m.t+ih,stroke:'#9AA0A6','stroke-width':1,opacity:0},svg);
+    var dots=data.map(function(d){return el('circle',{r:4.5,fill:d.t.color,stroke:'#fff','stroke-width':2,opacity:0},svg);});
+    var hit=el('rect',{x:m.l-10,y:m.t,width:iw+20,height:ih,fill:'transparent'},svg);
+    var tip=tipBox(host);
+    function show(i){
+      cross.setAttribute('x1',X(i));cross.setAttribute('x2',X(i));cross.setAttribute('opacity',1);
+      dots.forEach(function(c,j){c.setAttribute('cx',X(i));c.setAttribute('cy',Y(data[j].v[i]));c.setAttribute('opacity',1);});
+      var rows=data.slice().sort(function(a,b){return b.v[i]-a.v[i];}).map(function(d){return '<div class="r"><span><i style="background:'+d.t.color+'"></i>'+d.t.name+'</span><b>'+fmt(d.v[i])+'</b></div>';}).join('');
+      tip.innerHTML='<div class="h">'+WEEKS[i]+'</div>'+rows;tip.classList.add('on');
+      var r=svg.getBoundingClientRect(),sc=r.width/W;placeTip(host,tip,X(i)*sc,m.t*sc+10);
+    }
+    function idx(evt){var r=svg.getBoundingClientRect();var x=(evt.clientX-r.left)/r.width*W;return Math.max(0,Math.min(7,Math.round((x-m.l)/(iw/7))));}
+    hit.addEventListener('mousemove',function(e){show(idx(e));});
+    hit.addEventListener('mouseleave',function(){tip.classList.remove('on');cross.setAttribute('opacity',0);dots.forEach(function(c){c.setAttribute('opacity',0);});});
+    hit.addEventListener('touchstart',function(e){show(idx(e.touches[0]));},{passive:true});
+    var lg=document.getElementById('lineLegend');lg.innerHTML=data.map(function(d){return '<span><i style="background:'+d.t.color+'"></i>'+d.t.name+'</span>';}).join('');
+  }
+
+  function hbars(hostId,rows,fmtV,label){
+    var host=document.getElementById(hostId);host.innerHTML='';
+    var W=hostId==="cpcChart"?320:420,rowH=30,m={l:hostId==="cpcChart"?124:150,r:66,t:4,b:4},H=m.t+m.b+rows.length*rowH,iw=W-m.l-m.r;
+    var max=Math.max.apply(null,rows.map(function(r){return r.v;}))||1;
+    var svg=el('svg',{viewBox:'0 0 '+W+' '+H,role:'img','aria-label':label},host);
+    var tip=tipBox(host);
+    rows.forEach(function(r,i){
+      var y=m.t+i*rowH,bh=16,w=Math.max(2,r.v/max*iw);
+      if(r.group){var g=el('text',{x:0,y:y+rowH/2+4,'font-size':11,'font-weight':700,fill:'var(--text-primary)'},svg);g.textContent=r.group;}
+      var lb=el('text',{x:m.l-8,y:y+rowH/2+4,'text-anchor':'end','font-size':12,fill:'var(--text-secondary)'},svg);lb.textContent=r.name;
+      el('path',{d:'M'+m.l+','+(y+(rowH-bh)/2)+'h'+(w-4)+'a4,4 0 0 1 4,4v'+(bh-8)+'a4,4 0 0 1 -4,4h-'+(w-4)+'z',fill:'var(--teal)'},svg);
+      var vt=el('text',{x:m.l+w+6,y:y+rowH/2+4,'font-size':12,fill:'var(--text-primary)'},svg);vt.textContent=fmtV(r.v);
+      var hit=el('rect',{x:0,y:y,width:W,height:rowH,fill:'transparent'},svg);
+      hit.addEventListener('mousemove',function(e){tip.innerHTML='<div class="h">'+(r.full||r.name)+'</div><div class="r"><span>'+r.metric+'</span><b>'+fmtV(r.v)+'</b></div>'+(r.extra||'');tip.classList.add('on');var b=host.getBoundingClientRect();placeTip(host,tip,e.clientX-b.left,e.clientY-b.top);});
+      hit.addEventListener('mouseleave',function(){tip.classList.remove('on');});
+    });
+  }
+
+  function cpc(){
+    var rows=[];
+    tracks().forEach(function(t){chans().forEach(function(c,j){var d=t[c];rows.push({group:j===0?t.name.split(' · ')[1]:'',name:(c==='fb'?'Facebook':'Instagram'),full:t.name+' · '+(c==='fb'?'Facebook':'Instagram'),metric:'Pris pr. klik',v:d.spend/d.clicks,extra:'<div class="r"><span>Klik</span><b>'+fmt(d.clicks)+'</b></div>'});});});
+    hbars('cpcChart',rows,function(v){return v.toLocaleString('da-DK',{minimumFractionDigits:2,maximumFractionDigits:2})+' kr.';},'Pris pr. klik pr. spor og kanal');
+  }
+  function amb(){
+    var rows=AMB.filter(function(a){return state.camp==='alle'||a.camp===state.camp;}).map(function(a){return {name:a.name,full:a.name+(a.camp==='saw'?' · Rundsav':' · Rygblæser'),metric:'Klik til forhandler',v:a.v};});
+    hbars('ambChart',rows,fmt,'Klik til forhandler pr. ambassadør');
+  }
+  function table(){
+    var h='<table><thead><tr><th>Spor</th><th>Kanal</th><th>Rækkevidde</th><th>Interaktioner</th><th>Klik</th><th>Forbrug (kr.)</th><th>Pris pr. klik</th></tr></thead><tbody>';
+    tracks().forEach(function(t){chans().forEach(function(c){var d=t[c];h+='<tr><td>'+t.name+'</td><td>'+(c==='fb'?'Facebook':'Instagram')+'</td><td>'+fmt(d.reach)+'</td><td>'+fmt(d.int)+'</td><td>'+fmt(d.clicks)+'</td><td>'+fmt(d.spend)+'</td><td>'+kr(d.spend/d.clicks)+'</td></tr>';});});
+    h+='</tbody></table><table style="margin-top:12px"><thead><tr><th>Spor</th><th></th>'+WEEKS.map(function(w){return '<th>'+w+'</th>';}).join('')+'</tr></thead><tbody>';
+    tracks().forEach(function(t){h+='<tr><td>'+t.name+'</td><td>Klik</td>'+weekly(t).map(function(v){return '<td>'+fmt(v)+'</td>';}).join('')+'</tr>';});
+    h+='</tbody></table>';
+    document.getElementById('tableWrap').innerHTML='<div style="overflow-x:auto">'+h+'</div>';
+  }
+  function render(){tiles();line();cpc();amb();table();}
+  function seg(id,key){var g=document.getElementById(id);g.addEventListener('click',function(e){var b=e.target.closest('button');if(!b)return;g.querySelectorAll('button').forEach(function(x){x.setAttribute('aria-pressed',x===b?'true':'false');});state[key]=b.dataset.v;render();});}
+  seg('fCamp','camp');seg('fChan','chan');
+  var tb=document.getElementById('tToggle');tb.addEventListener('click',function(){var on=document.getElementById('tableview').classList.toggle('on');tb.setAttribute('aria-expanded',on);tb.textContent=on?'Skjul tabel':'Vis som tabel';});
+  render();
+})();
+</script>
+</body>
+</html>

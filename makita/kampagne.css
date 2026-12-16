@@ -316,3 +316,11 @@ footer a{color:#fff}
 /* Batteri-beregner, rundsav */
 .batbar{height:14px;background:#454a4f;border-radius:7px;overflow:hidden;margin:14px 0 10px}
 .batbar div{height:100%;background:var(--teal);border-radius:7px;transition:width .25s}
+
+.cmp{margin:18px 0 6px;display:grid;gap:8px}
+.cmp-row{display:grid;grid-template-columns:72px 1fr auto;align-items:center;gap:10px;font-size:14px}
+.cmp-row span{font-family:var(--head);font-weight:700;text-transform:uppercase}
+.cmp-row b{font-variant-numeric:tabular-nums;min-width:86px;text-align:right}
+.cmp-bar{height:14px;background:var(--light);border-radius:7px;overflow:hidden}
+.cmp-bar div{height:100%;background:var(--teal);border-radius:7px;transition:width .25s}
+.cmp-row.other .cmp-bar div{background:#8a8f94}

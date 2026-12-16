@@ -174,29 +174,30 @@
 
 <section class="calc" id="beregner"><div class="wrap">
   <div class="kicker" style="color:var(--teal-2)">Prøv selv</div>
-  <h2>Hvor langt rækker batteriet?</h2>
-  <p class="sub">Vælg batteri og hvor mange snit du tager på en arbejdsdag.</p>
+  <h2>HS014GZ mod de andre kompaktsave</h2>
+  <p class="sub">Vælg, hvad du sammenligner med, og hvor mange snit du tager på en arbejdsdag.</p>
   <div class="calc-grid">
     <div>
-      <label>Batteri</label>
-      <div class="seg" data-group="bat" id="batSeg">
-        <button aria-pressed="false" data-v="2.5">2,5 Ah</button>
-        <button aria-pressed="true" data-v="4">4,0 Ah</button>
-        <button aria-pressed="false" data-v="5">5,0 Ah</button>
-        <button aria-pressed="false" data-v="8">8,0 Ah</button>
+      <label>Sammenlign med</label>
+      <div class="seg" data-group="cmp" id="cmpSeg">
+        <button aria-pressed="false" data-v="12">12V-kompaktsav</button>
+        <button aria-pressed="true" data-v="18">18V-kompaktsav</button>
       </div>
       <label for="cuts">Snit pr. dag</label>
       <input type="range" id="cuts" min="50" max="1000" step="25" value="400">
       <div class="val"><span id="cutsV">400</span> snit</div>
     </div>
     <div class="result">
-      <div class="big"><span id="perCharge">257</span><small>snit pr. opladning</small></div>
-      <div class="batbar" aria-hidden="true"><div id="batFill"></div></div>
-      <p id="batTxt">Ét batteri klarer 64 % af dagen.</p>
-      <div class="verdict" id="batV">Tag 2 batterier med, eller lad op i frokostpausen.</div>
+      <div class="big"><span id="cmpBig">440 kg</span><small id="cmpUnit">mindre at løfte pr. dag</small></div>
+      <div class="cmp" aria-hidden="true">
+        <div class="cmp-row"><span>HS014GZ</span><div class="cmp-bar"><div id="barA"></div></div><b id="valA"></b></div>
+        <div class="cmp-row other"><span id="nameB">18V</span><div class="cmp-bar"><div id="barB"></div></div><b id="valB"></b></div>
+      </div>
+      <p id="cmpTxt"></p>
+      <div class="verdict" id="cmpV"></div>
     </div>
   </div>
-  <p class="fine" style="color:#cfd3d6">Udgangspunkt: Makitas test med BL4040F (4,0 Ah) gav 257 snit i 45 mm træ. Andre batterier er regnet om efter kapacitet (mit skøn). Tyndere materiale giver flere snit.</p>
+  <p class="fine" style="color:#cfd3d6">Tal fra producenternes datablade for kompaktsave i samme klasse, december 2026. Vægt er regnet uden batteri. Kilo pr. dag er mit skøn: saven løftes én gang pr. snit. Batteribehov bygger på Makitas test med 257 snit i 45 mm træ på et 4,0 Ah-batteri.</p>
 </div></section>
 
 <section class="details" id="funktioner"><div class="wrap">
@@ -313,18 +314,31 @@
 <script src="../kampagne.js"></script>
 <script>
 (function(){
-  var r=document.getElementById('cuts'), v=document.getElementById('cutsV'), pc=document.getElementById('perCharge'), fill=document.getElementById('batFill'), tx=document.getElementById('batTxt'), vd=document.getElementById('batV');
-  var PER_AH=257/4, ah=4;
+  var r=document.getElementById('cuts'), v=document.getElementById('cutsV'), big=document.getElementById('cmpBig'), unit=document.getElementById('cmpUnit'),
+      barA=document.getElementById('barA'), barB=document.getElementById('barB'), valA=document.getElementById('valA'), valB=document.getElementById('valB'),
+      nameB=document.getElementById('nameB'), tx=document.getElementById('cmpTxt'), vd=document.getElementById('cmpV');
+  var cmp='18', PER=257, KG_A=2.3, KG_B=3.4;
+  function fmt(n){return n.toLocaleString('da-DK');}
   function upd(){
     var c=+r.value; v.textContent=c;
-    var per=Math.round(PER_AH*ah); pc.textContent=per;
-    var share=per/c, n=Math.ceil(c/per);
-    fill.style.width=Math.min(share*100,100)+'%';
-    if(share>=1){tx.textContent='Ét batteri klarer hele dagen'+(share>=1.5?', med god margin.':'.');vd.className='verdict';vd.textContent='Ét batteri er nok. Lad op, når du kommer hjem.';}
-    else{tx.textContent='Ét batteri klarer '+Math.round(share*100)+' % af dagen.';vd.className='verdict no';vd.textContent= n<=3 ? 'Tag '+n+' batterier med, eller lad op i pauserne.' : 'Vælg et større batteri, eller tag flere med og lad op i pauserne.';}
+    var n=Math.ceil(c/PER);
+    if(cmp==='18'){
+      var kA=Math.round(c*KG_A), kB=Math.round(c*KG_B);
+      big.textContent=fmt(kB-kA)+' kg'; unit.textContent='mindre at løfte pr. dag';
+      nameB.textContent='18V'; valA.textContent=fmt(kA)+' kg'; valB.textContent=fmt(kB)+' kg';
+      barA.style.width=(kA/kB*100)+'%'; barB.style.width='100%';
+      tx.textContent='En 18V-kompaktsav vejer ca. 1,1 kg mere. Den skærer dybere (55–57 mm), men 45 mm træ klarer HS014GZ også i ét snit.';
+    } else {
+      big.textContent='+66 %'; unit.textContent='flere omdrejninger';
+      nameB.textContent='12V'; valA.textContent='6.400'; valB.textContent='3.600–3.850';
+      barA.style.width='100%'; barB.style.width=(3850/6400*100)+'%';
+      tx.textContent='Samme størrelse og samme skæredybde (47 mm mod 45–46 mm), men en klinge, der kører op til 78 % hurtigere.';
+    }
+    vd.textContent= n===1 ? 'Dine '+c+' snit klares på ét 4,0 Ah XGT-batteri, det samme som i resten af dine XGT-maskiner.'
+                          : 'Dine '+c+' snit kræver '+n+' × 4,0 Ah XGT-batterier, de samme som i resten af dine XGT-maskiner.';
   }
   r.addEventListener('input',upd);
-  document.getElementById('batSeg').addEventListener('pick',function(e){ah=+e.detail;upd();});
+  document.getElementById('cmpSeg').addEventListener('pick',function(e){cmp=e.detail;upd();});
   upd();
 })();
 </script>

@@ -1,0 +1,506 @@
+<!DOCTYPE html>
+<html lang="da">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Præsentation: Mit bud til Makita · Thomas Hansen</title>
+<meta name="robots" content="noindex, nofollow">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Roboto+Condensed:wght@400;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../some.css">
+<style>
+:root{--teal:#1F839F;--teal-2:#82BECD;--red:#EC1B24;--dark:#2A2D30;--grey:#595959;--light:#F6F6F6;--line:#E2E4E6;
+ --head:'Roboto Condensed','Helvetica Neue',Arial Narrow,Arial,sans-serif;--body:'Helvetica Neue',Helvetica,Arial,sans-serif}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{height:100%;background:#15171a;overflow:hidden}
+body{font-family:var(--body);color:var(--dark);-webkit-font-smoothing:antialiased}
+a{color:inherit}
+img,video{display:block;max-width:100%}
+h1,h2,h3,h4{font-family:var(--head);font-weight:700;text-transform:uppercase;line-height:1.02}
+#viewport{position:fixed;inset:0 0 44px 0;overflow:hidden}
+#stage{width:1280px;height:720px;position:absolute;left:50%;top:50%;transform-origin:center center;box-shadow:0 20px 60px rgba(0,0,0,.45)}
+.ps{position:absolute;inset:0;background:#fff;overflow:hidden;display:none;padding:54px 64px 58px}
+.ps.on{display:block}
+.ps:not(.on){display:none!important}
+body.grid .ps:not(.on){display:block!important}
+.ps.dark{background:var(--dark);color:#fff}
+.kick{font-family:var(--head);font-weight:700;font-size:15px;letter-spacing:.14em;text-transform:uppercase;color:var(--teal);margin-bottom:8px}
+.dark .kick{color:var(--teal-2)}
+.ps h2{font-size:46px;margin-bottom:26px;max-width:1080px}
+.foot{position:absolute;left:64px;right:64px;bottom:20px;display:flex;justify-content:space-between;font-size:12px;color:#8a8f94}
+.dark .foot{color:#8a8f94}
+.more{display:inline-flex;align-items:center;gap:6px;font-family:var(--head);font-weight:700;text-transform:uppercase;font-size:14px;letter-spacing:.04em;color:var(--teal);text-decoration:none;border:1px solid var(--teal);padding:7px 12px;border-radius:2px}
+.more:hover{background:var(--teal);color:#fff}
+.dark .more{color:#fff;border-color:#fff}
+.skon{display:inline-block;font-size:12px;font-style:italic;color:var(--grey);border:1px solid var(--line);background:var(--light);padding:2px 9px;border-radius:10px;margin-left:8px;vertical-align:middle;text-transform:none;letter-spacing:0;font-family:var(--body);font-weight:400}
+.chev{display:flex;gap:0;margin-bottom:26px}
+.chev i{width:16px;height:26px;background:var(--teal);clip-path:polygon(0 0,55% 0,100% 50%,55% 100%,0 100%,45% 50%);margin-right:-4px}
+/* cover */
+.ps.cover.on,body.grid .ps.cover{display:grid!important}
+.cover{grid-template-columns:1fr 1fr;padding:0}
+.cover .tx{padding:70px 64px}
+.cover h1{font-size:76px;margin:12px 0 26px}
+.cover .line{border-left:5px solid var(--red);padding-left:16px;font-family:var(--head);font-weight:700;font-size:26px;text-transform:uppercase;max-width:460px}
+.cover .meta{position:absolute;left:64px;bottom:54px;color:#a6a6a6;font-size:14px}
+.cover .img{background:#333 center/cover}
+/* stats */
+.stats{display:grid;grid-template-columns:1fr 1fr 1fr;gap:26px}
+.stat b{display:block;font-family:var(--head);font-size:76px;line-height:1;color:var(--teal)}
+.stat p{font-size:18px;color:var(--grey);margin-top:8px;max-width:330px}
+.so{margin-top:38px;background:var(--dark);color:#fff;padding:24px 28px;display:grid;grid-template-columns:auto 1fr auto;gap:22px;align-items:center}
+.so h3{font-size:26px;color:var(--teal-2)}
+.so p{font-size:19px}
+/* idea */
+.ps.idea.on,body.grid .ps.idea{display:grid!important}
+.idea{grid-template-columns:1.35fr 1fr;padding:0}
+.idea .tx{padding:70px 64px;display:flex;flex-direction:column;justify-content:center}
+.idea h1{font-size:66px;margin:10px 0 24px}
+.idea p{font-size:21px;color:var(--teal-2);max-width:560px}
+.idea .img{background:#333 center/cover}
+/* spor */
+.spor2{display:grid;grid-template-columns:1fr 1fr;gap:28px}
+.sp .tag{display:inline-block;font-family:var(--head);font-weight:700;text-transform:uppercase;font-size:14px;letter-spacing:.1em;padding:5px 12px;background:var(--dark);color:#fff}
+.sp.b .tag{background:var(--teal)}
+.sp .who{font-size:17px;color:var(--grey);margin:12px 0 14px;min-height:46px}
+.sp .prom{background:var(--dark);color:#fff;font-family:var(--head);font-weight:700;text-transform:uppercase;font-size:32px;line-height:1.05;padding:22px 24px;min-height:120px;display:flex;align-items:center}
+.sp.b .prom{background:var(--teal)}
+.sp ol{list-style:none;margin-top:18px;display:grid;gap:12px}
+.sp li{display:grid;grid-template-columns:36px 1fr;gap:12px;align-items:center;font-size:19px;font-weight:700}
+.sp li span{width:36px;height:36px;border-radius:50%;background:var(--dark);color:#fff;display:grid;place-items:center;font-family:var(--head);font-size:17px}
+.sp.b li span{background:var(--teal)}
+/* phones */
+.prow{display:flex;gap:26px;align-items:flex-start}
+.prow .pcol{width:236px;flex:none}
+.prow .pcol h3{font-size:16px;margin-bottom:8px}
+.prow .pcol .spor{margin-bottom:8px}
+.prow .under{display:none}
+.prow .phone{border-radius:28px;padding:8px}
+.prow .screen{border-radius:21px}
+.prow .fb .tx{font-size:12px}
+.prow .fb .im{aspect-ratio:4/3}
+.prow .reel .scene p{font-size:17px}
+.side{flex:1;display:grid;gap:18px;padding-top:30px}
+.side div{border-left:4px solid var(--teal);padding-left:14px}
+.side b{display:block;font-family:var(--head);text-transform:uppercase;font-size:18px}
+.side p{font-size:17px;color:var(--grey)}
+.ig .prow{gap:22px}
+.ig .prow .pcol{width:218px}
+.ig .reel .scene{bottom:70px}
+/* ipad */
+.ipadwrap{display:grid;grid-template-columns:690px 1fr;gap:36px;align-items:start}
+.ipad{background:var(--dark);border-radius:28px;padding:16px}
+.ipad .scr{background:#fff;border-radius:10px;overflow:hidden}
+.ipad .top{background:var(--teal);color:#fff;display:flex;justify-content:space-between;align-items:center;padding:10px 14px;font-family:var(--head);font-weight:700;text-transform:uppercase;font-size:16px}
+.ipad .tabs{display:flex;gap:6px}
+.ipad .tabs span{font-size:12px;padding:4px 10px;border-radius:3px;border:1px solid #fff}
+.ipad .tabs span.on{background:#fff;color:var(--teal)}
+.ipad .body{display:grid;grid-template-columns:150px 1fr;gap:16px;padding:16px}
+.ipad table{border-collapse:collapse;width:100%;font-size:14px}
+.ipad th,.ipad td{border:1px solid #d3d3d3;padding:6px 8px;text-align:left}
+.ipad thead th{background:var(--dark);color:#fff}
+.ipad thead th.mk{background:var(--teal)}
+.ipad td.mk{font-weight:700}
+.ipad .args{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;background:var(--light);margin:0 16px 16px;padding:12px}
+.ipad .args b{display:block;color:var(--red);font-size:14px}
+.ipad .args p{font-size:13px}
+.ipad .src{font-size:10.5px;color:var(--grey);padding:0 16px 12px}
+.ipad ul{list-style:none;display:grid;gap:8px;font-size:15px}
+.ipad ul li::before{content:"▸ ";color:var(--teal)}
+/* web */
+.webwrap{display:grid;grid-template-columns:640px 1fr;gap:40px;align-items:start}
+.browser{border:1px solid var(--line);box-shadow:0 8px 24px rgba(0,0,0,.08)}
+.browser .bar{background:var(--light);border-bottom:1px solid var(--line);font-size:12px;color:var(--grey);padding:6px 12px}
+.browser img{width:100%;height:400px;object-fit:cover;object-position:top}
+.pts{list-style:none;display:grid;gap:16px}
+.pts li{font-size:20px;border-left:4px solid var(--teal);padding-left:14px}
+.pts li b{display:block;font-family:var(--head);text-transform:uppercase;font-size:19px}
+.pts li span{color:var(--grey);font-size:17px}
+/* chain */
+.chain{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-top:6px}
+.chain div{background:var(--light);padding:22px 20px;min-height:200px;position:relative}
+.chain div.last{background:var(--dark);color:#fff}
+.chain small{font-family:var(--head);font-weight:700;color:var(--teal);font-size:28px}
+.chain b{display:block;font-family:var(--head);text-transform:uppercase;font-size:22px;margin:6px 0}
+.chain p{font-size:16px;color:var(--grey)}
+.chain .last p{color:var(--teal-2)}
+/* plan */
+.plan{display:grid;grid-template-columns:repeat(4,1fr);gap:22px;position:relative;margin-top:10px}
+.plan::before{content:"";position:absolute;left:20px;right:20px;top:20px;height:2px;background:var(--line)}
+.plan div{position:relative}
+.plan .n{width:42px;height:42px;border-radius:50%;background:var(--teal);color:#fff;display:grid;place-items:center;font-family:var(--head);font-weight:700;font-size:19px;position:relative}
+.plan .hot .n{background:var(--red)}
+.plan small{display:block;margin-top:16px;font-weight:700;color:var(--teal);font-size:16px}
+.plan .hot small{color:var(--red)}
+.plan h3{font-size:28px;margin:4px 0 12px}
+.plan ul{list-style:none;display:grid;gap:8px;font-size:17px;color:var(--grey)}
+.plan li::before{content:"• ";color:var(--teal)}
+/* funnel */
+.mwrap{display:grid;grid-template-columns:1fr 430px;gap:36px;align-items:start}
+.fun{display:grid;gap:10px}
+.fun div{background:var(--teal);color:#fff;padding:14px 20px;font-size:16px}
+.fun div b{display:block;font-family:var(--head);text-transform:uppercase;font-size:21px}
+.fun div:nth-child(2){margin:0 30px}.fun div:nth-child(3){margin:0 60px}.fun div:nth-child(4){margin:0 90px;background:var(--red)}
+.lev{display:grid;gap:12px}
+.lev div{border-left:4px solid var(--teal);padding-left:14px;font-size:17px;color:var(--grey)}
+.lev b{display:block;font-family:var(--head);text-transform:uppercase;font-size:19px;color:var(--dark)}
+.ns{margin-top:22px;background:var(--dark);color:#fff;padding:16px 22px;font-size:19px}
+.ns b{color:var(--teal-2);font-family:var(--head);text-transform:uppercase;margin-right:8px}
+/* summary */
+.sum{display:grid;grid-template-columns:1fr 300px;gap:50px;align-items:start}
+.sum ol{list-style:none;display:grid;gap:22px}
+.sum li{display:grid;grid-template-columns:44px 1fr;gap:16px}
+.sum li span{width:44px;height:44px;border-radius:50%;background:var(--teal);display:grid;place-items:center;font-family:var(--head);font-weight:700;font-size:20px}
+.sum li b{display:block;font-size:24px}
+.sum li p{color:var(--teal-2);font-size:18px}
+.qr{background:#fff;color:var(--dark);padding:20px;text-align:center}
+.qr img{width:200px;height:200px;margin:0 auto 10px}
+.qr b{font-family:var(--head);text-transform:uppercase;font-size:18px;display:block}
+.qr a{font-size:13px;color:var(--teal)}
+.thanks{font-family:var(--head);font-weight:700;text-transform:uppercase;font-size:44px;margin-top:34px}
+/* hjul */
+.hjs{display:grid;grid-template-columns:510px 1fr;gap:50px;align-items:start;margin-top:-14px}
+.hjw .hjul{width:510px;height:510px}
+/* chrome */
+#bar{position:fixed;left:0;right:0;bottom:0;height:44px;background:#0e1012;color:#cfd3d6;display:flex;align-items:center;gap:14px;padding:0 14px;font-size:13px;font-family:var(--body);z-index:5}
+#bar button,#bar a{background:transparent;border:1px solid #454a4f;color:#fff;border-radius:3px;padding:5px 11px;font-size:13px;cursor:pointer;text-decoration:none;font-family:inherit}
+#bar button:hover,#bar a:hover{background:#2a2d30}
+#bar .prog{flex:1;height:4px;background:#2a2d30;border-radius:2px;overflow:hidden}
+#bar .prog div{height:100%;background:var(--teal);width:0;transition:width .2s}
+#bar .case{font-weight:700;color:#fff;min-width:190px}
+#bar .keys{color:#8a8f94}
+#notes{position:fixed;left:0;right:0;bottom:44px;max-height:34vh;overflow:auto;background:#fffbea;color:#2a2d30;border-top:3px solid #f2a600;padding:14px 22px;font-size:17px;line-height:1.5;display:none;z-index:4}
+#notes.on{display:block}
+#notes b{display:block;font-size:12px;text-transform:uppercase;letter-spacing:.1em;color:#8a6d00;margin-bottom:4px}
+body.grid #viewport{position:fixed;inset:0 0 44px 0;overflow:auto;display:block;padding:20px}
+body.grid #stage{position:static;transform:none!important;width:auto;height:auto;display:grid;grid-template-columns:repeat(auto-fill,320px);gap:16px;box-shadow:none;justify-content:center}
+body.grid .ps{display:block;position:relative;width:1280px;height:720px;transform:scale(.25);transform-origin:0 0;margin-right:-960px;margin-bottom:-540px;cursor:pointer;outline:4px solid transparent}
+body.grid .ps.on{outline-color:var(--teal)}
+body.grid .gwrap{width:320px;height:180px;overflow:hidden}
+@media (max-width:760px){#bar .case,#bar #c1b,#bar #c2b,#bar #fsB,#bar #notesB{display:none}}
+@media (prefers-reduced-motion:reduce){#bar .prog div{transition:none}}
+</style>
+<script defer src="/analytics.js"></script>
+</head>
+<body>
+<div id="viewport"><div id="stage">
+<section class="ps dark cover" data-case="Case 1 · Rundsav XGT® HS014GZ" data-title="Forside" aria-label="Skærm 1 af 20: Forside"><div class="tx"><div class="chev"><i></i><i></i></div><div class="kick">Case 1 · Nyhedslancering</div>
+<h1>Rundsav XGT®<br>HS014GZ</h1><div class="line">Solidt håndværk kræver solide maskiner.</div>
+<div class="meta">Thomas Schou Hansen · Makita Danmark · 17. december 2026</div></div>
+<div class="img" style="background-image:url('../rundsav/img/HS014G_act_1.jpg')"></div><aside class="notes" hidden>Tak fordi jeg måtte komme. Jeg præsenterer fra hjemmesiden, fordi jeg har bygget kampagnen, ikke kun tegnet den. Rækkefølgen er: analysen, idéen, de to spor, de fire kanaler og til sidst plan og måling. Alt, jeg ikke viser her, ligger på undersiderne.</aside></section>
+<section class="ps " data-case="Case 1 · Rundsav XGT® HS014GZ" data-title="Analysen" aria-label="Skærm 2 af 20: Analysen"><div class="kick">Analysen <span class="skon">mit skøn</span></div><h2>Håndværkerne skal sælge saven</h2>
+<div class="stats">
+<div class="stat"><b>11×</b><p>flere likes, når en håndværker viser maskinen frem, end på Makitas egne opslag</p></div>
+<div class="stat"><b>Nr. 2</b><p>på rækkevidde i Norden. Norge viser håndværkere i halvdelen af feedet</p></div>
+<div class="stat"><b>40V</b><p>eneste kompakte sav på 40V. Det skal vises i brug, ikke kun nævnes</p></div>
+</div>
+<div class="so"><h3>Derfor</h3><p>3–5 håndværker-ambassadører med hvert sit link til "Find forhandler"</p><a class="more" href="../analyse/" target="_blank" rel="noopener">Hele analysen →</a></div><div class="foot"><span>Case 1 · Rundsav XGT® HS014GZ · Thomas Schou Hansen</span><span></span></div><aside class="notes" hidden>Jeg startede med analysen. Når en håndværker viser en Makita-maskine frem, får opslaget cirka 11 gange flere likes end jeres egne. Danmark har næsthøjest rækkevidde i Norden, og Norge bruger håndværker-samarbejder i halvdelen af feedet. Og saven er den eneste kompakte sav på 40V. Konklusionen: håndværkerne skal sælge saven for os. Derfor 3 til 5 faste ambassadører, der hver får sit eget link, så vi kan måle, hvem der sender kunder til forhandlerne. Antallet er mit skøn. Hele analysen med lande og konkurrenter ligger på analysesiden.</aside></section>
+<section class="ps dark idea" data-case="Case 1 · Rundsav XGT® HS014GZ" data-title="Idéen" aria-label="Skærm 3 af 20: Idéen"><div class="tx"><div class="kick">Kampagneidéen</div><h1>Solidt håndværk kræver solide maskiner.</h1>
+<p>Vi hylder håndværket, ikke kun maskinen. Ambassadørerne viser deres arbejde, og HS014GZ er maskinen bag.</p></div>
+<div class="img" style="background-image:url('../rundsav/img/HS014G_act_2.jpg')"></div><aside class="notes" hidden>Analysen siger, at håndværkerne skal sælge saven. Derfor er idéen: Solidt håndværk kræver solide maskiner. Linjen går igen i Reels, annoncer, på iPad’en og i butikken. Og det er en platform, ikke en enkeltkampagne: den kan genbruges på næste XGT-nyhed. Det ser I i case 2.</aside></section>
+<section class="ps " data-case="Case 1 · Rundsav XGT® HS014GZ" data-title="To spor" aria-label="Skærm 4 af 20: To spor"><div class="kick">To spor <span class="skon">mit skøn</span></div><h2>Samme sav, to løfter</h2>
+<div class="spor2">
+<div class="sp"><span class="tag">Erhverv · hovedspor</span><p class="who">Tømrere og montører, der saver inde hos kunden</p><div class="prom">Fuld skæredybde. Helt ind til væggen.</div>
+<ol><li><span>1</span>47 mm i én arbejdsgang</li><li><span>2</span>Planskæring ved væggen</li><li><span>3</span>AWS: rent hos kunden</li></ol></div>
+<div class="sp b"><span class="tag">Privat · sidespor</span><p class="who">Gavekøberen og den, der renoverer selv</p><div class="prom">Til den du elsker, der har næsten alt.</div>
+<ol><li><span>1</span>Professionelt værktøj</li><li><span>2</span>Soft start og elektrisk bremse</li><li><span>3</span>Gavepakke med batteri og lader</li></ol></div>
+</div><div class="foot"><span>Case 1 · Rundsav XGT® HS014GZ · Thomas Schou Hansen</span><span></span></div><aside class="notes" hidden>Erhverv er hovedsporet: tømrere, snedkere, gulvlæggere og montører, der køber på kapacitet, præcision og tid. Løftet er fuld skæredybde, helt ind til væggen. Kommercielt giver de volumen, mersalg af tilbehør og flere XGT-maskiner. Privat er sidesporet: dem, der køber gaven. Saven leveres uden batteri og lader, så gavepakken giver en større kurv, især til jul og fars dag. Fordelingen er mit skøn.</aside></section>
+<section class="ps " data-case="Case 1 · Rundsav XGT® HS014GZ" data-title="Facebook" aria-label="Skærm 5 af 20: Facebook"><div class="kick">Kanal 1 · Facebook <span class="skon">mit forslag</span></div><h2>Én annonce pr. spor</h2>
+<div class="prow"><div class="pcol">
+      <span class="spor">Erhverv</span>
+      <div class="phone"><div class="screen fb">
+        <div class="sbar"><span>9:41</span><span>●●● ▮</span></div>
+        <div class="ph"><div class="av">M</div><div><b>Makita Danmark</b><small>Sponsoreret · 🌐</small></div></div>
+        <div class="tx">NYHED til fagfolk 🔥 Rundsav XGT® HS014GZ: 47 mm skæredybde i en kompakt sav, og den skærer helt ind til væggen 💨</div>
+        <div class="im" role="img" aria-label="Kompakt sav. Fuld skæredybde." style="background-image:url('../rundsav/img/HS014G_act_1.jpg')"></div>
+        <div class="lk"><div><small>makita.dk</small><b>Kompakt sav. Fuld skæredybde.</b></div><a class="cta" href="../rundsav/#koeb">Find forhandler</a></div>
+        <div class="act"><span>👍 Synes godt om</span><span>💬 Kommentér</span><span>↗ Del</span></div>
+      </div></div>
+    </div><div class="pcol">
+      <span class="spor b">Privat</span>
+      <div class="phone"><div class="screen fb">
+        <div class="sbar"><span>9:41</span><span>●●● ▮</span></div>
+        <div class="ph"><div class="av">M</div><div><b>Makita Danmark</b><small>Sponsoreret · 🌐</small></div></div>
+        <div class="tx">Til den du elsker, der har næsten alt 🎁 Rundsav XGT® HS014GZ: klar som gavepakke med batteri og lader.</div>
+        <div class="im" role="img" aria-label="Gavepakken til jul og fars dag" style="background-image:url('../rundsav/img/HS014G_act_2.jpg')"></div>
+        <div class="lk"><div><small>makita.dk</small><b>Gavepakken til jul og fars dag</b></div><a class="cta" href="../rundsav/#t-privat">Læs mere</a></div>
+        <div class="act"><span>👍 Synes godt om</span><span>💬 Kommentér</span><span>↗ Del</span></div>
+      </div></div>
+    </div><div class="side">
+<div><b>Målretning</b><p>Erhverv: håndværksfag og byggeri. Privat: gavekøbere.</p></div>
+<div><b>Klik</b><p>Erhverv til forhandleren. Privat til gavepakken.</p></div>
+<div><b>Retargeting</b><p>Besøgende på makita.dk ser deres eget spor igen.</p></div>
+<p><a class="more" href="../rundsav/some/#facebook" target="_blank" rel="noopener">Se Facebook-siden →</a></p></div></div><div class="foot"><span>Case 1 · Rundsav XGT® HS014GZ · Thomas Schou Hansen</span><span></span></div><aside class="notes" hidden>På Facebook er der én annonce pr. spor. Erhverv får kapacitet og støv hos kunden og sendes til forhandleren. Privat spiller på gaven og sendes til gavepakken. Formaterne er billede og kort video fra Makitas eget materiale, og dem, der har været på makita.dk, får annoncen fra deres eget spor igen.</aside></section>
+<section class="ps ig" data-case="Case 1 · Rundsav XGT® HS014GZ" data-title="Instagram" aria-label="Skærm 6 af 20: Instagram"><div class="kick">Kanal 2 · Instagram</div><h2>I jeres egen tone, med jeres håndværkere</h2>
+<div class="prow"><div class="pcol">
+      <span class="spor">Erhverv</span>
+      <h3>Reel med en tømrer</h3>
+      <div class="phone"><div class="screen">
+        <div class="reel" style="background-image:url('../rundsav/img/HS014G_act_2.jpg')" data-scenes="0–3 s~Gulvlisten skal skæres helt ind til væggen 😅|3–9 s~Bundplade af, 15° vip, snittet sidder|9–13 s~47 mm i ét snit, støvsugeren starter selv|13–15 s~Solidt håndværk kræver solide maskiner">
+          
+          <div class="prog"><div></div></div>
+          <div class="rtop">Reels</div>
+          <div class="scene"><small>0–3 s</small><p>Gulvlisten skal skæres helt ind til væggen 😅</p></div>
+          <div class="side"><span><i>♡</i>Synes</span><span><i>💬</i></span><span><i>↗</i></span></div>
+          <div class="rfoot"><b>tømrer_ambassadør</b><br>Reklame for @makitadanmark 🛠️</div>
+        </div>
+      </div></div>
+      <p class="under">Manus på 15 sekunder. Teksten skifter med scenerne.</p>
+    </div><div class="pcol">
+      <span class="spor">Erhverv</span>
+      <h3>Karrusel: 3 fordele</h3>
+      <div class="phone"><div class="screen ig">
+        <div class="sbar"><span>9:41</span><span>●●● ▮</span></div>
+        <div class="ph"><div class="av">M</div><div><b>makitadanmark</b><small>Horsens, Danmark</small></div></div>
+        <div class="car" aria-label="Karrusel, swipe for flere billeder"><div class="sl" style="background-image:url('../rundsav/img/HS014GZ.jpg')"><em>1/3</em><span>NY 🔥</span></div><div class="sl" style="background-image:url('../rundsav/img/HS014G_act_1.jpg')"><em>2/3</em><span>47 mm</span></div><div class="sl" style="background-image:url('../rundsav/img/HS014G_act_2.jpg')"><em>3/3</em><span>Ind til væggen</span></div></div>
+        <div class="dots"><i class="on"></i><i></i><i></i></div>
+        <div class="icons"><span>♡ 1.248</span><span>💬 37</span><span>↗</span></div>
+        <div class="cap"><b>makitadanmark</b> 3 fordele ved vores nye HS014GZ 🛠️🔥</div>
+      </div></div>
+      <p class="under">Swipe i billederne.</p>
+    </div><div class="pcol">
+      <span class="spor b">Privat</span>
+      <h3>Gave-Reel 🎁</h3>
+      <div class="phone"><div class="screen">
+        <div class="reel" style="background-image:url('../rundsav/img/HS014G_act_1.jpg')" data-scenes="0–3 s~Til den du elsker, der har næsten alt 🎁|3–8 s~Gaven pakkes op|8–13 s~Første snit helt ind til væggen|13–15 s~Gavepakken. Find din forhandler">
+          
+          <div class="prog"><div></div></div>
+          <div class="rtop">Reels</div>
+          <div class="scene"><small>0–3 s</small><p>Til den du elsker, der har næsten alt 🎁</p></div>
+          <div class="side"><span><i>♡</i>Synes</span><span><i>💬</i></span><span><i>↗</i></span></div>
+          <div class="rfoot"><b>makitadanmark</b><br>Gavepakken 🎁</div>
+        </div>
+      </div></div>
+      <p class="under">Manus på 15 sekunder. Teksten skifter med scenerne.</p>
+    </div><div class="side"><div><b>Det virker allerede</b><p>Samarbejder, uformel tone og 3-fordele.</p></div>
+<p><a class="more" href="../rundsav/some/#instagram" target="_blank" rel="noopener">Se Instagram-siden →</a></p></div></div><div class="foot"><span>Case 1 · Rundsav XGT® HS014GZ · Thomas Schou Hansen</span><span></span></div><aside class="notes" hidden>På Instagram bygger jeg på det, der allerede virker hos jer: samarbejder med danske håndværkere, en uformel tone og jeres 3-fordele-format. Et Reel med en tømrer i den kendte opskrift: et hverdagsøjeblik, maskinen løser det, og så forhandleren. En karrusel. Og en gavevideo til privatsporet. Ugen før kører en teaser: Noget nyt er på vej.</aside></section>
+<section class="ps " data-case="Case 1 · Rundsav XGT® HS014GZ" data-title="iPad" aria-label="Skærm 7 af 20: iPad"><div class="kick">Kanal 3 · Sælgerens iPad</div><h2>Derfor slår den konkurrenterne</h2>
+<div class="ipadwrap"><div class="ipad"><div class="scr">
+<div class="top"><span>Nyhed · Rundsav XGT® HS014GZ</span><span class="tabs"><span class="on">Tømrer</span><span>Byggemarked</span></span></div>
+<div class="body"><img src="../rundsav/img/HS014GZ.jpg" alt="HS014GZ">
+<table><thead><tr><th></th><th class="mk">HS014GZ</th><th>12V-save</th><th>18V-save</th></tr></thead><tbody>
+<tr><td>Omdr./min.</td><td class="mk">6.400</td><td>3.600–3.850</td><td>–</td></tr>
+<tr><td>Skæredybde</td><td class="mk">47 mm</td><td>45–46 mm</td><td>55–57 mm</td></tr>
+<tr><td>Vægt*</td><td class="mk">2,3 kg</td><td>2,2–2,4 kg</td><td>3,4–4,1 kg</td></tr>
+<tr><td>Batteri</td><td class="mk">40V XGT</td><td>12V</td><td>18V</td></tr></tbody></table></div>
+<div class="args"><div><b>Kraften</b><p>6.400 mod 3.600–3.850 på 12V</p></div><div><b>Størrelsen</b><p>1–2 kg lettere end 18V</p></div><div><b>Batteriet</b><p>Samme 40V som resten af XGT</p></div></div>
+<div class="src">*Producenternes oplysninger, december 2026.</div></div></div>
+<div class="side" style="padding-top:0">
+<div><b>Tømreren</b><p>40V-kraft i 12V-størrelse, på de batterier han har.</p></div>
+<div><b>Byggemarkedet</b><p>Én sav, der slår 12V på kraft og 18V på vægt.</p></div>
+<div><b>Sælgerne først</b><p>Arket er klar to uger før lanceringen.</p></div>
+<p><a class="more" href="../rundsav/#beregner" target="_blank" rel="noopener">Prøv sammenligningen →</a></p></div></div><div class="foot"><span>Case 1 · Rundsav XGT® HS014GZ · Thomas Schou Hansen</span><span></span></div><aside class="notes" hidden>iPad’en er til tømrerne og byggemarkederne. De ved, hvad en rundsav kan, så arket handler om, hvor den slår konkurrenterne i samme klasse. Mod 12V-savene fra Milwaukee og DeWalt: samme størrelse og skæredybde, men 6.400 omdrejninger mod 3.600 til 3.850. Mod 18V-savene fra Bosch og Festool: 1 til 2 kilo lettere. Og den kører på samme 40V-batteri som resten af XGT. Sælgerne får arket to uger før, så de kan argumenterne, før kunderne spørger.</aside></section>
+<section class="ps " data-case="Case 1 · Rundsav XGT® HS014GZ" data-title="Hjemmesiden" aria-label="Skærm 8 af 20: Hjemmesiden"><div class="kick">Kanal 4 · Hjemmesiden</div><h2>Alle veje ender hos forhandleren</h2>
+<div class="webwrap"><div class="browser"><div class="bar">makita.dk/product/hs014g.html · mit eksempel</div><img src="img/web_rundsav.jpg" alt="Kampagnesiden for rundsaven"></div>
+<ul class="pts">
+<li><b>To indgange</b><span>"Til fagfolk" og "Som gave". Hvert spors annonce lander på sin egen.</span></li>
+<li><b>Find forhandler</b><span>Postnummer → nærmeste forhandler med saven.</span></li>
+<li><b>Forhandlerne</b><span>Lanceringspakke, plakat og hyldestopper i mediebanken.</span></li>
+<li><a class="more" href="../rundsav/" target="_blank" rel="noopener">Åbn kampagnesiden →</a></li></ul></div><div class="foot"><span>Case 1 · Rundsav XGT® HS014GZ · Thomas Schou Hansen</span><span></span></div><aside class="notes" hidden>Hjemmesiden har én produktside med to indgange: til fagfolk og som gave. Annoncerne fra hvert spor lander på deres egen indgang. I dag er Find forhandler på makita.dk en generel søgning, ikke koblet til produktet. Mit forslag er, at alle kanaler ender hos en forhandler, og at forhandlerne får en færdig lanceringspakke i mediebanken med opslag, plakat og hyldestopper. Mediebanken kender jeg fra Design Eyewear Group, hvor knap 10.000 optikere hentede materiale. Kampagnesiden har også nyhedsbrev og registrering i MyMakita.</aside></section>
+<section class="ps " data-case="Case 1 · Rundsav XGT® HS014GZ" data-title="Kampagnehjul" aria-label="Skærm 9 af 20: Kampagnehjul"><div class="kick">Kampagnehjul <span class="skon">mit skøn</span></div><h2>Tre faser, to spor</h2>
+<div class="hjs"><div class="hjw"><svg class="hjul" viewBox="0 0 660 660" role="img" aria-labelledby="hj-rundsav-t" xmlns="http://www.w3.org/2000/svg" style="font-family:'Helvetica Neue',Helvetica,Arial,sans-serif"><title id="hj-rundsav-t">Kampagnehjul for Rundsav XGT® HS014GZ: tre faser med sell-in inderst og sell-out yderst</title><path d="M335.7,4.0 A326,326 0 0 1 615.1,488.0 L578.4,467.7 A284,284 0 0 0 335.0,46.0 Z" fill="#2A2D30"/><path d="M334.9,50.0 A280,280 0 0 1 574.9,465.7 L488.3,417.8 A181,181 0 0 0 333.2,149.0 Z" fill="#82BECD"/><path d="M333.1,152.0 A178,178 0 0 1 485.7,416.3 L397.3,367.3 A77,77 0 0 0 331.3,253.0 Z" fill="#E3F1F5"/><text x="446.0" y="253.0" text-anchor="middle" dominant-baseline="middle" font-size="16" font-weight="400" fill="#2A2D30">Træning</text><text x="446.0" y="273.0" text-anchor="middle" dominant-baseline="middle" font-size="16" font-weight="400" fill="#2A2D30">iPad og POS</text><text x="531.8" y="203.0" text-anchor="middle" dominant-baseline="middle" font-size="17" font-weight="700" fill="#2A2D30">Teaser og</text><text x="531.8" y="224.0" text-anchor="middle" dominant-baseline="middle" font-size="17" font-weight="700" fill="#2A2D30">ambassadører</text><path id="hjp-rundsav-0" d="M345.6,31.4 A299.0,299.0 0 0 1 596.4,465.7" fill="none"/><text font-size="15" font-weight="700" fill="#fff" letter-spacing="1.5"><textPath href="#hjp-rundsav-0" startOffset="50%" text-anchor="middle">PRE-LAUNCH <tspan fill="#82BECD" font-weight="400" letter-spacing="0">· Uge −8 til −1</tspan></textPath></text><path d="M609.4,497.9 A326,326 0 0 1 50.6,497.9 L86.6,476.3 A284,284 0 0 0 573.4,476.3 Z" fill="#2A2D30"/><path d="M570.0,474.2 A280,280 0 0 1 90.0,474.2 L174.9,423.2 A181,181 0 0 0 485.1,423.2 Z" fill="#EC1B24"/><path d="M482.6,421.7 A178,178 0 0 1 177.4,421.7 L264.0,369.7 A77,77 0 0 0 396.0,369.7 Z" fill="#FBDADC"/><text x="330.0" y="454.0" text-anchor="middle" dominant-baseline="middle" font-size="16" font-weight="400" fill="#2A2D30">Plakat og</text><text x="330.0" y="474.0" text-anchor="middle" dominant-baseline="middle" font-size="16" font-weight="400" fill="#2A2D30">hyldestopper</text><text x="330.0" y="552.5" text-anchor="middle" dominant-baseline="middle" font-size="17" font-weight="700" fill="#fff">Reels og</text><text x="330.0" y="573.5" text-anchor="middle" dominant-baseline="middle" font-size="17" font-weight="700" fill="#fff">annoncer</text><path id="hjp-rundsav-1" d="M70.9,498.3 A309.0,309.0 0 0 0 589.1,498.3" fill="none"/><text font-size="15" font-weight="700" fill="#fff" letter-spacing="1.5"><textPath href="#hjp-rundsav-1" startOffset="50%" text-anchor="middle">LAUNCH <tspan fill="#82BECD" font-weight="400" letter-spacing="0">· Uge 0–2</tspan></textPath></text><path d="M44.9,488.0 A326,326 0 0 1 324.3,4.0 L325.0,46.0 A284,284 0 0 0 81.6,467.7 Z" fill="#2A2D30"/><path d="M85.1,465.7 A280,280 0 0 1 325.1,50.0 L326.8,149.0 A181,181 0 0 0 171.7,417.8 Z" fill="#1F839F"/><path d="M174.3,416.3 A178,178 0 0 1 326.9,152.0 L328.7,253.0 A77,77 0 0 0 262.7,367.3 Z" fill="#D6EAF0"/><text x="214.0" y="253.0" text-anchor="middle" dominant-baseline="middle" font-size="16" font-weight="400" fill="#2A2D30">Salgs-</text><text x="214.0" y="273.0" text-anchor="middle" dominant-baseline="middle" font-size="16" font-weight="400" fill="#2A2D30">opfølgning</text><text x="128.2" y="203.0" text-anchor="middle" dominant-baseline="middle" font-size="17" font-weight="700" fill="#fff">Cases og</text><text x="128.2" y="224.0" text-anchor="middle" dominant-baseline="middle" font-size="17" font-weight="700" fill="#fff">retargeting</text><path id="hjp-rundsav-2" d="M63.6,465.7 A299.0,299.0 0 0 1 314.4,31.4" fill="none"/><text font-size="15" font-weight="700" fill="#fff" letter-spacing="1.5"><textPath href="#hjp-rundsav-2" startOffset="50%" text-anchor="middle">POST-LAUNCH <tspan fill="#82BECD" font-weight="400" letter-spacing="0">· Uge 3–12</tspan></textPath></text><circle cx="330" cy="330" r="74" fill="#2A2D30"/><text x="330" y="322" text-anchor="middle" font-size="12" fill="#82BECD" font-weight="700">XGT®</text><text x="330" y="344" text-anchor="middle" font-size="19" fill="#fff" font-weight="700">HS014GZ</text></svg></div><div class="side" style="padding-top:0">
+<div style="border-color:#82BECD"><b>Sell-in · inderst</b><p>Forhandlerne: træning, salgsargumenter, POS og lager.</p></div>
+<div><b>Sell-out · yderst</b><p>Slutbrugerne: demo, SoMe, ambassadører og trafik til forhandlerne.</p></div>
+<p><a class="more" href="../kampagnehjul/#rundsav" target="_blank" rel="noopener">Se faserne i detaljer →</a></p></div></div><div class="foot"><span>Case 1 · Rundsav XGT® HS014GZ · Thomas Schou Hansen</span><span></span></div><aside class="notes" hidden>Lanceringen har tre faser. Pre-launch, 4 til 8 uger før: forhandlerne trænes og får iPad-ark og POS, ambassadørerne får saven, og vi teaser. Launch, uge 0 til 2: plakat og hyldestopper i butikken, ambassadørernes Reels og annoncer, der sender til forhandleren, og en pressemeddelelse. Post-launch, uge 3 til 12: salgsopfølgning, kundecases og tests, retargeting, og gavepakken i gavesæsonen. Hele vejen kører to parallelle spor: sell-in mod forhandlerne og sell-out mod slutbrugerne, fordi Makita sælger gennem et forhandlernetværk. Timingen er mit skøn.</aside></section>
+<section class="ps " data-case="Case 1 · Rundsav XGT® HS014GZ" data-title="Måling" aria-label="Skærm 10 af 20: Måling"><div class="kick">Måling</div><h2>Fra klik til kasse</h2>
+<div class="mwrap"><div><div class="fun"><div><b>Kendskab</b>Rækkevidde og visninger af Reels</div><div><b>Interesse</b>Klik til produktsiden</div><div><b>Handling</b>Klik på "Find forhandler"</div><div><b>Salg</b>Sell-in, sell-out og kroner pr. kurv</div></div>
+<div class="ns"><b>Det vigtigste tal</b>solgte HS014GZ via forhandlerne mod salgsmålet</div></div>
+<div class="lev"><div><b>Budgettet følger salget</b>Hver uge flyttes pengene derhen, hvor salget er størst pr. krone.</div>
+<div><b>Pr. spor og kanal</b>Erhverv, privat, Facebook og Instagram hver for sig.</div>
+<p><a class="more" href="../dashboard/" target="_blank" rel="noopener">Se dashboardet (fiktive tal) →</a></p></div></div><div class="foot"><span>Case 1 · Rundsav XGT® HS014GZ · Thomas Schou Hansen</span><span></span></div><aside class="notes" hidden>Jeg måler hele vejen fra klik til kasse. Likes og rækkevidde er kun første trin. Det, der tæller, er klik til forhandleren, sell-in, sell-out og hvor meget der ligger i kurven, fx hvor mange der køber batteri og lader med. Salg er forhandlere gange kunder pr. forhandler gange kroner pr. kurv. Hver uge flytter jeg budgettet derhen, hvor vi får mest salg pr. krone. Dashboardet viser, hvordan det kunne se ud, med fiktive tal.</aside></section>
+<section class="ps dark" data-case="Case 1 · Rundsav XGT® HS014GZ" data-title="Opsummering 1" aria-label="Skærm 11 af 20: Opsummering 1"><div class="kick">Opsummering · case 1</div><h2>Målet er salg</h2>
+<div class="sum"><ol>
+<li><span>1</span><div><b>Håndværkerne sælger saven</b><p>Ambassadører i hverdagen, målt på klik til forhandler.</p></div></li>
+<li><span>2</span><div><b>Sælgerne først</b><p>Forhandlerne er klar, før kunderne spørger.</p></div></li>
+<li><span>3</span><div><b>Budgettet følger salget</b><p>Sell-in, sell-out og en større kurv.</p></div></li></ol>
+<div class="qr"><img src="img/qr_rundsav.png" alt="QR-kode til kampagnesiden"><b>Scan og prøv den</b><a href="../rundsav/" target="_blank" rel="noopener">thomasframarketing.dk/makita/rundsav</a></div></div><div class="foot"><span>Case 1 · Rundsav XGT® HS014GZ · Thomas Schou Hansen</span><span></span></div><aside class="notes" hidden>Kort opsummeret: håndværkerne sælger saven, sælgerne og forhandlerne er klar først, og budgettet følger salget. Scan koden, så kan I prøve kampagnesiden på mobilen. Så går jeg videre til case 2, hvor jeg kun viser det, der er anderledes.</aside></section>
+<section class="ps dark cover" data-case="Case 2 · Rygblæser XGT® UB004GZ" data-title="Forside 2" aria-label="Skærm 12 af 20: Forside 2"><div class="tx"><div class="chev"><i></i><i></i></div><div class="kick">Case 2 · Samme platform</div>
+<h1>Rygblæser XGT®<br>UB004GZ</h1><div class="line">Fra tømreren til anlægsgartneren.</div>
+<div class="meta">Thomas Schou Hansen · Makita Danmark · 17. december 2026</div></div>
+<div class="img" style="background-image:url('../loevblaeser/img/UB004G_act_2.jpg')"></div><aside class="notes" hidden>Case 2 bygger på samme idé: Solidt håndværk kræver solide maskiner. Nu er det anlægsgartneren. Det nye er, at den, der bruger blæseren, ofte ikke er den, der køber den. Derfor viser jeg kun det, der er anderledes.</aside></section>
+<section class="ps " data-case="Case 2 · Rygblæser XGT® UB004GZ" data-title="Analysen 2" aria-label="Skærm 13 af 20: Analysen 2"><div class="kick">Analysen <span class="skon">mit skøn</span></div><h2>Vis kraften, og giv indkøberen beviset</h2>
+<div class="stats">
+<div class="stat"><b>32 N</b><p>mest blæsekraft blandt batteri-rygblæserne</p></div>
+<div class="stat"><b>65 cm³</b><p>Makitas egen sammenligning med benzin. Argumentet for at skifte</p></div>
+<div class="stat"><b>22.000</b><p>følgere: den største danske profil blandt havemærkerne</p></div>
+</div>
+<div class="so"><h3>Derfor</h3><p>Anlægsgartnere viser kraften. Indkøberen får dokumentation og en demodag.</p><a class="more" href="../analyse/#case2" target="_blank" rel="noopener">Hele analysen →</a></div><div class="foot"><span>Case 2 · Rygblæser XGT® UB004GZ · Thomas Schou Hansen</span><span></span></div><aside class="notes" hidden>UB004GZ har den højeste lufthastighed og blæsekraft blandt batteri-rygblæserne fra Stihl, Husqvarna og EGO. Makita sammenligner den selv med en 65 kubik benzinblæser. Den største benzinmodel har mere kraft, men vejer cirka 3 kilo mere. På Instagram er Makita den største danske profil blandt havemærkerne, dobbelt så stor som Stihl. Derfor to slags aktivering: anlægsgartnere viser kraften, og indkøberen får dokumentation og en demodag.</aside></section>
+<section class="ps " data-case="Case 2 · Rygblæser XGT® UB004GZ" data-title="To spor 2" aria-label="Skærm 14 af 20: To spor 2"><div class="kick">To spor <span class="skon">mit skøn</span></div><h2>Én blæser, to beslutningstagere</h2>
+<div class="spor2">
+<div class="sp"><span class="tag">Brugeren</span><p class="who">Anlægsgartnere, ejendomsservice og greenkeepere</p><div class="prom">Kraften fra benzin. Uden dunken.</div>
+<ol><li><span>1</span>96 m/s og 32 N</li><li><span>2</span>To batterier, skifter selv</li><li><span>3</span>XPT mod støv og vand</li></ol></div>
+<div class="sp b"><span class="tag">Indkøberen</span><p class="who">Drift og indkøb i kommuner, boligforeninger og golf</p><div class="prom">Samme arbejde. Uden udstødning.</div>
+<ol><li><span>1</span>Ingen udstødning, lavere støj</li><li><span>2</span>Tidligt i boligområder</li><li><span>3</span>XGT til hele maskinparken</li></ol></div>
+</div><div class="foot"><span>Case 2 · Rygblæser XGT® UB004GZ · Thomas Schou Hansen</span><span></span></div><aside class="notes" hidden>Brugeren bruger maskinen hver dag og køber på kraft, komfort og driftstid. Løftet er: kraften fra benzin, uden dunken. Indkøberen køber ind til flåden og ser på arbejdsmiljø, støj og økonomi. Løftet er: samme arbejde, uden udstødning. Kommercielt kommer volumen fra flåder og rammeaftaler, og hver blæser bruger to batterier.</aside></section>
+<section class="ps " data-case="Case 2 · Rygblæser XGT® UB004GZ" data-title="Facebook 2" aria-label="Skærm 15 af 20: Facebook 2"><div class="kick">Kanal 1 · Facebook <span class="skon">mit forslag</span></div><h2>Én annonce pr. spor</h2>
+<div class="prow"><div class="pcol">
+      <span class="spor">Bruger</span>
+      <div class="phone"><div class="screen fb">
+        <div class="sbar"><span>9:41</span><span>●●● ▮</span></div>
+        <div class="ph"><div class="av">M</div><div><b>Makita Danmark</b><small>Sponsoreret · 🌐</small></div></div>
+        <div class="tx">NYHED til anlægsgartneren 🍂 Rygblæser XGT® UB004GZ: blæsekraft som en 65 cm³ benzinblæser og ingen dunk 💪</div>
+        <div class="im" role="img" aria-label="Benzinkraft. Uden dunken." style="background-image:url('../loevblaeser/img/UB004G_act_2.jpg')"></div>
+        <div class="lk"><div><small>makita.dk</small><b>Benzinkraft. Uden dunken.</b></div><a class="cta" href="../loevblaeser/#koeb">Find forhandler</a></div>
+        <div class="act"><span>👍 Synes godt om</span><span>💬 Kommentér</span><span>↗ Del</span></div>
+      </div></div>
+    </div><div class="pcol">
+      <span class="spor b">Indkøber</span>
+      <div class="phone"><div class="screen fb">
+        <div class="sbar"><span>9:41</span><span>●●● ▮</span></div>
+        <div class="ph"><div class="av">M</div><div><b>Makita Danmark</b><small>Sponsoreret · 🌐</small></div></div>
+        <div class="tx">Samme arbejde. Uden udstødning. Rygblæser XGT® UB004GZ: kraft som benzin og lavere støj. Mød den på en demodag.</div>
+        <div class="im" role="img" aria-label="Prøv den på en demodag" style="background-image:url('../loevblaeser/img/UB004G_act_1.jpg')"></div>
+        <div class="lk"><div><small>makita.dk</small><b>Prøv den på en demodag</b></div><a class="cta" href="../loevblaeser/#demodage">Se demodage</a></div>
+        <div class="act"><span>👍 Synes godt om</span><span>💬 Kommentér</span><span>↗ Del</span></div>
+      </div></div>
+    </div><div class="side">
+<div><b>Brugeren</b><p>Have og park, ejendomsservice. Klik til forhandleren.</p></div>
+<div><b>Indkøberen</b><p>Drift og indkøb. Klik til demodage-kalenderen.</p></div>
+<div><b>Tip</b><p>Indkøberen nås også godt på LinkedIn.</p></div>
+<p><a class="more" href="../loevblaeser/some/#facebook" target="_blank" rel="noopener">Se Facebook-siden →</a></p></div></div><div class="foot"><span>Case 2 · Rygblæser XGT® UB004GZ · Thomas Schou Hansen</span><span></span></div><aside class="notes" hidden>Én annonce pr. spor. Brugeren får kraften og platformslinjen og sendes til forhandleren. Indkøberen får arbejdsmiljøet og sendes til kalenderen med demodage. Indkøberen kan også nås godt på LinkedIn, men det er et forslag ud over de fire kanaler.</aside></section>
+<section class="ps ig" data-case="Case 2 · Rygblæser XGT® UB004GZ" data-title="Instagram 2" aria-label="Skærm 16 af 20: Instagram 2"><div class="kick">Kanal 2 · Instagram</div><h2>Anlægsgartnerne viser kraften</h2>
+<div class="prow"><div class="pcol">
+      <span class="spor">Bruger</span>
+      <h3>Reel med en anlægsgartner</h3>
+      <div class="phone"><div class="screen">
+        <div class="reel" style="background-image:url('../loevblaeser/img/UB004G_action_poster.jpg')" data-scenes="0–3 s~Våde blade i græsset 😅|3–8 s~Fladdysen tager de våde blade|8–12 s~Batteri 1 tomt, den skifter selv|12–15 s~Solidt håndværk kræver solide maskiner">
+          <video src="../loevblaeser/img/UB004G_action.mp4" muted loop playsinline autoplay preload="metadata" poster="../loevblaeser/img/UB004G_action_poster.jpg"></video>
+          <div class="prog"><div></div></div>
+          <div class="rtop">Reels</div>
+          <div class="scene"><small>0–3 s</small><p>Våde blade i græsset 😅</p></div>
+          <div class="side"><span><i>♡</i>Synes</span><span><i>💬</i></span><span><i>↗</i></span></div>
+          <div class="rfoot"><b>anlægsgartner_ambassadør</b><br>Reklame for @makitadanmark 🍂</div>
+        </div>
+      </div></div>
+      <p class="under">Manus på 15 sekunder. Teksten skifter med scenerne.</p>
+    </div><div class="pcol">
+      <span class="spor">Bruger</span>
+      <h3>Karrusel: 3 fordele</h3>
+      <div class="phone"><div class="screen ig">
+        <div class="sbar"><span>9:41</span><span>●●● ▮</span></div>
+        <div class="ph"><div class="av">M</div><div><b>makitadanmark</b><small>Horsens, Danmark</small></div></div>
+        <div class="car" aria-label="Karrusel, swipe for flere billeder"><div class="sl" style="background-image:url('../loevblaeser/img/UB004GZ.jpg')"><em>1/3</em><span>NY 🔥</span></div><div class="sl" style="background-image:url('../loevblaeser/img/UB004G_act_2.jpg')"><em>2/3</em><span>96 m/s</span></div><div class="sl" style="background-image:url('../loevblaeser/img/UB004G_C1C0.jpg')"><em>3/3</em><span>2 batterier</span></div></div>
+        <div class="dots"><i class="on"></i><i></i><i></i></div>
+        <div class="icons"><span>♡ 1.248</span><span>💬 37</span><span>↗</span></div>
+        <div class="cap"><b>makitadanmark</b> 3 fordele ved vores nye rygblæser 🍂🔥</div>
+      </div></div>
+      <p class="under">Swipe i billederne.</p>
+    </div><div class="pcol">
+      <span class="spor b">Indkøber</span>
+      <h3>Reel: kl. 7 i et boligområde</h3>
+      <div class="phone"><div class="screen">
+        <div class="reel" style="background-image:url('../loevblaeser/img/UB004G_act_1.jpg')" data-scenes="0–3 s~Kl. 7.00. Naboerne sover stadig 😴|3–8 s~Driftslederen starter blæseren|8–12 s~Ingen udstødning, lavere støj|12–15 s~Mød den på en demodag">
+          
+          <div class="prog"><div></div></div>
+          <div class="rtop">Reels</div>
+          <div class="scene"><small>0–3 s</small><p>Kl. 7.00. Naboerne sover stadig 😴</p></div>
+          <div class="side"><span><i>♡</i>Synes</span><span><i>💬</i></span><span><i>↗</i></span></div>
+          <div class="rfoot"><b>makitadanmark</b><br>Kører også som annonce 📅</div>
+        </div>
+      </div></div>
+      <p class="under">Manus på 15 sekunder. Teksten skifter med scenerne.</p>
+    </div><div class="side"><div><b>Samme opskrift</b><p>Hverdagsøjeblik, maskinen løser det, så forhandleren.</p></div>
+<p><a class="more" href="../loevblaeser/some/#instagram" target="_blank" rel="noopener">Se Instagram-siden →</a></p></div></div><div class="foot"><span>Case 2 · Rygblæser XGT® UB004GZ · Thomas Schou Hansen</span><span></span></div><aside class="notes" hidden>Igen er det håndværkerne, der viser maskinen, nu anlægsgartnere. Reelen følger opskriften fra jeres egne samarbejder. Karrusellen bruger 3-fordele-formatet. Og til indkøberen et Reel om at arbejde klokken 7 i et boligområde, som også kører som annonce mod drift og indkøb.</aside></section>
+<section class="ps " data-case="Case 2 · Rygblæser XGT® UB004GZ" data-title="iPad 2" aria-label="Skærm 17 af 20: iPad 2"><div class="kick">Kanal 3 · Sælgerens iPad</div><h2>Én nyhed, to salgssamtaler</h2>
+<div class="ipadwrap"><div class="ipad"><div class="scr">
+<div class="top"><span>Nyhed · Rygblæser XGT® UB004GZ</span><span class="tabs"><span class="on">Bruger</span><span>Indkøber</span></span></div>
+<div class="body"><img src="../loevblaeser/img/UB004GZ.jpg" alt="UB004GZ"><div>
+<b style="color:var(--teal)">3 grunde for brugeren</b><ul style="margin:8px 0 14px"><li>Blæsekraft som en 65 cm³ benzinblæser</li><li>To batterier, skifter selv</li><li>Cruise control og justerbart greb</li></ul>
+<b style="color:var(--teal)">Spørg kunden</b><ul style="margin-top:8px"><li>Hvor mange benzinblæsere har I i dag?</li><li>Har I allerede XGT-batterier?</li></ul></div></div>
+<div class="args"><div><b>Sælg med</b><p>2 × BL4080H og lader</p></div><div><b>Tilbehør</b><p>Batteriholder, støttebælte, dyse 81</p></div><div><b>Demo</b><p>Demo-blæser hos udvalgte forhandlere</p></div></div></div></div>
+<div class="side" style="padding-top:0">
+<div><b>Brugeren</b><p>Kraft og driftstid. Mersalg: to batterier.</p></div>
+<div><b>Indkøberen</b><p>Invitér til demodag, og regn på skiftet fra benzin.</p></div>
+<p><a class="more" href="../loevblaeser/#beregner" target="_blank" rel="noopener">Prøv sammenligningen →</a></p></div></div><div class="foot"><span>Case 2 · Rygblæser XGT® UB004GZ · Thomas Schou Hansen</span><span></span></div><aside class="notes" hidden>iPad-arket har to faner. Til brugeren: kraft, komfort og driftstid, og mersalg af to batterier og tilbehør, så maskinen er klar til en hel dag. Til indkøberen: støj, arbejdsmiljø og økonomi. Sælgeren inviterer til en demodag og regner på, hvad det koster at skifte flåden. Udvalgte forhandlere får en demo-blæser.</aside></section>
+<section class="ps " data-case="Case 2 · Rygblæser XGT® UB004GZ" data-title="Hjemmesiden 2" aria-label="Skærm 18 af 20: Hjemmesiden 2"><div class="kick">Kanal 4 · Hjemmesiden <span class="skon">mit forslag</span></div><h2>Indkøberen skal prøve den, før de køber</h2>
+<div class="chain">
+<div><small>1</small><b>Annoncen</b><p>"Mød den på en demodag"</p></div>
+<div><small>2</small><b>Produktsiden</b><p>Kalender med demodage og datablad med støjtal</p></div>
+<div><small>3</small><b>Demodagen</b><p>Hos Makita i Horsens, hos forhandleren eller ude hos kunden</p></div>
+<div class="last"><small>4</small><b>Ordren</b><p>Blæsere, to batterier pr. maskine og ladere</p></div>
+</div>
+<p style="margin-top:28px;display:flex;gap:12px"><a class="more" href="../loevblaeser/#demodage" target="_blank" rel="noopener">Se demodage-kalenderen →</a><a class="more" href="../loevblaeser/" target="_blank" rel="noopener">Åbn kampagnesiden →</a></p><div class="foot"><span>Case 2 · Rygblæser XGT® UB004GZ · Thomas Schou Hansen</span><span></span></div><aside class="notes" hidden>Produktsiden har to indgange, anlægsgartneren og indkøberen, og en kalender med demodage. Når en kommune skal skifte fra benzin til batteri, vil den prøve maskinen i sin egen hverdag først. Derfor går vejen fra annonce til produktside, til demodag og til en ordre på flåden. Vi måler klik på demodage, fremmøde og hvor mange der bliver til en ordre. Demodage og demo-maskiner er mit forslag.</aside></section>
+<section class="ps " data-case="Case 2 · Rygblæser XGT® UB004GZ" data-title="Kampagnehjul 2" aria-label="Skærm 19 af 20: Kampagnehjul 2"><div class="kick">Kampagnehjul <span class="skon">mit skøn</span></div><h2>Sælg ind før sæsonen, aktivér i løvfaldet</h2>
+<div class="hjs"><div class="hjw"><svg class="hjul" viewBox="0 0 660 660" role="img" aria-labelledby="hj-loevblaeser-t" xmlns="http://www.w3.org/2000/svg" style="font-family:'Helvetica Neue',Helvetica,Arial,sans-serif"><title id="hj-loevblaeser-t">Kampagnehjul for Rygblæser XGT® UB004GZ: tre faser med sell-in inderst og sell-out yderst</title><path d="M335.7,4.0 A326,326 0 0 1 615.1,488.0 L578.4,467.7 A284,284 0 0 0 335.0,46.0 Z" fill="#2A2D30"/><path d="M334.9,50.0 A280,280 0 0 1 574.9,465.7 L488.3,417.8 A181,181 0 0 0 333.2,149.0 Z" fill="#82BECD"/><path d="M333.1,152.0 A178,178 0 0 1 485.7,416.3 L397.3,367.3 A77,77 0 0 0 331.3,253.0 Z" fill="#E3F1F5"/><text x="446.0" y="253.0" text-anchor="middle" dominant-baseline="middle" font-size="16" font-weight="400" fill="#2A2D30">Træning og</text><text x="446.0" y="273.0" text-anchor="middle" dominant-baseline="middle" font-size="16" font-weight="400" fill="#2A2D30">demo-blæsere</text><text x="531.8" y="203.0" text-anchor="middle" dominant-baseline="middle" font-size="17" font-weight="700" fill="#2A2D30">Teaser og</text><text x="531.8" y="224.0" text-anchor="middle" dominant-baseline="middle" font-size="17" font-weight="700" fill="#2A2D30">ambassadører</text><path id="hjp-loevblaeser-0" d="M345.6,31.4 A299.0,299.0 0 0 1 596.4,465.7" fill="none"/><text font-size="15" font-weight="700" fill="#fff" letter-spacing="1.5"><textPath href="#hjp-loevblaeser-0" startOffset="50%" text-anchor="middle">PRE-LAUNCH <tspan fill="#82BECD" font-weight="400" letter-spacing="0">· Jul–aug</tspan></textPath></text><path d="M609.4,497.9 A326,326 0 0 1 50.6,497.9 L86.6,476.3 A284,284 0 0 0 573.4,476.3 Z" fill="#2A2D30"/><path d="M570.0,474.2 A280,280 0 0 1 90.0,474.2 L174.9,423.2 A181,181 0 0 0 485.1,423.2 Z" fill="#EC1B24"/><path d="M482.6,421.7 A178,178 0 0 1 177.4,421.7 L264.0,369.7 A77,77 0 0 0 396.0,369.7 Z" fill="#FBDADC"/><text x="330.0" y="454.0" text-anchor="middle" dominant-baseline="middle" font-size="16" font-weight="400" fill="#2A2D30">Roll-up og</text><text x="330.0" y="474.0" text-anchor="middle" dominant-baseline="middle" font-size="16" font-weight="400" fill="#2A2D30">plakat</text><text x="330.0" y="552.5" text-anchor="middle" dominant-baseline="middle" font-size="17" font-weight="700" fill="#fff">Demodage</text><text x="330.0" y="573.5" text-anchor="middle" dominant-baseline="middle" font-size="17" font-weight="700" fill="#fff">og Reels</text><path id="hjp-loevblaeser-1" d="M70.9,498.3 A309.0,309.0 0 0 0 589.1,498.3" fill="none"/><text font-size="15" font-weight="700" fill="#fff" letter-spacing="1.5"><textPath href="#hjp-loevblaeser-1" startOffset="50%" text-anchor="middle">LAUNCH <tspan fill="#82BECD" font-weight="400" letter-spacing="0">· Sep (uge 0–2)</tspan></textPath></text><path d="M44.9,488.0 A326,326 0 0 1 324.3,4.0 L325.0,46.0 A284,284 0 0 0 81.6,467.7 Z" fill="#2A2D30"/><path d="M85.1,465.7 A280,280 0 0 1 325.1,50.0 L326.8,149.0 A181,181 0 0 0 171.7,417.8 Z" fill="#1F839F"/><path d="M174.3,416.3 A178,178 0 0 1 326.9,152.0 L328.7,253.0 A77,77 0 0 0 262.7,367.3 Z" fill="#D6EAF0"/><text x="214.0" y="253.0" text-anchor="middle" dominant-baseline="middle" font-size="16" font-weight="400" fill="#2A2D30">Tilbud på</text><text x="214.0" y="273.0" text-anchor="middle" dominant-baseline="middle" font-size="16" font-weight="400" fill="#2A2D30">flåder</text><text x="128.2" y="203.0" text-anchor="middle" dominant-baseline="middle" font-size="17" font-weight="700" fill="#fff">Cases og</text><text x="128.2" y="224.0" text-anchor="middle" dominant-baseline="middle" font-size="17" font-weight="700" fill="#fff">retargeting</text><path id="hjp-loevblaeser-2" d="M63.6,465.7 A299.0,299.0 0 0 1 314.4,31.4" fill="none"/><text font-size="15" font-weight="700" fill="#fff" letter-spacing="1.5"><textPath href="#hjp-loevblaeser-2" startOffset="50%" text-anchor="middle">POST-LAUNCH <tspan fill="#82BECD" font-weight="400" letter-spacing="0">· Okt–dec</tspan></textPath></text><circle cx="330" cy="330" r="74" fill="#2A2D30"/><text x="330" y="322" text-anchor="middle" font-size="12" fill="#82BECD" font-weight="700">XGT®</text><text x="330" y="344" text-anchor="middle" font-size="19" fill="#fff" font-weight="700">UB004GZ</text></svg></div><div class="side" style="padding-top:0">
+<div style="border-color:#82BECD"><b>Sell-in · inderst</b><p>Forhandlerne: træning, salgsargumenter, POS og lager.</p></div>
+<div><b>Sell-out · yderst</b><p>Slutbrugerne: demo, SoMe, ambassadører og trafik til forhandlerne.</p></div>
+<p><a class="more" href="../kampagnehjul/#loevblaeser" target="_blank" rel="noopener">Se faserne i detaljer →</a></p></div></div><div class="foot"><span>Case 2 · Rygblæser XGT® UB004GZ · Thomas Schou Hansen</span><span></span></div><aside class="notes" hidden>Samme tre faser, men styret af sæsonen. Pre-launch i juli og august: forhandlerne trænes, demo-blæsere sendes ud, og datablad med støjtal er klar. Launch i september, når løvfaldet starter: demodage, Reels med våde blade og annoncer. Post-launch fra oktober til december: opfølgning på demoerne og tilbud på flåder, når budgetterne for næste år lægges. Timingen er mit skøn.</aside></section>
+<section class="ps dark" data-case="Case 2 · Rygblæser XGT® UB004GZ" data-title="Opsummering 2" aria-label="Skærm 20 af 20: Opsummering 2"><div class="kick">Opsummering</div><h2>Samme platform, nyt håndværk</h2>
+<div class="sum"><ol>
+<li><span>1</span><div><b>Solidt håndværk kræver solide maskiner</b><p>Fra tømreren til anlægsgartneren. Næste nyhed er klar.</p></div></li>
+<li><span>2</span><div><b>To beslutningstagere</b><p>Brugeren ser kraften. Indkøberen får en demodag.</p></div></li>
+<li><span>3</span><div><b>Målet er salg</b><p>Flåder og to batterier pr. maskine, målt fra klik til ordre.</p></div></li></ol>
+<div class="qr"><img src="img/qr_loevblaeser.png" alt="QR-kode til kampagnesiden"><b>Scan og prøv den</b><a href="../loevblaeser/" target="_blank" rel="noopener">thomasframarketing.dk/makita/loevblaeser</a></div></div>
+<div class="thanks">Tak. Spørgsmål?</div><div class="foot"><span>Case 2 · Rygblæser XGT® UB004GZ · Thomas Schou Hansen</span><span></span></div><aside class="notes" hidden>Samme platform, nyt håndværk: fra tømreren til anlægsgartneren, og næste XGT-nyhed kan bruge den samme. To beslutningstagere: brugeren ser kraften i brug, indkøberen får dokumentation og en demodag. Og målet er salg, målt fra klik til ordre, og hvor mange der sælges med to batterier. Målingen er den samme som i case 1. Jeg vil gerne høre, hvordan I selv plejer at lancere nyheder.</aside></section>
+</div></div>
+<div id="notes" aria-live="polite"><b>Noter</b><span></span></div>
+<div id="bar">
+  <button id="prev" aria-label="Forrige skærm">←</button><button id="next" aria-label="Næste skærm">→</button>
+  <span class="case" id="caseL"></span><span id="count"></span>
+  <div class="prog"><div id="progB"></div></div>
+  <button id="c1b">Case 1</button><button id="c2b">Case 2</button>
+  <button id="gridB" title="Oversigt (G)">Alle</button><button id="notesB" title="Noter (N)">Noter</button><button id="fsB" title="Fuld skærm (F)">Fuld skærm</button>
+  <a href="../oversigt/">Oversigt</a>
+</div>
+<script>
+(function(){
+  var sl=[].slice.call(document.querySelectorAll('.ps')), st=document.getElementById('stage'), cur=0, N=sl.length;
+  var c2=sl.findIndex(function(s){return s.dataset.case.indexOf('Case 2')===0;});
+  function fit(){ if(document.body.classList.contains('grid')) return; var w=innerWidth, h=innerHeight-44; var k=Math.min(w/1280,h/720); st.style.transform='translate(-50%,-50%) scale('+k+')'; }
+  function show(i){
+    cur=Math.max(0,Math.min(N-1,i));
+    sl.forEach(function(s,k){s.classList.toggle('on',k===cur);});
+    document.getElementById('count').textContent=(cur+1)+' / '+N;
+    document.getElementById('caseL').textContent=sl[cur].dataset.case;
+    document.getElementById('progB').style.width=((cur+1)/N*100)+'%';
+    document.querySelector('#notes span').textContent=sl[cur].querySelector('.notes').textContent;
+    sl.forEach(function(s,k){var v=s.querySelector('video'); if(v){ if(k===cur){try{v.play();}catch(e){}} else v.pause(); }});
+    if(location.hash!=='#'+(cur+1)) history.replaceState(null,'','#'+(cur+1));
+  }
+  function grid(on){
+    document.body.classList.toggle('grid',on);
+    if(on){ sl.forEach(function(s){ if(!s.parentNode.classList.contains('gwrap')){var w=document.createElement('div');w.className='gwrap';s.parentNode.insertBefore(w,s);w.appendChild(s);} }); st.style.transform='none'; }
+    else { sl.forEach(function(s){var w=s.parentNode; if(w.classList.contains('gwrap')){w.parentNode.insertBefore(s,w);w.remove();} }); fit(); }
+  }
+  sl.forEach(function(s,k){ s.addEventListener('click',function(ev){ if(document.body.classList.contains('grid')){ev.preventDefault();grid(false);show(k);} }); });
+  document.getElementById('prev').onclick=function(){show(cur-1);};
+  document.getElementById('next').onclick=function(){show(cur+1);};
+  document.getElementById('c1b').onclick=function(){grid(false);show(0);};
+  document.getElementById('c2b').onclick=function(){grid(false);show(c2);};
+  document.getElementById('gridB').onclick=function(){grid(!document.body.classList.contains('grid'));};
+  document.getElementById('notesB').onclick=function(){document.getElementById('notes').classList.toggle('on');};
+  document.getElementById('fsB').onclick=function(){ if(document.fullscreenElement) document.exitFullscreen(); else document.documentElement.requestFullscreen&&document.documentElement.requestFullscreen(); };
+  addEventListener('keydown',function(ev){
+    if(ev.target.closest&&ev.target.closest('input,textarea')) return;
+    var k=ev.key;
+    if(k==='ArrowRight'||k==='PageDown'||k===' '){ev.preventDefault();show(cur+1);}
+    else if(k==='ArrowLeft'||k==='PageUp'){ev.preventDefault();show(cur-1);}
+    else if(k==='Home'){show(0);} else if(k==='End'){show(N-1);}
+    else if(k==='n'||k==='N'){document.getElementById('notes').classList.toggle('on');}
+    else if(k==='g'||k==='G'){grid(!document.body.classList.contains('grid'));}
+    else if(k==='f'||k==='F'){document.getElementById('fsB').click();}
+    else if(k==='Escape'&&document.body.classList.contains('grid')){grid(false);}
+  });
+  addEventListener('resize',fit);
+  addEventListener('hashchange',function(){var h=parseInt(location.hash.slice(1),10); if(!isNaN(h)&&h-1!==cur) show(h-1);});
+  var h=parseInt(location.hash.slice(1),10); fit(); show(isNaN(h)?0:h-1);
+})();
+</script>
+<script>
+document.querySelectorAll('.reel').forEach(function(r){
+  var sc=r.dataset.scenes.split('|').map(function(s){return s.split('~');}), i=0, small=r.querySelector('.scene small'), p=r.querySelector('.scene p'), bar=r.querySelector('.prog div');
+  var dur=sc.length*2800, t0=Date.now();
+  if(matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  setInterval(function(){
+    var el=(Date.now()-t0)%dur, n=Math.floor(el/2800);
+    bar.style.width=(el/dur*100)+'%';
+    if(n!==i){i=n;p.style.opacity=0;setTimeout(function(){small.textContent=sc[i][0];p.textContent=sc[i][1];p.style.opacity=1;},250);}
+  },100);
+});
+document.querySelectorAll('.car').forEach(function(c){
+  var d=c.parentNode.querySelectorAll('.dots i');
+  c.addEventListener('scroll',function(){var n=Math.round(c.scrollLeft/c.clientWidth);d.forEach(function(x,k){x.classList.toggle('on',k===n);});});
+});
+</script>
+</body>
+</html>

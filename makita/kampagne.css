@@ -273,3 +273,30 @@ footer a{color:#fff}
 .icons span{background:var(--light);border:1px solid var(--line);font-size:13px;padding:6px 10px;border-radius:999px}
 @media (max-width:900px){.dgrid{grid-template-columns:1fr 1fr}.spec-grid{grid-template-columns:1fr}}
 @media (max-width:560px){.dgrid{grid-template-columns:1fr}.thumbs{grid-template-columns:repeat(4,1fr)}.garanti{display:none}}
+
+/* Demodage-kalender */
+.demo-sec{background:var(--light)}
+.cal-head{display:flex;justify-content:space-between;align-items:flex-end;gap:16px;flex-wrap:wrap;margin:24px 0 16px}
+.cal-head .seg{margin:0;border-color:var(--dark)}
+.cal-head .seg button{color:var(--dark)}
+.cal-head .seg button + button{border-left-color:var(--dark)}
+.cal-head .seg button[aria-pressed="true"]{color:#fff;background:var(--dark)}
+.cal-head .types .chip{margin-left:4px}
+.events{display:grid;gap:10px}
+.ev{display:grid;grid-template-columns:86px 1fr auto;gap:18px;align-items:center;background:#fff;border:1px solid var(--line);padding:14px 18px}
+.ev[hidden]{display:none}
+.ev .date{background:var(--dark);color:#fff;text-align:center;padding:8px 0;font-family:var(--head);font-weight:700;text-transform:uppercase;line-height:1}
+.ev .date b{display:block;font-size:30px;color:var(--teal-2)}
+.ev .date small{font-size:12px;letter-spacing:.08em}
+.ev h4{font-size:20px}
+.ev p{font-size:14px;color:var(--grey)}
+.ev .btn{padding:10px 16px;font-size:13px}
+.ev .reg{grid-column:1/-1;display:none;gap:8px;flex-wrap:wrap;border-top:1px solid var(--line);padding-top:12px}
+.ev.open .reg{display:flex}
+.ev .reg input{flex:1;min-width:160px;padding:10px;border:1px solid #c5c9cc;border-radius:3px;font-size:15px;font-family:var(--body)}
+.ev .reg .ok{width:100%;font-size:14px;color:var(--teal);font-weight:700}
+.cal-note{font-size:12px;color:var(--grey);margin-top:14px}
+.forslag{display:inline-block;background:var(--teal-2);color:var(--dark);font-size:11px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;padding:3px 8px;border-radius:999px;vertical-align:middle;margin-left:8px}
+@media (max-width:560px){.ev{grid-template-columns:70px 1fr}.ev .btn{grid-column:1/-1;justify-content:center}}
+.cal-head .seg button{white-space:nowrap;padding:11px 18px}
+.ev{grid-template-columns:86px 1fr}

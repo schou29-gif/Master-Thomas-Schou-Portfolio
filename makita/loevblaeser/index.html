@@ -22,6 +22,7 @@
   <a href="#top" class="name">Rygblæser <span>XGT</span></a>
   <ul>
     <li class="hide"><a href="#produkt">Produktet</a></li>
+    <li class="hide"><a href="#demodage">Demodage</a></li>
     <li class="hide"><a href="#spor">Til dig</a></li>
     <li class="hide"><a href="#teknik">Teknik</a></li>
     <li><a href="#nyhedsbrev">Nyhedsbrev</a></li>
@@ -38,7 +39,7 @@
     <p class="line">Solidt håndværk kræver solide maskiner.</p>
     <div class="btns">
       <a href="#koeb" class="btn">Find forhandler</a>
-      <a href="#koeb" class="btn ghost">Book demo</a>
+      <a href="#demodage" class="btn ghost">Se demodage</a>
     </div>
   </div>
 </header>
@@ -49,7 +50,7 @@
       <div class="stage">
         <img src="img/UB004GZ.jpg" alt="Rygblæser XGT UB004GZ med to batterier">
         <div class="g3"><b>3</b>års<br>garanti</div>
-        <video src="img/UB004G.mp4" controls playsinline preload="none" poster="img/UB004G_act_1.jpg" style="display:none;width:100%;height:100%;object-fit:cover;background:#000"></video>
+        <video src="img/UB004G_action.mp4" controls playsinline preload="none" poster="img/UB004G_action_poster.jpg" style="display:none;width:100%;height:100%;object-fit:contain;background:#000"></video>
       </div>
       <div class="thumbs">
         <button aria-pressed="true" data-src="img/UB004GZ.jpg" data-alt="Rygblæser XGT UB004GZ med to batterier"><img src="img/UB004GZ.jpg" alt=""></button>
@@ -91,11 +92,11 @@
 <section class="buy" id="koeb"><div class="wrap">
   <div class="kicker">Køb</div>
   <h2>Hvor kan jeg købe den?</h2>
-  <p class="sub">Blæseren sælges hos Makitas autoriserede forhandlere. Køber du til en hel maskinpark, så book en demo, så I kan prøve den på jeres egne opgaver.</p>
+  <p class="sub">Blæseren sælges hos Makitas autoriserede forhandlere. Find den nærmeste, og vælg den pakke, der passer til jer.</p>
 
   <div class="finder">
     <div class="search">
-      <h3>Find forhandler eller book demo</h3>
+      <h3>Find nærmeste forhandler</h3>
       <p>Skriv dit postnummer. Du kommer videre til Makitas forhandlersøgning.</p>
       <form id="finderForm">
         <input type="text" inputmode="numeric" maxlength="4" placeholder="Postnummer, fx 8700" aria-label="Postnummer">
@@ -104,14 +105,13 @@
       <div class="types" data-group="type">
         <button class="chip" aria-pressed="true" data-v="alle">Alle</button>
         <button class="chip" aria-pressed="false" data-v="have">Skov og have</button>
-        <button class="chip" aria-pressed="false" data-v="demo">Book demo</button>
       </div>
       <div class="msg" id="finderMsg" aria-live="polite"></div>
     </div>
     <div class="steps">
       <div class="bstep"><div class="n">1</div><div><b>Find forhandleren</b><span>Prøv blæseren på ryggen, og få selen tilpasset.</span></div></div>
-      <div class="bstep"><div class="n">2</div><div><b>Book en demo</b><span>Til kommuner, boligforeninger og golfklubber: prøv den på jeres egne arealer.</span></div></div>
-      <div class="bstep"><div class="n">3</div><div><b>Vælg pakke</b><span>Har I XGT-batterier, køber I blæseren alene. Ellers tager I den komplette pakke.</span></div></div>
+      <div class="bstep"><div class="n">2</div><div><b>Vælg pakke</b><span>Har I XGT-batterier, køber I blæseren alene. Ellers tager I den komplette pakke.</span></div></div>
+      <div class="bstep"><div class="n">3</div><div><b>Klar til arbejdsdagen</b><span>Sæt to opladede batterier i. Blæseren skifter selv, når det første er brugt.</span></div></div>
     </div>
   </div>
 
@@ -134,10 +134,71 @@
         <li><b>2 × batteri</b> BL4080H og <b>lader</b></li>
         <li><b>Batteriholder</b> 1917R0-0 og <b>støttebælte</b> 1917R2-6</li>
       </ul>
-      <a href="#koeb" class="btn">Book demo</a>
+      <a href="#koeb" class="btn">Find forhandler</a>
     </div>
   </div>
   <p class="fine">Pakkerne er mit forslag til forhandlernes salg. Varenumre fra Makitas sortiment.</p>
+</div></section>
+
+<section class="demo-sec" id="demodage"><div class="wrap">
+  <div class="kicker">Demodage</div>
+  <h2>Prøv den på ryggen <span class="forslag">Mit forslag</span></h2>
+  <p class="sub">Til anlægsgartnere, kommuner, boligforeninger og golfklubber. Mød blæseren på en demodag, prøv selen og batterierne, og sammenlign med jeres nuværende maskiner.</p>
+  <div class="cal-head">
+    <div class="seg" data-group="season" id="seasonSeg">
+      <button type="button" aria-pressed="true" data-v="f">Forår 2027</button>
+      <button type="button" aria-pressed="false" data-v="e">Efterår 2027</button>
+    </div>
+    <div class="types" data-group="region" id="regionSeg">
+      <button class="chip" type="button" aria-pressed="true" data-v="alle">Hele landet</button>
+      <button class="chip" type="button" aria-pressed="false" data-v="jyl">Jylland</button>
+      <button class="chip" type="button" aria-pressed="false" data-v="fyn">Fyn</button>
+      <button class="chip" type="button" aria-pressed="false" data-v="sj">Sjælland</button>
+    </div>
+  </div>
+  <div class="events" id="events">
+    <div class="ev" data-season="f" data-region="jyl">
+      <div class="date"><b>11</b><small>Mar</small></div>
+      <div><h4>Horsens</h4><p>Torsdag 11. marts 2027 · kl. 9–12 · Makita Danmark, Vegavej 17</p></div>
+    </div>
+    <div class="ev" data-season="f" data-region="jyl">
+      <div class="date"><b>16</b><small>Mar</small></div>
+      <div><h4>Aarhus</h4><p>Tirsdag 16. marts 2027 · kl. 9–12 · Hos forhandler</p></div>
+    </div>
+    <div class="ev" data-season="f" data-region="fyn">
+      <div class="date"><b>18</b><small>Mar</small></div>
+      <div><h4>Odense</h4><p>Torsdag 18. marts 2027 · kl. 9–12 · Hos forhandler</p></div>
+    </div>
+    <div class="ev" data-season="f" data-region="sj">
+      <div class="date"><b>23</b><small>Mar</small></div>
+      <div><h4>København</h4><p>Tirsdag 23. marts 2027 · kl. 9–12 · Hos forhandler</p></div>
+    </div>
+    <div class="ev" data-season="f" data-region="jyl">
+      <div class="date"><b>25</b><small>Mar</small></div>
+      <div><h4>Aalborg</h4><p>Torsdag 25. marts 2027 · kl. 9–12 · Hos forhandler</p></div>
+    </div>
+    <div class="ev" data-season="f" data-region="jyl">
+      <div class="date"><b>6</b><small>Apr</small></div>
+      <div><h4>Esbjerg</h4><p>Tirsdag 6. april 2027 · kl. 9–12 · Hos forhandler</p></div>
+    </div>
+    <div class="ev" data-season="e" data-region="jyl" hidden>
+      <div class="date"><b>16</b><small>Sep</small></div>
+      <div><h4>Horsens</h4><p>Torsdag 16. september 2027 · kl. 9–12 · Makita Danmark, Vegavej 17</p></div>
+    </div>
+    <div class="ev" data-season="e" data-region="jyl" hidden>
+      <div class="date"><b>23</b><small>Sep</small></div>
+      <div><h4>Aarhus</h4><p>Torsdag 23. september 2027 · kl. 9–12 · Hos forhandler</p></div>
+    </div>
+    <div class="ev" data-season="e" data-region="sj" hidden>
+      <div class="date"><b>28</b><small>Sep</small></div>
+      <div><h4>København</h4><p>Tirsdag 28. september 2027 · kl. 9–12 · Hos forhandler</p></div>
+    </div>
+    <div class="ev" data-season="e" data-region="fyn" hidden>
+      <div class="date"><b>7</b><small>Okt</small></div>
+      <div><h4>Odense</h4><p>Torsdag 7. oktober 2027 · kl. 9–12 · Hos forhandler</p></div>
+    </div>
+  </div>
+  <p class="cal-note">Datoer og steder er eksempler i mit bud, lagt i forårsoprydningen og løvsæsonen.</p>
 </div></section>
 
 <section class="spor" id="spor"><div class="wrap">
@@ -168,7 +229,7 @@
       <div class="proof"><div class="n">01</div><b>Bedre arbejdsmiljø</b><span>Ingen udstødning og lavere støj</span></div>
       <div class="proof"><div class="n">02</div><b>Tidligt i boligområder</b><span>Lavere støj end en benzinblæser</span></div>
       <div class="proof"><div class="n">03</div><b>Én platform</b><span>XGT-batterier til hele maskinparken</span></div>
-      <div class="btns"><a href="#koeb" class="btn">Book demo</a></div>
+      <div class="btns"><a href="#koeb" class="btn">Find forhandler</a><a href="#demodage" class="btn ghost">Se demodage</a></div>
     </div>
   </div>
 </div></section>
@@ -307,6 +368,14 @@
   r.addEventListener('input',upd);
   document.getElementById('spdSeg').addEventListener('pick',function(e){per=+e.detail;upd();});
   upd();
+})();
+</script>
+<script>
+(function(){
+  var season='f', region='alle';
+  function filt(){document.querySelectorAll('#events .ev').forEach(function(e){e.hidden=!(e.dataset.season===season&&(region==='alle'||e.dataset.region===region));});}
+  document.getElementById('seasonSeg').addEventListener('pick',function(e){season=e.detail;filt();});
+  document.getElementById('regionSeg').addEventListener('pick',function(e){region=e.detail;filt();});
 })();
 </script>
 </body>

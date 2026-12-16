@@ -1,0 +1,393 @@
+<!DOCTYPE html>
+<html lang="da">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mit bud til HAY – dataflowet bag B2B-platformen · Thomas Hansen</title>
+<meta name="robots" content="noindex, nofollow">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fira+Sans:wght@400;500;700&family=Libre+Baskerville:ital@0;1&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#F2F2F2; --ink:#0A0A0A; --ink-2:#404041; --mute:#555555; --line:#D8D8D8; --white:#FFFFFF;
+    --accent:#27455C; --accent-soft:#D1DEE7;
+    --sans:'Neue Helvetica','Helvetica Neue',Helvetica,Arial,sans-serif;
+    --head:'Fira Sans','Meta',Helvetica,Arial,sans-serif;
+    --serif:'Libre Baskerville','ITC New Baskerville',Baskerville,Georgia,serif;
+    --max:1120px;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth}
+  body{background:var(--bg);color:var(--ink);font-family:var(--sans);font-size:16px;line-height:1.6;-webkit-font-smoothing:antialiased}
+  a{color:inherit}
+  .wrap{max-width:var(--max);margin:0 auto;padding:0 28px}
+  nav{position:sticky;top:0;z-index:20;background:rgba(242,242,242,.94);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+  nav .wrap{display:flex;align-items:center;justify-content:space-between;height:58px;gap:16px}
+  nav .brand{font-family:var(--head);font-weight:700;font-size:15px;text-decoration:none;letter-spacing:.01em}
+  nav ul{display:flex;gap:22px;list-style:none}
+  nav ul a{font-size:12px;text-decoration:none;letter-spacing:.04em}
+  nav ul a:hover{text-decoration:underline}
+  .back{font-size:12px;text-decoration:none;border:1px solid var(--ink);padding:7px 12px;border-radius:999px;white-space:nowrap}
+  .back:hover{background:var(--ink);color:var(--bg)}
+  .label{font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--mute)}
+  h1,h2,h3,h4{font-family:var(--head);font-weight:500;line-height:1.15}
+  h1{font-size:clamp(34px,5.4vw,64px);letter-spacing:-.01em;margin:18px 0 22px}
+  h2{font-size:clamp(26px,3.2vw,38px);margin:10px 0 16px}
+  h3{font-size:20px;margin-bottom:8px}
+  em.s{font-family:var(--serif);font-style:italic;font-weight:400}
+  header.hero{padding:72px 0 56px;border-bottom:1px solid var(--line)}
+  .hero p.lead{font-size:19px;max-width:720px;color:var(--ink-2)}
+  .note{margin-top:22px;font-size:13px;color:var(--mute);max-width:720px;border-left:2px solid var(--accent);padding-left:12px}
+  section{padding:64px 0;border-bottom:1px solid var(--line)}
+  .intro{max-width:760px;color:var(--ink-2)}
+  .skon{display:inline-block;font-size:11px;letter-spacing:.06em;text-transform:uppercase;background:var(--accent-soft);color:var(--accent);padding:2px 8px;border-radius:999px;margin-left:6px;vertical-align:middle}
+
+  /* FLOW */
+  .flow{display:grid;grid-template-columns:repeat(5,1fr);gap:0;margin:34px 0 18px;position:relative}
+  .node{appearance:none;border:1px solid var(--ink);background:var(--white);padding:18px 14px;text-align:left;cursor:pointer;font:inherit;position:relative;min-height:118px;transition:background .15s}
+  .node + .node{border-left:none}
+  .node small{display:block;font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:var(--mute)}
+  .node b{display:block;font-family:var(--head);font-weight:500;font-size:19px;margin:6px 0 4px}
+  .node span{font-size:13px;color:var(--ink-2)}
+  .node:hover{background:#FAFAFA}
+  .node[aria-pressed="true"]{background:var(--ink);color:var(--bg)}
+  .node[aria-pressed="true"] small,.node[aria-pressed="true"] span{color:#CFCFCF}
+  .node .arr{position:absolute;right:-9px;top:50%;transform:translateY(-50%);width:16px;height:16px;background:var(--bg);border:1px solid var(--ink);border-radius:50%;font-size:10px;line-height:14px;text-align:center;z-index:2;color:var(--ink)}
+  .node:last-child .arr{display:none}
+  .db{margin-top:-1px;border:1px dashed var(--ink-2);padding:10px 14px;font-size:13px;color:var(--ink-2);background:transparent}
+  .panel{margin-top:22px;background:var(--white);border:1px solid var(--line);padding:26px;display:grid;grid-template-columns:1fr 1fr 1fr;gap:26px}
+  .panel h4{font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--accent);font-family:var(--sans);font-weight:700;margin-bottom:8px}
+  .panel ul{list-style:none}
+  .panel li{font-size:14px;padding:6px 0;border-top:1px solid var(--line)}
+  .panel li:first-child{border-top:none}
+
+  /* TASKS */
+  .tasks{counter-reset:t;margin-top:30px;display:grid;gap:0}
+  .task{display:grid;grid-template-columns:220px 1fr;gap:30px;padding:28px 0;border-top:1px solid var(--ink)}
+  .task .tk{font-size:12px;letter-spacing:.08em;text-transform:uppercase}
+  .task .tk b{display:block;font-family:var(--head);font-size:44px;font-weight:500;letter-spacing:0;line-height:1;margin-bottom:8px;color:var(--accent)}
+  .task p{color:var(--ink-2);margin-bottom:10px}
+  .card{background:var(--white);border:1px solid var(--line);padding:18px 20px;margin-top:12px;font-size:14px}
+  .card .ck{font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:var(--mute);margin-bottom:8px}
+  table{width:100%;border-collapse:collapse;font-size:13px}
+  th,td{text-align:left;padding:8px 10px;border-bottom:1px solid var(--line);vertical-align:top}
+  th{font-weight:700;font-size:11px;letter-spacing:.06em;text-transform:uppercase;color:var(--mute)}
+  pre{background:var(--ink);color:#EDEDED;padding:16px 18px;font-size:12.5px;line-height:1.55;overflow:auto;font-family:ui-monospace,Consolas,monospace}
+  .checks{list-style:none}
+  .checks li{padding:6px 0 6px 26px;position:relative;border-top:1px solid var(--line)}
+  .checks li:first-child{border-top:none}
+  .checks li::before{content:"";position:absolute;left:0;top:11px;width:13px;height:13px;border:1px solid var(--ink)}
+
+  /* CALC */
+  .calc{display:grid;grid-template-columns:1fr 1.25fr;gap:34px;margin-top:28px}
+  .inputs label{display:block;font-size:13px;margin:0 0 14px}
+  .inputs label span{display:flex;justify-content:space-between;margin-bottom:4px}
+  .inputs input[type=number]{width:100%;padding:10px 12px;border:1px solid var(--ink);background:var(--white);font:inherit;font-size:16px}
+  .funnel .bar{margin-bottom:12px}
+  .funnel .bt{display:flex;justify-content:space-between;font-size:13px;margin-bottom:4px}
+  .funnel .track{height:28px;background:var(--white);border:1px solid var(--line)}
+  .funnel .fill{height:100%;background:var(--ink);transition:width .3s}
+  .funnel .loss{font-size:12px;color:var(--accent);margin-top:3px;min-height:16px}
+  .verdict{margin-top:16px;background:var(--accent);color:#fff;padding:16px 18px;font-size:15px}
+  .verdict b{font-family:var(--head);font-weight:500}
+
+  /* PRIO */
+  .prio{display:grid;grid-template-columns:1fr 1fr;gap:34px;margin-top:24px;align-items:start}
+  .seg{display:flex;flex-wrap:wrap;gap:8px;margin:6px 0 18px}
+  .seg button{appearance:none;border:1px solid var(--ink);background:transparent;padding:8px 14px;border-radius:999px;font:inherit;font-size:13px;cursor:pointer}
+  .seg button[aria-pressed="true"]{background:var(--ink);color:var(--bg)}
+  .pout{background:var(--white);border:1px solid var(--line);padding:22px}
+  .pout .pk{font-family:var(--head);font-size:48px;line-height:1;color:var(--accent)}
+
+  .cta{padding:70px 0;text-align:left}
+  .btn{display:inline-block;background:var(--ink);color:var(--bg);text-decoration:none;padding:13px 22px;border-radius:999px;font-size:14px;margin:8px 10px 0 0}
+  .btn.ghost{background:transparent;color:var(--ink);border:1px solid var(--ink)}
+  footer{padding:28px 0;font-size:12px;color:var(--mute)}
+
+  @media (max-width:900px){
+    .flow{grid-template-columns:1fr}
+    .node + .node{border-left:1px solid var(--ink);border-top:none}
+    .node .arr{right:auto;left:50%;top:auto;bottom:-9px;transform:translateX(-50%)}
+    .panel,.calc,.prio{grid-template-columns:1fr}
+    .task{grid-template-columns:1fr;gap:10px}
+    .task > div,.calc > div,.prio > div{min-width:0}
+    table{display:block;overflow-x:auto;white-space:nowrap}
+    nav .brand{font-size:13px}
+    nav ul{display:none}
+  }
+</style>
+  <script defer src="/analytics.js"></script>
+</head>
+<body>
+
+<nav>
+  <div class="wrap">
+    <a href="#top" class="brand">Mit bud til HAY</a>
+    <ul>
+      <li><a href="#flow">Dataflowet</a></li>
+      <li><a href="#opgaver">Opgaverne</a></li>
+      <li><a href="#tjek">Tjek</a></li>
+      <li><a href="#prio">Prioritering</a></li>
+    </ul>
+    <a href="../" class="back">← Til min jobside</a>
+  </div>
+</nav>
+
+<header class="hero" id="top">
+  <div class="wrap">
+    <div class="label">Eget initiativ · Digital Systems Specialist · Thomas Hansen</div>
+    <h1>Hvor blev stolen af – <em class="s">mellem PIM og webshop?</em></h1>
+    <p class="lead">Jeg har taget jeres jobopslag og brugt opgaverne – i samme rækkefølge – på én konkret sag: En B2B-kunde kan ikke finde en ny farve af About A Chair på HAYs B2B-platform. Sådan ville jeg gribe den an, fra krav til dokumentation.</p>
+    <p class="note">Det er mit eget initiativ ud fra jobopslaget – ikke en opgave fra HAY. Systemerne er dem, I nævner i opslaget. Hvordan de er koblet sammen hos jer, kender jeg ikke; dataflowet, tallene og eksemplerne nedenfor er <b>mit skøn</b>.</p>
+  </div>
+</header>
+
+<section id="flow">
+  <div class="wrap">
+    <div class="label">01 · Dataflowet</div>
+    <h2>Fem led – og hvert led kan <em class="s">tabe</em> data.</h2>
+    <p class="intro">Klik på et led for at se, hvad det typisk holder, hvad der kan gå galt, og hvor jeg ville kigge først. <span class="skon">Mit skøn</span></p>
+    <div class="flow" role="group" aria-label="Dataflow">
+      <button class="node" data-k="erp" aria-pressed="true"><small>ERP</small><b>D365</b><span>Varenummer, pris, lager</span><i class="arr">→</i></button>
+      <button class="node" data-k="pim" aria-pressed="false"><small>PIM</small><b>Struct</b><span>Tekster, farver, mål, billeder</span><i class="arr">→</i></button>
+      <button class="node" data-k="idx" aria-pressed="false"><small>Søgning</small><b>Elastic</b><span>Indeks, filtre, facetter</span><i class="arr">→</i></button>
+      <button class="node" data-k="cms" aria-pressed="false"><small>CMS</small><b>Optimizely</b><span>B2B-platformen</span><i class="arr">→</i></button>
+      <button class="node" data-k="kunde" aria-pressed="false"><small>Kunde</small><b>Forhandleren</b><span>Søger, bestiller</span></button>
+    </div>
+    <div class="db">Under det hele: databaserne og integrationerne, der flytter data mellem leddene – med logs for hver kørsel.</div>
+    <div class="panel" id="panel" aria-live="polite"></div>
+  </div>
+</section>
+
+<section id="opgaver">
+  <div class="wrap">
+    <div class="label">02 · Jeres opgaver – i jeres rækkefølge</div>
+    <h2>Sagen: <em class="s">About A Chair i en ny farve</em> mangler online.</h2>
+    <p class="intro">Eksempel: Farven er oprettet i D365 og beriget i Struct, men forhandlerne kan ikke finde den på B2B-platformen. Varenumre og felter er opdigtede til eksemplet.</p>
+
+    <div class="tasks">
+      <div class="task">
+        <div class="tk"><b>1</b>Behov → krav</div>
+        <div>
+          <p>Først skal sælgernes beskrivelse ("kunderne kan ikke finde den nye farve") blive til en opgave, som udviklerne kan arbejde med – med klare acceptkriterier.</p>
+          <div class="card"><div class="ck">Opgave i Azure DevOps · eksempel</div>
+            <b>Som</b> B2B-forhandler <b>vil jeg</b> kunne søge og filtrere på alle aktive farver af en model, <b>så</b> jeg kan bestille det, HAY har på lager.<br><br>
+            <b>Acceptkriterier:</b><br>
+            1. En variant, der er aktiv i D365 og godkendt i Struct, er søgbar senest efter næste indeksering.<br>
+            2. Farvefilteret viser varianten.<br>
+            3. Pris og lager vises korrekt for kundens prisgruppe.
+          </div>
+        </div>
+      </div>
+
+      <div class="task">
+        <div class="tk"><b>2</b>Test &amp; kvalitet</div>
+        <div>
+          <p>Rettelsen testes i hele kæden, ikke kun i det system, der blev ændret – og der testes også, at intet andet gik i stykker.</p>
+          <div class="card"><div class="ck">Testplan · eksempel</div>
+            <ul class="checks">
+              <li>Varianten findes i D365 med korrekt status og prisgruppe</li>
+              <li>Varianten er godkendt i Struct med alle obligatoriske felter</li>
+              <li>Integrationen kører uden fejl i loggen</li>
+              <li>Varianten ligger i Elastic-indekset med farve som facet</li>
+              <li>Søgning, filter og produktside virker i Optimizely – som testkunde</li>
+              <li>Regressionstest: 5 eksisterende varianter vises stadig korrekt</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+
+      <div class="task">
+        <div class="tk"><b>3</b>Dataflow &amp; mapping</div>
+        <div>
+          <p>Jeg følger feltet "farve" gennem alle leddene. Ofte er fejlen, at et felt hedder noget forskelligt to steder, eller at en ny værdi mangler i en mapping. <span class="skon">Mit skøn</span></p>
+          <div class="card"><div class="ck">Datamapping · eksempel</div>
+            <table>
+              <tr><th>Felt</th><th>D365</th><th>Struct</th><th>Elastic</th><th>Optimizely</th></tr>
+              <tr><td>Varenummer</td><td>ItemId</td><td>SKU</td><td>sku</td><td>Produkt-ID</td></tr>
+              <tr><td>Farve</td><td>Farvekode</td><td>Farve (liste)</td><td>color.facet</td><td>Farvefilter</td></tr>
+              <tr><td>Status</td><td>Aktiv/spærret</td><td>Godkendt</td><td>is_active</td><td>Synlig</td></tr>
+              <tr><td>Pris</td><td>Prisgruppe</td><td>–</td><td>price</td><td>Kundepris</td></tr>
+            </table>
+          </div>
+        </div>
+      </div>
+
+      <div class="task">
+        <div class="tk"><b>4</b>Undersøg afvigelsen</div>
+        <div>
+          <p>Logs fortæller, om integrationen fejlede. Databasen fortæller, hvor varianten stopper. Her ville jeg skrive en forespørgsel – med hjælp fra AI – der finder varianter, som er aktive i ERP, men mangler i næste led.</p>
+          <pre>-- Eksempel: aktive varianter i ERP, som ikke er godkendt i PIM
+SELECT e.ItemId, e.Farvekode, p.Status
+FROM   erp_varianter e
+LEFT JOIN pim_produkter p ON p.SKU = e.ItemId
+WHERE  e.Aktiv = 1
+  AND (p.SKU IS NULL OR p.Status &lt;&gt; 'Godkendt');</pre>
+          <p style="margin-top:10px">Tabelnavnene er opdigtede. Når fejlen er fundet, går sagen til den rette specialist – internt eller hos partneren – med fund, log-udsnit og forslag.</p>
+        </div>
+      </div>
+
+      <div class="task">
+        <div class="tk"><b>5</b>Support</div>
+        <div>
+          <p>Mens fejlen rettes, skal sælgere og forhandlere vide, hvad der sker. Kort, konkret og uden it-sprog.</p>
+          <div class="card"><div class="ck">Svar til sælger · eksempel</div>
+            "Tak for beskeden. Den nye farve er oprettet korrekt, men den blev ikke sendt videre til søgningen. Vi har fundet årsagen og forventer, at den er synlig i morgen. Indtil da kan kunden bestille på varenummeret. Jeg giver besked, når den er live."
+          </div>
+        </div>
+      </div>
+
+      <div class="task">
+        <div class="tk"><b>6</b>Løbende forbedring</div>
+        <div>
+          <p>Én fejl er en sag. Den samme fejl tre gange er en proces, der skal rettes. Derfor ville jeg følge et par enkle tal for datakvaliteten – fx hvor mange aktive varer der når hele vejen ud. Prøv beregneren nedenfor.</p>
+        </div>
+      </div>
+
+      <div class="task">
+        <div class="tk"><b>7</b>Dokumentation</div>
+        <div>
+          <p>Til sidst skrives sagen ned, så den næste – eller den kollega, der kommer tilbage fra barsel – hurtigt kan finde svaret.</p>
+          <div class="card"><div class="ck">Skabelon til undersøgelse · eksempel</div>
+            <b>Symptom:</b> Hvad oplevede brugeren? · <b>Led:</b> Hvor i kæden stoppede data? · <b>Årsag:</b> Hvad var galt? · <b>Løsning:</b> Hvad blev rettet, og af hvem? · <b>Test:</b> Hvordan blev det verificeret? · <b>Forebyg:</b> Hvad ændrer vi, så det ikke sker igen?
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="tjek">
+  <div class="wrap">
+    <div class="label">03 · Beregner</div>
+    <h2>Hvor mange varer når <em class="s">hele vejen</em> ud?</h2>
+    <p class="intro">Skriv antallet af aktive varer i hvert led. Beregneren viser, hvor mange der falder fra undervejs, og hvor I bør kigge først. Startværdierne er opdigtede. <span class="skon">Mit skøn</span></p>
+    <div class="calc">
+      <div class="inputs">
+        <label><span>Aktive varer i D365 (ERP)</span><input type="number" id="c0" value="12000" min="0"></label>
+        <label><span>Godkendt i Struct (PIM)</span><input type="number" id="c1" value="11400" min="0"></label>
+        <label><span>I Elastic-indekset</span><input type="number" id="c2" value="11250" min="0"></label>
+        <label><span>Synlige på B2B-platformen</span><input type="number" id="c3" value="10900" min="0"></label>
+      </div>
+      <div>
+        <div class="funnel" id="funnel"></div>
+        <div class="verdict" id="verdict"></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="prio">
+  <div class="wrap">
+    <div class="label">04 · Model</div>
+    <h2>Hvad skal rettes <em class="s">først?</em></h2>
+    <p class="intro">I driften kommer der altid flere sager, end der er tid til. En enkel prioriteringsmatrix – påvirkning × hast – gør det nemt at blive enige med forretningen og partnerne om rækkefølgen i sprintet.</p>
+    <div class="prio">
+      <div>
+        <div class="label">Hvem rammer det?</div>
+        <div class="seg" data-g="imp">
+          <button data-v="1" aria-pressed="false">Én kunde</button>
+          <button data-v="2" aria-pressed="true">Flere kunder</button>
+          <button data-v="3" aria-pressed="false">Alle / et helt marked</button>
+        </div>
+        <div class="label">Hvor hurtigt skal det løses?</div>
+        <div class="seg" data-g="urg">
+          <button data-v="1" aria-pressed="false">Kan vente</button>
+          <button data-v="2" aria-pressed="true">Denne uge</button>
+          <button data-v="3" aria-pressed="false">Blokerer salg nu</button>
+        </div>
+      </div>
+      <div class="pout" id="pout" aria-live="polite"></div>
+    </div>
+  </div>
+</section>
+
+<section class="cta">
+  <div class="wrap">
+    <div class="label">Thomas Hansen · Horsens</div>
+    <h2>Lad os tage en <em class="s">snak</em>.</h2>
+    <p class="intro">Jeg vil gerne høre, hvordan jeres landskab rent faktisk hænger sammen – og hvor jeg kan hjælpe mest i året, der kommer.</p>
+    <a class="btn" href="mailto:schou29@gmail.com">schou29@gmail.com</a>
+    <a class="btn ghost" href="tel:+4524252527">+45 24 25 25 27</a>
+    <a class="btn ghost" href="../">Se min jobside →</a>
+  </div>
+</section>
+
+<footer><div class="wrap">Mit bud til HAY – lavet på eget initiativ af Thomas Hansen. Ikke en opgave stillet af HAY. Farver og typografi er inspireret af hay.com.</div></footer>
+
+<script>
+  const info = {
+    erp:{holds:['Varenummer og varianter','Pris og prisgrupper','Lagerstatus','Aktiv/spærret'],
+         fails:['Variant oprettet, men ikke aktiv','Forkert prisgruppe','Lagertal sendes ikke'],
+         look:['Status på varianten i D365','Integrationsloggen mod PIM','Kørselstidspunkt for seneste sync']},
+    pim:{holds:['Produkttekster og oversættelser','Farver, mål og materialer','Billeder og dokumenter','Godkendelsesstatus'],
+         fails:['Obligatorisk felt mangler','Ny farveværdi findes ikke i listen','Varen er ikke godkendt'],
+         look:['Komplethed på produktet i Struct','Mappingen af felter','Eksportloggen']},
+    idx:{holds:['Søgeindekset','Filtre og facetter','Sortering og relevans'],
+         fails:['Indeksering fejlede eller er ikke kørt','Ny værdi er ikke sat op som facet','Gammel version i indekset'],
+         look:['Indekseringsloggen','Dokumentet for varenummeret i indekset','Facet-opsætningen']},
+    cms:{holds:['B2B-platformens sider og indhold','Visning pr. kunde og prisgruppe','Kurv og bestilling'],
+         fails:['Varen er skjult for prisgruppen','Cache viser gammel version','Fejl i visningen af varianter'],
+         look:['Test som rigtig kundetype','Cache og publicering','Fejllog i CMS']},
+    kunde:{holds:['Det forhandleren ser','Søgning og filtre','Bestillingen'],
+         fails:['Finder ikke varen','Ser forkert pris','Kan ikke bestille'],
+         look:['Hvad søgte kunden på?','Hvilken kunde og prisgruppe?','Skærmbillede og tidspunkt']}
+  };
+  const panel = document.getElementById('panel');
+  const li = a => '<ul>' + a.map(x=>'<li>'+x+'</li>').join('') + '</ul>';
+  function show(k){
+    const d = info[k];
+    panel.innerHTML = '<div><h4>Holder typisk</h4>'+li(d.holds)+'</div><div><h4>Kan gå galt</h4>'+li(d.fails)+'</div><div><h4>Her kigger jeg først</h4>'+li(d.look)+'</div>';
+    document.querySelectorAll('.node').forEach(n=>n.setAttribute('aria-pressed', n.dataset.k===k));
+  }
+  document.querySelectorAll('.node').forEach(n=>n.addEventListener('click',()=>show(n.dataset.k)));
+  show('erp');
+
+  // Beregner
+  const names = ['D365 (ERP)','Struct (PIM)','Elastic','B2B-platformen'];
+  const hops = ['D365 → Struct','Struct → Elastic','Elastic → Optimizely'];
+  const fmt = n => n.toLocaleString('da-DK');
+  function calc(){
+    const v = [0,1,2,3].map(i=>Math.max(0, +document.getElementById('c'+i).value || 0));
+    const base = v[0] || 1;
+    let html = '', worst = -1, worstLoss = 0;
+    v.forEach((x,i)=>{
+      const pct = Math.min(100, x/base*100);
+      let loss = '';
+      if(i>0){ const l = v[i-1]-x; if(l>0){ loss = '− '+fmt(l)+' varer tabt i '+hops[i-1]; if(l>worstLoss){worstLoss=l;worst=i-1;} } }
+      html += '<div class="bar"><div class="bt"><span>'+names[i]+'</span><b>'+fmt(x)+' · '+pct.toFixed(1).replace('.',',')+' %</b></div><div class="track"><div class="fill" style="width:'+pct+'%"></div></div><div class="loss">'+loss+'</div></div>';
+    });
+    document.getElementById('funnel').innerHTML = html;
+    const total = v[0]-v[3];
+    document.getElementById('verdict').innerHTML = total<=0
+      ? '<b>Alle aktive varer når ud.</b> Hold øje med tallet hver uge, så I opdager et fald med det samme.'
+      : '<b>'+fmt(total)+' aktive varer ('+(total/base*100).toFixed(1).replace('.',',')+' %) når ikke ud til forhandlerne.</b> Største tab: '+hops[worst]+' – start fejlsøgningen dér.';
+  }
+  document.querySelectorAll('.inputs input').forEach(i=>i.addEventListener('input',calc));
+  calc();
+
+  // Prioritering
+  const sel = {imp:2, urg:2};
+  const pr = {
+    6:['P1','Akut','Ret nu – uden for sprintet. Informér sælgere og berørte kunder med det samme.'],
+    5:['P2','Høj','Tages ind i det igangværende sprint. Daglig status til forretningen.'],
+    4:['P3','Normal','Planlægges i næste sprint. Kunden får en dato.'],
+    3:['P3','Normal','Planlægges i næste sprint. Kunden får en dato.'],
+    2:['P4','Lav','Lægges på backloggen og samles med lignende forbedringer.']
+  };
+  function prio(){
+    const p = pr[sel.imp+sel.urg];
+    document.getElementById('pout').innerHTML = '<div class="label">Prioritet</div><div class="pk">'+p[0]+'</div><h3 style="margin-top:8px">'+p[1]+'</h3><p style="color:var(--ink-2)">'+p[2]+'</p>';
+  }
+  document.querySelectorAll('.seg').forEach(g=>{
+    g.querySelectorAll('button').forEach(b=>b.addEventListener('click',()=>{
+      sel[g.dataset.g] = +b.dataset.v;
+      g.querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed', x===b));
+      prio();
+    }));
+  });
+  prio();
+</script>
+</body>
+</html>

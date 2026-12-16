@@ -1,0 +1,380 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>My plan for Dustin's digital sales engine – Thomas Hansen</title>
+<meta name="robots" content="noindex, nofollow">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;700&display=swap" rel="stylesheet">
+<style>
+  :root{--black:#000;--ink:#222;--dark:#2E2E2E;--grey:#737373;--mid:#B4B4B4;--light:#F0F0F0;--white:#fff;--yellow:#FFE042;--red:#D61F20;--max:1120px}
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth}
+  body{font-family:'Inter',system-ui,sans-serif;color:var(--black);background:var(--white);font-size:16px;line-height:1.6;-webkit-font-smoothing:antialiased}
+  a{color:inherit}
+  .wrap{max-width:var(--max);margin:0 auto;padding:0 24px}
+  header.top{background:var(--black);color:var(--white);position:sticky;top:0;z-index:20}
+  header.top .wrap{display:flex;align-items:center;justify-content:space-between;height:60px;gap:16px}
+  header.top .brand{font-weight:700;text-decoration:none;font-size:15px;white-space:nowrap}
+  header.top nav{display:flex;gap:18px;overflow-x:auto;font-size:14px}
+  header.top nav a{text-decoration:none;color:rgba(255,255,255,.75);white-space:nowrap}
+  header.top nav a:hover{color:var(--yellow)}
+  .back{background:var(--yellow);color:var(--black)!important;padding:6px 14px;border-radius:999px;font-weight:700}
+  .hero{background:var(--black);color:var(--white);padding:72px 0 80px}
+  .tag{display:inline-block;background:var(--yellow);color:var(--black);font-weight:700;font-size:12px;letter-spacing:.08em;text-transform:uppercase;padding:5px 12px;border-radius:4px}
+  .hero h1{font-size:clamp(36px,6vw,64px);line-height:1.05;font-weight:700;letter-spacing:-.02em;margin:20px 0 18px;max-width:900px}
+  .hero h1 span{color:var(--yellow)}
+  .hero p{max-width:720px;color:rgba(255,255,255,.8);font-size:18px}
+  .note{margin-top:26px;border-left:4px solid var(--yellow);padding:10px 16px;color:rgba(255,255,255,.75);font-size:14px;max-width:720px}
+  .toc{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-top:40px}
+  .toc a{display:block;border:1px solid #333;border-radius:8px;padding:12px 14px;text-decoration:none;font-size:14px;color:rgba(255,255,255,.85)}
+  .toc a b{display:block;color:var(--yellow);font-size:12px}
+  .toc a:hover{border-color:var(--yellow)}
+  section.s{padding:72px 0;border-bottom:1px solid var(--light)}
+  section.s.alt{background:var(--light)}
+  .num{font-size:13px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--grey)}
+  .num i{font-style:normal;background:var(--yellow);color:var(--black);padding:2px 8px;border-radius:4px;margin-right:8px}
+  h2{font-size:clamp(28px,4vw,42px);line-height:1.1;font-weight:700;letter-spacing:-.015em;margin:12px 0 14px}
+  .lead{max-width:760px;color:var(--ink);font-size:17px}
+  .task{margin-top:12px;font-size:14px;color:var(--grey);max-width:760px}
+  .task b{color:var(--black)}
+  .grid2{display:grid;grid-template-columns:1fr 1fr;gap:20px;margin-top:32px}
+  .grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;margin-top:32px}
+  .card{background:var(--white);border:1px solid #E2E2E2;border-radius:10px;padding:24px}
+  section.alt .card{border-color:#E2E2E2}
+  .card h3{font-size:19px;margin-bottom:8px}
+  .card p,.card li{font-size:15px;color:var(--ink)}
+  .card ul{padding-left:18px;margin-top:6px}
+  .card .k{font-size:12px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--grey);margin-bottom:6px}
+  .card.dark{background:var(--black);color:var(--white);border-color:var(--black)}
+  .card.dark p,.card.dark li{color:rgba(255,255,255,.82)}
+  .card.yellow{background:var(--yellow);border-color:var(--yellow)}
+  .est{display:inline-block;font-size:11px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;border:1px solid currentColor;border-radius:4px;padding:1px 6px;margin-left:6px;vertical-align:middle;color:var(--grey)}
+  .card.dark .est{color:var(--yellow)}
+  /* KPI tree */
+  .tree{margin-top:34px;display:flex;flex-direction:column;align-items:center;gap:0}
+  .node{background:var(--black);color:var(--white);border-radius:8px;padding:12px 20px;text-align:center;font-weight:700;min-width:180px}
+  .node small{display:block;font-weight:400;font-size:12px;color:rgba(255,255,255,.7)}
+  .node.y{background:var(--yellow);color:var(--black)}
+  .node.y small{color:#554B16}
+  .node.w{background:var(--white);color:var(--black);border:1px solid #D0D0D0}
+  .node.w small{color:var(--grey)}
+  .vline{width:2px;height:22px;background:var(--black)}
+  .row{display:flex;gap:14px;flex-wrap:wrap;justify-content:center;position:relative;padding-top:22px}
+  .row::before{content:"";position:absolute;top:0;left:12%;right:12%;height:2px;background:var(--black)}
+  .op{align-self:center;font-weight:700;font-size:20px}
+  /* calculator */
+  .calc{margin-top:36px;display:grid;grid-template-columns:1.1fr 1fr;gap:24px}
+  .calc .inputs{background:var(--white);border:1px solid #E2E2E2;border-radius:10px;padding:24px}
+  .field{margin-bottom:16px}
+  .field label{display:flex;justify-content:space-between;font-size:14px;font-weight:500}
+  .field label output{font-weight:700}
+  .field input[type=range]{width:100%;accent-color:#000;margin-top:6px}
+  .sep{height:1px;background:var(--light);margin:18px 0}
+  .calc .out{background:var(--black);color:var(--white);border-radius:10px;padding:24px}
+  .calc .out table{width:100%;border-collapse:collapse;font-size:15px}
+  .calc .out th,.calc .out td{padding:9px 0;border-bottom:1px solid #333;text-align:right}
+  .calc .out th:first-child,.calc .out td:first-child{text-align:left;color:rgba(255,255,255,.75);font-weight:400}
+  .calc .out thead th{font-size:12px;letter-spacing:.06em;text-transform:uppercase;color:var(--mid)}
+  .calc .out tr.hl td{color:var(--yellow);font-weight:700}
+  .uplift{margin-top:18px;background:var(--yellow);color:var(--black);border-radius:8px;padding:16px}
+  .uplift b{font-size:28px;display:block;line-height:1.1}
+  .small{font-size:13px;color:var(--grey);margin-top:12px}
+  .calc .out .small{color:var(--mid)}
+  /* matrix table */
+  table.m{width:100%;border-collapse:collapse;margin-top:30px;font-size:15px;background:var(--white)}
+  table.m th,table.m td{border:1px solid #E2E2E2;padding:12px 14px;text-align:left;vertical-align:top}
+  table.m thead th{background:var(--black);color:var(--white)}
+  table.m tbody th{background:var(--light);width:22%}
+  /* bundles */
+  .tiers{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:30px}
+  .tier{border:2px solid #E2E2E2;border-radius:10px;padding:22px;background:var(--white);position:relative}
+  .tier.best{border-color:var(--black)}
+  .tier .flag{position:absolute;top:-12px;left:18px;background:var(--yellow);font-size:12px;font-weight:700;padding:2px 10px;border-radius:4px}
+  .tier h3{font-size:20px}
+  .tier ul{padding-left:18px;margin:10px 0;font-size:15px}
+  .tier .why{font-size:13px;color:var(--grey)}
+  /* ladder */
+  .ladder{display:grid;grid-template-columns:repeat(5,1fr);gap:10px;margin-top:30px}
+  .step{background:var(--white);border:1px solid #E2E2E2;border-top:6px solid var(--black);border-radius:8px;padding:16px}
+  .step:nth-child(2){border-top-color:#2E2E2E}.step:nth-child(3){border-top-color:#737373}.step:nth-child(4){border-top-color:#B4B4B4}.step:nth-child(5){border-top-color:var(--yellow)}
+  .step b{display:block;font-size:16px;margin-bottom:4px}
+  .step p{font-size:14px;color:var(--ink)}
+  /* roadmap */
+  .road{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;margin-top:30px}
+  .road .card h3 span{display:inline-block;background:var(--yellow);font-size:12px;padding:2px 8px;border-radius:4px;margin-right:8px;vertical-align:middle}
+  /* matrix value/effort */
+  .ve{display:grid;grid-template-columns:repeat(2,1fr);grid-template-rows:auto auto;gap:10px;margin-top:20px}
+  .ve div{border-radius:8px;padding:16px;font-size:14px}
+  .ve .q1{background:var(--yellow)}.ve .q2{background:var(--black);color:#fff}.ve .q3{background:var(--light)}.ve .q4{background:#fff;border:1px solid #E2E2E2}
+  .ve b{display:block;font-size:15px}
+  footer{background:var(--black);color:rgba(255,255,255,.7);padding:40px 0;font-size:14px}
+  footer .wrap{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
+  footer a{color:var(--yellow)}
+  @media (max-width:900px){.grid2,.grid3,.calc,.tiers,.road{grid-template-columns:1fr}.ladder{grid-template-columns:1fr 1fr}.toc{grid-template-columns:1fr 1fr}}
+  @media (max-width:1180px){header.top nav a:not(.back){display:none}}
+  @media (max-width:760px){.hero{padding:48px 0 56px}section.s{padding:52px 0}table.m{font-size:14px}table.m th,table.m td{padding:9px}.ladder{grid-template-columns:1fr}}
+</style>
+  <script defer src="/analytics.js"></script>
+</head>
+<body>
+
+<header class="top">
+  <div class="wrap">
+    <a class="brand" href="../">Thomas Hansen × Dustin</a>
+    <nav>
+      <a href="#sales">Sales</a><a href="#multi">Multichannel</a><a href="#merch">Merchandising</a><a href="#perf">Marketing</a><a href="#ops">Customer Ops</a><a href="#tech">Technology</a><a href="#ai">AI</a><a href="#team">Team</a>
+      <a class="back" href="../">← Back to my profile</a>
+    </nav>
+  </div>
+</header>
+
+<section class="hero">
+  <div class="wrap">
+    <span class="tag">My own initiative · Digital Commerce Manager</span>
+    <h1>Dustin's digital sales engine: <span>a 6–12 month plan</span>.</h1>
+    <p>Nobody asked me for this. I read the role description and wanted to show how I would approach it – the eight responsibilities, in the same order as yours, applied to one concrete example: equipping a new employee at a small or mid-sized business.</p>
+    <div class="note">All figures, splits and examples on this page are <b>my estimates</b>, made from the outside without access to Dustin's data. The point is the way of thinking, not the numbers.</div>
+    <div class="toc">
+      <a href="#sales"><b>01</b>Sales growth &amp; profitability</a>
+      <a href="#multi"><b>02</b>Multichannel experience</a>
+      <a href="#merch"><b>03</b>Merchandising, assortment &amp; pricing</a>
+      <a href="#perf"><b>04</b>Online Performance Marketing</a>
+      <a href="#ops"><b>05</b>Customer Operations</a>
+      <a href="#tech"><b>06</b>Improvements with Technology</a>
+      <a href="#ai"><b>07</b>AI &amp; future commerce</a>
+      <a href="#team"><b>08</b>The team</a>
+    </div>
+  </div>
+</section>
+
+<!-- 01 -->
+<section class="s" id="sales">
+  <div class="wrap">
+    <div class="num"><i>01</i>Drive sales growth and profitability</div>
+    <h2>One tree, from traffic to gross profit.</h2>
+    <p class="lead">Daily accountability needs one shared picture. I would break gross profit down into the levers the team can actually move – and follow them every day, by segment.</p>
+    <p class="task"><b>From the role:</b> own sales targets and gross profit; manage conversion, customer acquisition, average order value and purchase frequency.</p>
+    <div class="tree">
+      <div class="node y">Gross profit<small>the number we own</small></div>
+      <div class="vline"></div>
+      <div class="row">
+        <div class="node">Revenue<small>orders × AOV</small></div>
+        <span class="op">×</span>
+        <div class="node">Gross margin %<small>mix, campaigns, price execution</small></div>
+      </div>
+      <div class="vline" style="margin-top:14px"></div>
+      <div class="row">
+        <div class="node w">Sessions<small>performance marketing, SEO</small></div>
+        <span class="op">×</span>
+        <div class="node w">Conversion<small>journey, content, trust</small></div>
+        <span class="op">×</span>
+        <div class="node w">AOV<small>bundles, cross-sell</small></div>
+        <span class="op">×</span>
+        <div class="node w">Frequency<small>reorder, retention</small></div>
+      </div>
+    </div>
+
+    <div class="calc">
+      <div class="inputs">
+        <div class="k" style="font-size:12px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:#737373;margin-bottom:12px">Example month <span class="est">My estimate</span></div>
+        <div class="field"><label>Sessions per month <output id="o_s"></output></label><input id="s" type="range" min="50000" max="600000" step="10000" value="250000"></div>
+        <div class="field"><label>Conversion rate <output id="o_c"></output></label><input id="c" type="range" min="0.3" max="4" step="0.1" value="1.4"></div>
+        <div class="field"><label>Average order value (DKK) <output id="o_a"></output></label><input id="a" type="range" min="1000" max="20000" step="250" value="6000"></div>
+        <div class="field"><label>Gross margin <output id="o_m"></output></label><input id="m" type="range" min="4" max="30" step="0.5" value="12"></div>
+        <div class="field"><label>Performance marketing spend (DKK) <output id="o_p"></output></label><input id="p" type="range" min="0" max="2000000" step="25000" value="400000"></div>
+        <div class="sep"></div>
+        <div class="k" style="font-size:12px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:#737373;margin-bottom:12px">Scenario: what if we improve…</div>
+        <div class="field"><label>Conversion <output id="o_dc"></output></label><input id="dc" type="range" min="0" max="30" step="1" value="10"></div>
+        <div class="field"><label>Average order value <output id="o_da"></output></label><input id="da" type="range" min="0" max="30" step="1" value="5"></div>
+        <div class="field"><label>Gross margin (percentage points) <output id="o_dm"></output></label><input id="dm" type="range" min="0" max="3" step="0.1" value="0.5"></div>
+      </div>
+      <div class="out">
+        <table>
+          <thead><tr><th></th><th>Today</th><th>Scenario</th></tr></thead>
+          <tbody>
+            <tr><td>Orders</td><td id="r_o1"></td><td id="r_o2"></td></tr>
+            <tr><td>Revenue</td><td id="r_r1"></td><td id="r_r2"></td></tr>
+            <tr><td>Gross profit</td><td id="r_g1"></td><td id="r_g2"></td></tr>
+            <tr><td>Marketing cost per order</td><td id="r_c1"></td><td id="r_c2"></td></tr>
+            <tr class="hl"><td>Gross profit after marketing</td><td id="r_n1"></td><td id="r_n2"></td></tr>
+            <tr><td>Return on marketing (GP ÷ spend)</td><td id="r_p1"></td><td id="r_p2"></td></tr>
+          </tbody>
+        </table>
+        <div class="uplift">Extra gross profit after marketing per year<b id="r_up"></b></div>
+        <p class="small">Same marketing spend in both columns. Small improvements on several levers multiply – that is why I would work on all of them at once rather than chase one big project.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 02 -->
+<section class="s alt" id="multi">
+  <div class="wrap">
+    <div class="num"><i>02</i>Deliver a seamless multichannel customer experience</div>
+    <h2>Two segments, one Dustin.</h2>
+    <p class="lead">The two customer segments in the role need different things from digital – but the same promise. I would set goals per segment and measure total customer value, so no channel wins at the expense of another.</p>
+    <p class="task"><b>From the role:</b> consistent experience across Digital Commerce, Relation Sales and Customer Operations; drive digital adoption and self-service; optimise total customer value rather than channel performance.</p>
+    <table class="m">
+      <thead><tr><th></th><th>Transactional customers</th><th>Multichannel customers</th></tr></thead>
+      <tbody>
+        <tr><th>Who</th><td>Buy digitally or via Customer Operations – no Account Manager</td><td>Have an Account Manager and often a negotiated agreement – use digital for ongoing purchases</td></tr>
+        <tr><th>What digital must do</th><td>Find, compare and buy fast; trust in delivery; easy help when needed</td><td>Their agreement prices and assortment, reorder, approval flows, order history – so the AM can spend time on advice</td></tr>
+        <tr><th>Main levers</th><td>Conversion, AOV, acquisition cost, reorder</td><td>Digital adoption, share of orders placed digitally, cost to serve</td></tr>
+        <tr><th>Handover</th><td>Signals of a growing customer (basket size, number of users) → offered a dedicated contact <span class="est">My estimate</span></td><td>AM sees the customer's digital activity and gets a heads-up on abandoned large baskets <span class="est">My estimate</span></td></tr>
+        <tr><th>Shared KPI</th><td colspan="2"><b>Gross profit per customer across all channels</b> – the AM gets credit when their customer buys online</td></tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<!-- 03 -->
+<section class="s" id="merch">
+  <div class="wrap">
+    <div class="num"><i>03</i>Drive merchandising, assortment and pricing</div>
+    <h2>Sell the solution, not just the laptop.</h2>
+    <p class="lead">A small business hiring a new employee doesn't need a laptop – it needs a working desk on day one. Merchandising that packs the solution into clear choices lifts AOV, margin and convenience at the same time.</p>
+    <p class="task"><b>From the role:</b> local digital merchandising execution; work with Offering, Vendor Management and Pricing; respect centrally managed assortment and pricing decisions.</p>
+    <div class="tiers">
+      <div class="tier"><h3>Good · Start</h3><ul><li>Business laptop</li><li>Docking station</li><li>Headset</li></ul><p class="why">Entry choice for price-sensitive customers – the anchor for comparison.</p></div>
+      <div class="tier best"><span class="flag">Most chosen <span class="est" style="border:0;margin:0;padding:0">My estimate</span></span><h3>Better · Ready to work</h3><ul><li>Everything in Start</li><li>Monitor, keyboard and mouse</li><li>Set-up before delivery</li></ul><p class="why">The default we push on category pages and in campaigns – the biggest lever on AOV.</p></div>
+      <div class="tier"><h3>Best · Worry-free</h3><ul><li>Everything in Ready to work</li><li>Extended warranty / Managed Services</li><li>Takeback of the old device at end of life</li></ul><p class="why">Connects the shop to Dustin's direction: services, security and circular IT.</p></div>
+    </div>
+    <div class="grid3">
+      <div class="card"><div class="k">Merchandising</div><h3>Weekly rhythm</h3><p>One weekly plan for front page, category pages and campaigns – based on margin, stock and vendor opportunities, not just what is new.</p></div>
+      <div class="card"><div class="k">Assortment</div><h3>Findable products</h3><p>Rich product data, filters and comparisons decide whether a product is found at all. I would make data quality a merchandising KPI.</p></div>
+      <div class="card"><div class="k">Pricing</div><h3>Execution within the frame</h3><p>Pricing in Commercial Excellence Nordics owns the framework. Locally, I would feed them competitor and conversion insight and execute within agreed responsibilities.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- 04 -->
+<section class="s alt" id="perf">
+  <div class="wrap">
+    <div class="num"><i>04</i>Own Online Performance Marketing</div>
+    <h2>Steer on gross profit, not clicks.</h2>
+    <p class="lead">In IT, revenue can be misleading: a cheap campaign selling low-margin hardware can look great on ROAS and earn nothing. I would steer the budget on gross profit and on what a new customer is worth over time.</p>
+    <p class="task"><b>From the role:</b> profitable acquisition, qualified traffic and conversion; align with the Country Marketing Director; optimise on acquisition cost, gross profit and ROI.</p>
+    <div class="grid2">
+      <div class="card dark"><div class="k" style="color:#B4B4B4">The steering numbers</div><h3>Three questions every week</h3><ul><li><b>Gross profit on ad spend</b> per campaign – not revenue ROAS</li><li><b>Acquisition cost vs. first-year gross profit</b> of new B2B customers</li><li><b>Share of new vs. returning customers</b> – so we don't pay for customers we already have</li></ul></div>
+      <div class="card"><div class="k">Budget split to test <span class="est">My estimate</span></div><h3>Starting point, then let the data decide</h3>
+        <table class="m" style="margin-top:10px"><tbody>
+          <tr><th>Generic search &amp; shopping</th><td>~45 %</td></tr>
+          <tr><th>Brand search</th><td>~15 %</td></tr>
+          <tr><th>Remarketing &amp; reorder</th><td>~15 %</td></tr>
+          <tr><th>B2B targeting (e.g. LinkedIn)</th><td>~15 %</td></tr>
+          <tr><th>Tests</th><td>~10 %</td></tr>
+        </tbody></table></div>
+    </div>
+  </div>
+</section>
+
+<!-- 05 -->
+<section class="s" id="ops">
+  <div class="wrap">
+    <div class="num"><i>05</i>Strengthen Customer Operations as a sales and support channel</div>
+    <h2>A self-service ladder – with a human one click away.</h2>
+    <p class="lead">Every step the customer can take alone frees Customer Operations to sell and advise. Every step where they get stuck is a chance to help – and to cross-sell.</p>
+    <p class="task"><b>From the role:</b> conversion, retention and cross-selling for customers without an Account Manager; seamless journeys between self-service and assisted interactions; more automation, lower cost to serve.</p>
+    <div class="ladder">
+      <div class="step"><b>1 · Find</b><p>Search, filters and comparisons that answer the questions customers otherwise call about.</p></div>
+      <div class="step"><b>2 · Buy</b><p>Quotes, approvals and agreement prices online – chat or callback on large baskets.</p></div>
+      <div class="step"><b>3 · Track</b><p>Order and delivery status without a phone call.</p></div>
+      <div class="step"><b>4 · Reorder</b><p>One-click reorder and reminders for consumables and replacements.</p></div>
+      <div class="step"><b>5 · Return &amp; take back</b><p>Digital returns and takeback of old devices – the start of the next sale.</p></div>
+    </div>
+    <p class="small">I have built versions of steps 4 and 5 before: one-click-buy and abandoned cart flows at OK (+3% conversion) and a digital RMA process for returns at Design Eyewear Group.</p>
+  </div>
+</section>
+
+<!-- 06 -->
+<section class="s alt" id="tech">
+  <div class="wrap">
+    <div class="num"><i>06</i>Drive digital commerce improvements together with Technology</div>
+    <h2>Clear requirements, fair priorities.</h2>
+    <p class="lead">Technology owns the platforms. My job is to bring them well-described problems with a business case – and to make sure what they build gets used.</p>
+    <p class="task"><b>From the role:</b> own the local commercial agenda; translate needs and gaps into business requirements; prioritise by customer value, impact and scalability; drive local adoption.</p>
+    <div class="grid2">
+      <div class="card"><div class="k">One-page business requirement</div><h3>Every request answers five questions</h3><ul><li><b>Problem:</b> what is the customer or colleague trying to do?</li><li><b>Evidence:</b> data, recordings, feedback from Customer Operations and AMs</li><li><b>Size of the prize:</b> expected effect on the KPI tree</li><li><b>Acceptance criteria:</b> how we know it works</li><li><b>Adoption:</b> who must change behaviour, and how we train them</li></ul></div>
+      <div class="card"><div class="k">Prioritisation</div><h3>Value against effort</h3>
+        <div class="ve">
+          <div class="q1"><b>Do now</b>High value, low effort</div>
+          <div class="q2"><b>Plan</b>High value, high effort</div>
+          <div class="q3"><b>Bundle</b>Low value, low effort</div>
+          <div class="q4"><b>Park</b>Low value, high effort</div>
+        </div></div>
+    </div>
+  </div>
+</section>
+
+<!-- 07 -->
+<section class="s" id="ai">
+  <div class="wrap">
+    <div class="num"><i>07</i>Contribute to AI, automation and future commerce</div>
+    <h2>Ready for the customer who is a machine.</h2>
+    <p class="lead">When a customer's procurement system – or an AI agent – buys on their behalf, it reads data, not banners. The companies with clean, structured product data, clear prices and open ordering will win those orders. That is also what pays off today.</p>
+    <p class="task"><b>From the role:</b> stay close to AI-driven commerce, automated procurement and agent-to-agent transactions; drive practical AI adoption; balance the future with results today.</p>
+    <div class="road">
+      <div class="card"><h3><span>Now</span>Use AI internally</h3><p>Product content, data cleansing, analysis of search terms and customer service questions – faster work for the team today.</p></div>
+      <div class="card"><h3><span>Next</span>Make data machine-readable</h3><p>Complete, structured product data and agreement prices that systems can read – the foundation for automated and AI-driven purchasing.</p></div>
+      <div class="card dark"><h3><span style="color:#000">Later</span>Agent-ready ordering</h3><p>Translate what customers' procurement systems and AI agents need into requirements for Technology – so Dustin is the easy supplier to buy from automatically.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- 08 -->
+<section class="s alt" id="team">
+  <div class="wrap">
+    <div class="num"><i>08</i>Lead and develop the Digital Commerce team</div>
+    <h2>A clear rhythm and shared numbers.</h2>
+    <p class="lead">A performance culture is mostly rhythm: everybody sees the same numbers, knows their lever and meets to decide – not to report.</p>
+    <p class="task"><b>From the role:</b> lead merchandising, pricing execution, web analytics, SEO and performance marketing; clear priorities and targets; strong collaboration across functions.</p>
+    <div class="grid3">
+      <div class="card"><div class="k">Daily</div><h3>15-minute pulse</h3><p>Yesterday's sales, gross profit and conversion against target. One action each.</p></div>
+      <div class="card"><div class="k">Weekly</div><h3>Performance meeting</h3><p>Campaigns, merchandising and marketing spend – with Relation Sales and Customer Operations around the table.</p></div>
+      <div class="card yellow"><div class="k" style="color:#554B16">Monthly</div><h3>Business review</h3><p>Segments, test results and requirements for Technology – what we stop, start and scale.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="s" style="border-bottom:0">
+  <div class="wrap">
+    <div class="num"><i>6–12</i>Months</div>
+    <h2>What success looks like.</h2>
+    <div class="road">
+      <div class="card"><h3><span>0–3 m</span>Understand and win quick</h3><p>One shared daily view of sales and gross profit. The first quick wins in conversion and merchandising. Close relations to Relation Sales and Customer Operations.</p></div>
+      <div class="card"><h3><span>3–6 m</span>Build the engine</h3><p>Marketing steered on gross profit. Segment goals for transactional and multichannel customers. A prioritised requirements backlog with Technology.</p></div>
+      <div class="card dark"><h3><span style="color:#000">6–12 m</span>Scale and prepare</h3><p>A stronger, more profitable sales engine – and a concrete plan for AI-enabled and automated purchasing.</p></div>
+    </div>
+    <div style="margin-top:40px"><a class="back" href="../" style="text-decoration:none;display:inline-block;padding:12px 22px">← Back to my profile for Dustin</a></div>
+  </div>
+</section>
+
+<footer><div class="wrap"><span>Made by Thomas Schou Hansen as his own initiative · Not an official Dustin page</span><span><a href="../">thomasframarketing.dk/dustin</a></span></div></footer>
+
+<script>
+  const $=id=>document.getElementById(id);
+  const dk=n=>'DKK '+Math.round(n).toLocaleString('en-GB');
+  const mio=n=>Math.abs(n)>=1e6?'DKK '+(n/1e6).toFixed(1)+'m':dk(n);
+  function calc(){
+    const s=+$('s').value,c=+$('c').value/100,a=+$('a').value,m=+$('m').value/100,p=+$('p').value;
+    const dc=+$('dc').value/100,da=+$('da').value/100,dm=+$('dm').value/100;
+    $('o_s').textContent=s.toLocaleString('en-GB');$('o_c').textContent=(c*100).toFixed(1)+' %';$('o_a').textContent=dk(a);
+    $('o_m').textContent=(m*100).toFixed(1)+' %';$('o_p').textContent=dk(p);
+    $('o_dc').textContent='+'+Math.round(dc*100)+' %';$('o_da').textContent='+'+Math.round(da*100)+' %';$('o_dm').textContent='+'+(dm*100).toFixed(1)+' pp';
+    const run=(c,a,m)=>{const o=s*c,r=o*a,g=r*m;return{o,r,g,cpo:o?p/o:0,n:g-p,roi:p?g/p:0}};
+    const t=run(c,a,m),x=run(c*(1+dc),a*(1+da),m+dm);
+    $('r_o1').textContent=Math.round(t.o).toLocaleString('en-GB');$('r_o2').textContent=Math.round(x.o).toLocaleString('en-GB');
+    $('r_r1').textContent=mio(t.r);$('r_r2').textContent=mio(x.r);
+    $('r_g1').textContent=mio(t.g);$('r_g2').textContent=mio(x.g);
+    $('r_c1').textContent=dk(t.cpo);$('r_c2').textContent=dk(x.cpo);
+    $('r_n1').textContent=mio(t.n);$('r_n2').textContent=mio(x.n);
+    $('r_p1').textContent=t.roi.toFixed(1)+'×';$('r_p2').textContent=x.roi.toFixed(1)+'×';
+    $('r_up').textContent='+ '+mio((x.n-t.n)*12);
+  }
+  document.querySelectorAll('.calc input').forEach(i=>i.addEventListener('input',calc));calc();
+</script>
+</body>
+</html>

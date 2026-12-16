@@ -121,6 +121,22 @@ footer a{color:#fff}
 .smap a{display:inline-block;text-decoration:none;background:#fff;border:1px solid var(--line);border-radius:2px;padding:6px 10px;font-family:var(--head);font-weight:700;text-transform:uppercase;font-size:13px;letter-spacing:.03em}
 .smap a:hover{border-color:var(--teal);color:var(--teal)}
 @media (max-width:860px){.smap .grid{grid-template-columns:1fr;gap:14px}}
+.lande{background:#fff;border:1px solid var(--line);padding:28px;margin:34px 0 10px}
+.lande h3{font-size:24px;margin-bottom:6px}
+.lgrid{display:grid;grid-template-columns:1fr 1fr 0.9fr;gap:34px;margin-top:22px;align-items:start}
+.lchart h4{font-family:var(--head);font-weight:700;text-transform:uppercase;font-size:14px;margin-bottom:12px}
+.lrow{display:grid;grid-template-columns:72px 1fr 40px;align-items:center;gap:10px;margin-bottom:9px;font-size:14px}
+.lrow .bar{height:16px;background:var(--light);border-radius:0 4px 4px 0}
+.lrow .bar div{height:100%;background:#a6a6a6;border-radius:0 4px 4px 0}
+.lrow.dk{font-weight:700}
+.lrow.dk .bar div{background:var(--teal)}
+.lrow b{text-align:right;font-variant-numeric:tabular-nums}
+.llearn{display:grid;gap:12px}
+.llearn div{border-left:4px solid var(--teal);padding:4px 0 4px 12px}
+.llearn b{font-family:var(--head);text-transform:uppercase;display:block}
+.llearn p{font-size:14.5px;color:var(--grey)}
+.llearn div.next{border-color:var(--red)}
+@media (max-width:900px){.lgrid{grid-template-columns:1fr;gap:26px}}
 </style>
   <script defer src="/analytics.js"></script>
 </head>
@@ -145,7 +161,7 @@ footer a{color:#fff}
 <div class="smap" aria-label="Alle sider"><div class="wrap"><div class="grid">
   <div><h4>Case 1 · Rundsaven</h4><ul><li><a href="../rundsav/">Kampagneside</a></li><li><a href="../rundsav/some/">Facebook og Instagram</a></li><li><a href="../rundsav/nyhedsbrev/">Nyhedsbrev</a></li><li><a href="../rundsav/#beregner">Sammenligning</a></li><li><a href="../rundsav/#koeb">Find forhandler</a></li><li><a href="../rundsav/#registrer">MyMakita</a></li><li><a href="Makita_Case1_HS014GZ.pdf" target="_blank" rel="noopener">Præsentation (PDF)</a></li></ul></div>
   <div><h4>Case 2 · Rygblæseren</h4><ul><li><a href="../loevblaeser/">Kampagneside</a></li><li><a href="../loevblaeser/some/">Facebook og Instagram</a></li><li><a href="../loevblaeser/nyhedsbrev/">Nyhedsbrev</a></li><li><a href="../loevblaeser/#demodage">Demodage</a></li><li><a href="../loevblaeser/#beregner">Sammenligning</a></li><li><a href="../loevblaeser/#registrer">MyMakita</a></li><li><a href="Makita_Case2_UB004GZ.pdf" target="_blank" rel="noopener">Præsentation (PDF)</a></li></ul></div>
-  <div><h4>Fælles</h4><ul><li><a href="../dashboard/">KPI-dashboard</a></li><li><a href="#analyse">Analysen</a></li><li><a href="#kanaler">Kanal for kanal</a></li><li><a href="../">Jobsiden</a></li></ul></div>
+  <div><h4>Fælles</h4><ul><li><a href="../dashboard/">KPI-dashboard</a></li><li><a href="#analyse">Analysen</a></li><li><a href="#lande">Landene</a></li><li><a href="#kanaler">Kanal for kanal</a></li><li><a href="../">Jobsiden</a></li></ul></div>
 </div></div></div>
 
 <header class="hero"><div class="wrap">
@@ -213,6 +229,23 @@ footer a{color:#fff}
     <div><b>Konkurrenter</b><p>Maskiner i samme klasse, sammenlignet på producenternes egne data.</p></div>
     <div><b>Sortimentet</b><p>Hvor de nye maskiner passer ind i XGT-serien på makita.dk.</p></div>
     <div><b>Forretningen</b><p>Sell-in, sell-out, kurvstørrelse og XGT som platform.</p></div>
+  </div>
+
+  <div class="lande" id="lande">
+    <div class="kicker">Makita i de andre lande</div>
+    <h3>Danmark når langt ud, Sverige får flest likes</h3>
+    <p class="sub" style="font-size:16px">Makita Danmark sammenlignet med søsterselskaberne i Norge, Sverige, Finland og Tyskland på Instagram.</p>
+    <div class="lgrid">
+      <div class="lchart" role="img" aria-label="Følgere pr. 1.000 indbyggere: Norge 4,3, Danmark 3,7, Finland 3,0, Sverige 2,3, Tyskland 1,8"><h4>Følgere pr. 1.000 indbyggere</h4><div class="lrow"><span>Norge</span><div class="bar"><div style="width:100.0%"></div></div><b>4,3</b></div><div class="lrow dk"><span>Danmark</span><div class="bar"><div style="width:86.0%"></div></div><b>3,7</b></div><div class="lrow"><span>Finland</span><div class="bar"><div style="width:69.8%"></div></div><b>3,0</b></div><div class="lrow"><span>Sverige</span><div class="bar"><div style="width:53.5%"></div></div><b>2,3</b></div><div class="lrow"><span>Tyskland</span><div class="bar"><div style="width:41.9%"></div></div><b>1,8</b></div></div>
+      <div class="lchart" role="img" aria-label="Likes pr. 1.000 følgere: Sverige 5,3, Norge 2,5, Finland 2,2, Danmark 2,1, Tyskland 2,0"><h4>Likes pr. 1.000 følgere</h4><div class="lrow"><span>Sverige</span><div class="bar"><div style="width:100.0%"></div></div><b>5,3</b></div><div class="lrow"><span>Norge</span><div class="bar"><div style="width:47.2%"></div></div><b>2,5</b></div><div class="lrow"><span>Finland</span><div class="bar"><div style="width:41.5%"></div></div><b>2,2</b></div><div class="lrow dk"><span>Danmark</span><div class="bar"><div style="width:39.6%"></div></div><b>2,1</b></div><div class="lrow"><span>Tyskland</span><div class="bar"><div style="width:37.7%"></div></div><b>2,0</b></div></div>
+      <div class="llearn">
+        <div><b>Danmark: nr. 2 på rækkevidde</b><p>Kun Norge når flere i forhold til befolkningen. Engagementet er på niveau med Finland og Tyskland.</p></div>
+        <div><b>Norge: håndværkerne i feedet</b><p>Samarbejder med håndværkere fylder ca. halvdelen af feedet. Det er den model, mine ambassadører bygger på.</p></div>
+        <div><b>Sverige: 2,5× så mange likes</b><p>5,3 likes pr. 1.000 følgere mod 2,1 i Danmark.</p></div>
+        <div class="next"><b>Næste skridt</b><p>Spørg kollegerne i Sverige og Norge, hvad der virker. Det er en fordel ved at være en del af en international koncern.</p></div>
+      </div>
+    </div>
+    <p class="note" style="margin-top:16px">Følgere: DK 22.000, SE 24.000, NO 24.000, FI 17.000, DE 154.000. Likes på egne opslag uden konkurrencer, ca. 12 seneste pr. profil, set uden login 14.12.2026. Befolkningstal afrundet.</p>
   </div>
 
   <div class="case-h"><h3>Case 1 · Rundsaven</h3><a href="Makita_Case1_HS014GZ.pdf" target="_blank" rel="noopener">Se analyse 1–5 i præsentationen →</a></div>

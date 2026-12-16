@@ -174,32 +174,29 @@
 
 <section class="calc" id="beregner"><div class="wrap">
   <div class="kicker" style="color:var(--teal-2)">Prøv selv</div>
-  <h2>Klarer den dit materiale i ét snit?</h2>
-  <p class="sub">Vælg materialet eller træk i skyderen.</p>
+  <h2>Hvor langt rækker batteriet?</h2>
+  <p class="sub">Vælg batteri og hvor mange snit du tager på en arbejdsdag.</p>
   <div class="calc-grid">
     <div>
-      <label>Materiale (typiske tykkelser)</label>
-      <div class="seg" data-group="mat" id="matSeg">
-        <button aria-pressed="false" data-v="18">Krydsfiner</button>
-        <button aria-pressed="false" data-v="22">Gulvbræt</button>
-        <button aria-pressed="true" data-v="45">Reglar</button>
-        <button aria-pressed="false" data-v="63">Planke</button>
+      <label>Batteri</label>
+      <div class="seg" data-group="bat" id="batSeg">
+        <button aria-pressed="false" data-v="2.5">2,5 Ah</button>
+        <button aria-pressed="true" data-v="4">4,0 Ah</button>
+        <button aria-pressed="false" data-v="5">5,0 Ah</button>
+        <button aria-pressed="false" data-v="8">8,0 Ah</button>
       </div>
-      <label for="thick">Tykkelse</label>
-      <input type="range" id="thick" min="10" max="70" value="45">
-      <div class="val"><span id="thickV">45</span> mm</div>
+      <label for="cuts">Snit pr. dag</label>
+      <input type="range" id="cuts" min="50" max="1000" step="25" value="400">
+      <div class="val"><span id="cutsV">400</span> snit</div>
     </div>
     <div class="result">
-      <div class="big"><span id="passes">1</span><small id="passTxt">snit</small></div>
-      <p>Skæredybde ved 90°: 47 mm.</p>
-      <div class="verdict" id="verdict">Ét snit. Klar til arbejdet.</div>
-      <div class="cut" aria-hidden="true">
-        <div class="board" id="board"></div>
-        <div class="mark" style="bottom:78px"><span>47 mm</span></div>
-        <div class="blade" id="blade"></div>
-      </div>
+      <div class="big"><span id="perCharge">257</span><small>snit pr. opladning</small></div>
+      <div class="batbar" aria-hidden="true"><div id="batFill"></div></div>
+      <p id="batTxt">Ét batteri klarer 64 % af dagen.</p>
+      <div class="verdict" id="batV">Tag 2 batterier med, eller lad op i frokostpausen.</div>
     </div>
   </div>
+  <p class="fine" style="color:#cfd3d6">Udgangspunkt: Makitas test med BL4040F (4,0 Ah) gav 257 snit i 45 mm træ. Andre batterier er regnet om efter kapacitet (mit skøn). Tyndere materiale giver flere snit.</p>
 </div></section>
 
 <section class="details" id="funktioner"><div class="wrap">
@@ -316,17 +313,18 @@
 <script src="../kampagne.js"></script>
 <script>
 (function(){
-  var r=document.getElementById('thick'), v=document.getElementById('thickV'), p=document.getElementById('passes'), pt=document.getElementById('passTxt'), vd=document.getElementById('verdict'), board=document.getElementById('board'), blade=document.getElementById('blade');
-  var MAX=47, PX=78/47;
+  var r=document.getElementById('cuts'), v=document.getElementById('cutsV'), pc=document.getElementById('perCharge'), fill=document.getElementById('batFill'), tx=document.getElementById('batTxt'), vd=document.getElementById('batV');
+  var PER_AH=257/4, ah=4;
   function upd(){
-    var t=+r.value; v.textContent=t;
-    var n = t<=MAX ? 1 : 2; p.textContent=n; 
-    board.style.height=Math.min(t*PX,118)+'px'; blade.style.height=(MAX*PX)+'px';
-    if(n===1){vd.className='verdict';vd.textContent='Ét snit. Klar til arbejdet.';}
-    else{vd.className='verdict no';vd.textContent='Over 47 mm: vend emnet og tag to snit, eller vælg en større XGT-sav.';}
+    var c=+r.value; v.textContent=c;
+    var per=Math.round(PER_AH*ah); pc.textContent=per;
+    var share=per/c, n=Math.ceil(c/per);
+    fill.style.width=Math.min(share*100,100)+'%';
+    if(share>=1){tx.textContent='Ét batteri klarer hele dagen'+(share>=1.5?', med god margin.':'.');vd.className='verdict';vd.textContent='Ét batteri er nok. Lad op, når du kommer hjem.';}
+    else{tx.textContent='Ét batteri klarer '+Math.round(share*100)+' % af dagen.';vd.className='verdict no';vd.textContent= n<=3 ? 'Tag '+n+' batterier med, eller lad op i pauserne.' : 'Vælg et større batteri, eller tag flere med og lad op i pauserne.';}
   }
-  r.addEventListener('input',function(){document.querySelectorAll('#matSeg button').forEach(function(b){b.setAttribute('aria-pressed','false')});upd();});
-  document.getElementById('matSeg').addEventListener('pick',function(e){r.value=e.detail;upd();});
+  r.addEventListener('input',upd);
+  document.getElementById('batSeg').addEventListener('pick',function(e){ah=+e.detail;upd();});
   upd();
 })();
 </script>

@@ -312,3 +312,7 @@ footer a{color:#fff}
 @media (max-width:760px){.reg-bar{flex-direction:column;align-items:flex-start}}
 .regsec{padding:28px 0;background:#fff}
 .regsec .reg-bar{margin-top:0}
+
+/* Batteri-beregner, rundsav */
+.batbar{height:14px;background:#454a4f;border-radius:7px;overflow:hidden;margin:14px 0 10px}
+.batbar div{height:100%;background:var(--teal);border-radius:7px;transition:width .25s}

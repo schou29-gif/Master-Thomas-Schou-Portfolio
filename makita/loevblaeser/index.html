@@ -236,27 +236,36 @@
 
 <section class="calc" id="beregner"><div class="wrap">
   <div class="kicker" style="color:var(--teal-2)">Prøv selv</div>
-  <h2>Hvor mange batterisæt skal I bruge?</h2>
-  <p class="sub">Vælg hastighed og hvor længe blæseren kører på en dag. Ét sæt er to BL4080H på ryggen.</p>
+  <h2>UB004GZ mod de andre rygblæsere</h2>
+  <p class="sub">Vælg, hvad du sammenligner med, hastighed og hvor længe blæseren kører på en dag.</p>
   <div class="calc-grid">
     <div>
+      <label>Sammenlign med</label>
+      <div class="seg" data-group="cmp" id="cmpSeg">
+        <button aria-pressed="true" data-v="bat">36V-rygblæser</button>
+        <button aria-pressed="false" data-v="benz">Benzin-rygblæser</button>
+      </div>
       <label>Hastighed</label>
       <div class="seg" data-group="spd" id="spdSeg">
-        <button aria-pressed="true" data-v="38">Lav · 38 min</button>
-        <button aria-pressed="false" data-v="17">Mellem · 17 min</button>
-        <button aria-pressed="false" data-v="14">Høj · 14 min</button>
+        <button aria-pressed="true" data-v="38">Lav</button>
+        <button aria-pressed="false" data-v="17">Mellem</button>
+        <button aria-pressed="false" data-v="14">Høj</button>
       </div>
       <label for="mins">Blæsetid pr. dag</label>
       <input type="range" id="mins" min="15" max="240" step="15" value="90">
       <div class="val"><span id="minsV">1 t 30 min</span></div>
     </div>
     <div class="result">
-      <div class="big"><span id="sets">3</span><small>batterisæt</small></div>
-      <p id="calcTxt">Med opladning i pauserne kan I klare jer med færre.</p>
-      <div class="verdict" id="calcV">Tip: lad sæt 1 lade, mens sæt 2 er i brug.</div>
+      <div class="big"><span id="cmpBig">+23 %</span><small id="cmpUnit">mere blæsekraft</small></div>
+      <div class="cmp" aria-hidden="true">
+        <div class="cmp-row"><span>UB004GZ</span><div class="cmp-bar"><div id="barA"></div></div><b id="valA"></b></div>
+        <div class="cmp-row other"><span id="nameB">36V</span><div class="cmp-bar"><div id="barB"></div></div><b id="valB"></b></div>
+      </div>
+      <p id="cmpTxt"></p>
+      <div class="verdict" id="cmpV"></div>
     </div>
   </div>
-  <p class="fine" style="color:#cfd3d6">Driftstider fra Makitas datablad med 2 × BL4080H. Beregningen er vejledende og tager ikke højde for opladning undervejs.</p>
+  <p class="fine" style="color:#cfd3d6">Tal fra producenternes datablade for rygblæsere i samme klasse, december 2026. Sammenligningen med benzin bruger den største benzin-rygblæser på markedet. Driftstider fra Makitas datablad med 2 × BL4080H (lav 38, mellem 17, høj 14 min). Batterisæt er regnet uden opladning undervejs.</p>
 </div></section>
 
 <section class="details" id="funktioner"><div class="wrap">
@@ -369,16 +378,30 @@
 <script src="../kampagne.js"></script>
 <script>
 (function(){
-  var r=document.getElementById('mins'), mv=document.getElementById('minsV'), sets=document.getElementById('sets'), tx=document.getElementById('calcTxt'), vd=document.getElementById('calcV');
-  var per=38;
-  function fmt(m){var h=Math.floor(m/60),x=m%60;return (h?h+' t ':'')+(x?x+' min':'').trim();}
+  var r=document.getElementById('mins'), mv=document.getElementById('minsV'), big=document.getElementById('cmpBig'), unit=document.getElementById('cmpUnit'),
+      barA=document.getElementById('barA'), barB=document.getElementById('barB'), valA=document.getElementById('valA'), valB=document.getElementById('valB'),
+      nameB=document.getElementById('nameB'), tx=document.getElementById('cmpTxt'), vd=document.getElementById('cmpV');
+  var cmp='bat', per=38;
+  function fmt(m){var h=Math.floor(m/60),x=m%60;return ((h?h+' t ':'')+(x?x+' min':'')).trim();}
   function upd(){
     var m=+r.value; mv.textContent=fmt(m);
-    var n=Math.ceil(m/per); sets.textContent=n;
-    tx.textContent='Ét sæt holder '+per+' min i den valgte hastighed. '+fmt(m)+' kræver '+n+' sæt uden opladning undervejs.';
-    vd.textContent = n<=1 ? 'Ét sæt klarer dagen.' : 'Tip: lad ét sæt lade, mens det andet er i brug.';
+    var n=Math.ceil(m/per);
+    if(cmp==='bat'){
+      big.textContent='+23 %'; unit.textContent='mere blæsekraft';
+      nameB.textContent='36V'; valA.textContent='32 N'; valB.textContent='21–26 N';
+      barA.style.width='100%'; barB.style.width=(26/32*100)+'%';
+      tx.textContent='De andre batteri-rygblæsere ligger på 66–86 m/s og 21–26 N. UB004GZ har 96 m/s og 32 N.';
+    } else {
+      big.textContent='2,9 kg'; unit.textContent='mindre på ryggen';
+      nameB.textContent='Benzin'; valA.textContent='8,8 kg'; valB.textContent='11,7 kg';
+      barA.style.width=(8.8/11.7*100)+'%'; barB.style.width='100%';
+      tx.textContent='Den største benzin-rygblæser har mere kraft (41 N mod 32 N), men vejer 2,9 kg mere. UB004GZ har kraft som en 65 cm³ benzinblæser, og ingen udstødning eller dunk.';
+    }
+    vd.textContent = n<=1 ? fmt(m)+' klares på ét batterisæt (2 × BL4080H).'
+                          : fmt(m)+' kræver '+n+' batterisæt (2 × BL4080H). Tip: lad ét sæt lade, mens det andet er i brug.';
   }
   r.addEventListener('input',upd);
+  document.getElementById('cmpSeg').addEventListener('pick',function(e){cmp=e.detail;upd();});
   document.getElementById('spdSeg').addEventListener('pick',function(e){per=+e.detail;upd();});
   upd();
 })();

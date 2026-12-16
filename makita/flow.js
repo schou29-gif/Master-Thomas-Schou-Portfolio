@@ -4,10 +4,12 @@
     { p: '/makita/oversigt/', t: 'Oversigt', l: 'Oversigten' },
     { p: '/makita/analyse/', t: 'Analyse', l: 'Analysen' },
     { p: '/makita/kampagnehjul/', t: 'Kampagnehjul', l: 'Kampagnehjulet' },
-    { p: '/makita/rundsav/', t: 'Rundsav', l: 'Rundsaven: kampagnesiden', g: 'Case 1' },
-    { p: '/makita/rundsav/some/', t: 'FB og IG', l: 'Rundsaven på Facebook og Instagram', g: 'Case 1' },
-    { p: '/makita/loevblaeser/', t: 'Rygblæser', l: 'Rygblæseren: kampagnesiden', g: 'Case 2' },
-    { p: '/makita/loevblaeser/some/', t: 'FB og IG', l: 'Rygblæseren på Facebook og Instagram', g: 'Case 2' },
+    { p: '/makita/rundsav/', t: 'Produktside', l: 'Rundsaven: produktsiden', g: 'Case 1 · Rundsav' },
+    { p: '/makita/rundsav/nyhedsbrev/', t: 'Nyhedsbrev', l: 'Rundsaven: nyhedsbrevet', g: 'Case 1 · Rundsav' },
+    { p: '/makita/rundsav/some/', t: 'FB og IG', l: 'Rundsaven på Facebook og Instagram', g: 'Case 1 · Rundsav' },
+    { p: '/makita/loevblaeser/', t: 'Produktside', l: 'Rygblæseren: produktsiden', g: 'Case 2 · Rygblæser' },
+    { p: '/makita/loevblaeser/nyhedsbrev/', t: 'Nyhedsbrev', l: 'Rygblæseren: nyhedsbrevet', g: 'Case 2 · Rygblæser' },
+    { p: '/makita/loevblaeser/some/', t: 'FB og IG', l: 'Rygblæseren på Facebook og Instagram', g: 'Case 2 · Rygblæser' },
     { p: '/makita/dashboard/', t: 'Måling', l: 'Målingen: KPI-dashboard' }
   ];
   var path = location.pathname.replace(/index\.html$/, '');
@@ -28,7 +30,7 @@
     '.flowbar a.on{color:#2A2D30;border-bottom-color:#EC1B24}' +
     '.flowbar a.on i{background:#EC1B24;color:#fff}' +
     '.flowbar a:hover{color:#1F839F}' +
-    '.flowbar .g{font-size:11px;color:#8a8f94;font-weight:400;letter-spacing:.06em;margin-left:6px;white-space:nowrap}' +
+    '.flowbar .g{font-size:11px;color:#1F839F;font-weight:700;text-transform:uppercase;letter-spacing:.08em;margin-left:10px;padding-left:10px;border-left:2px solid #E2E4E6;white-space:nowrap}' +
     '.flownext{background:#F6F6F6;border-top:1px solid #E2E4E6;font-family:"Roboto Condensed","Helvetica Neue",Arial,sans-serif}' +
     '.flownext .fw{max-width:1200px;margin:0 auto;padding:22px 24px;display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}' +
     '.flownext a{text-decoration:none;color:#2A2D30;display:flex;flex-direction:column;gap:2px;padding:12px 18px;border:1px solid #E2E4E6;background:#fff;min-width:240px}' +
@@ -61,7 +63,7 @@
   nx.innerHTML = n + '</div>';
 
   function place() {
-    var mb = document.querySelector('.mitbud');
+    var mb = document.querySelector('.mitbud') || document.querySelector('body > .bar');
     if (mb && mb.parentNode) mb.parentNode.insertBefore(bar, mb.nextSibling); else document.body.insertBefore(bar, document.body.firstChild);
     var ft = document.querySelector('footer');
     if (ft && ft.parentNode) ft.parentNode.insertBefore(nx, ft); else document.body.appendChild(nx);

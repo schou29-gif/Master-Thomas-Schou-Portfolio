@@ -11,6 +11,17 @@
 <link rel="stylesheet" href="../kampagne.css">
   <script defer src="/analytics.js"></script>
 <script defer src="/makita/flow.js"></script>
+<style id="cbuy">
+.buy.compact{padding:34px 0;background:var(--light)}
+.cbuy{display:grid;grid-template-columns:1fr 1fr;gap:34px;align-items:center}
+.cbuy h3{font-size:24px;margin:2px 0 12px}
+.cbuy form{display:flex;gap:8px;max-width:440px}
+.cbuy input{flex:1;min-width:0;padding:11px 12px;border:1px solid var(--line);font-size:16px}
+.cbuy .cp{display:grid;gap:8px;font-size:15px;color:var(--grey)}
+.cbuy .cp b{color:var(--dark)}
+@media (max-width:760px){.cbuy{grid-template-columns:1fr;gap:16px}}
+</style>
+
 </head>
 <body>
 
@@ -87,58 +98,6 @@
       <p class="fine">* Makitas test: 45 mm Merapi-træ, 0° tværsnit, BL4040F. Leveres uden batteri og oplader. Data: Makitas datablad og brochure.</p>
     </div>
   </div>
-</div></section>
-
-<section class="buy" id="koeb"><div class="wrap">
-  <div class="kicker">Køb</div>
-  <h2>Hvor kan jeg købe den?</h2>
-  <p class="sub">Saven sælges hos Makitas autoriserede forhandlere. Find den nærmeste, og vælg den pakke, der passer til dig.</p>
-
-  <div class="finder">
-    <div class="search">
-      <h3>Find nærmeste forhandler</h3>
-      <p>Skriv dit postnummer. Du kommer videre til Makitas forhandlersøgning.</p>
-      <form id="finderForm">
-        <input type="text" inputmode="numeric" maxlength="4" placeholder="Postnummer, fx 8700" aria-label="Postnummer">
-        <button class="btn" type="submit">Find forhandler</button>
-      </form>
-      <div class="types" data-group="type">
-        <button class="chip" aria-pressed="true" data-v="alle">Alle</button>
-        <button class="chip" aria-pressed="false" data-v="fag">Fagforhandler</button>
-        <button class="chip" aria-pressed="false" data-v="demo">Med demo</button>
-      </div>
-      <div class="msg" id="finderMsg" aria-live="polite"></div>
-    </div>
-    <div class="steps">
-      <div class="bstep"><div class="n">1</div><div><b>Find forhandleren</b><span>Se saven i hånden og få rådgivning om klinger og tilbehør.</span></div></div>
-      <div class="bstep"><div class="n">2</div><div><b>Vælg pakke</b><span>Har du XGT-batterier, køber du saven alene. Ellers tager du pakken.</span></div></div>
-      <div class="bstep"><div class="n">3</div><div><b>Klar til første snit</b><span>Sæt føringsskinne og støvsuger på, og sav helt ind til væggen.</span></div></div>
-    </div>
-  </div>
-
-  <div class="packs">
-    <div class="pack">
-      <div class="k">Har du allerede XGT</div>
-      <h4>Saven alene</h4>
-      <ul>
-        <li><b>HS014GZ</b> – passer til dine 40V-batterier</li>
-        <li><b>Sælg med:</b> føringsskinne og AWS-støvsuger</li>
-        <li><b>Ekstra klinge:</b> B-69462 (45T)</li>
-      </ul>
-      <a href="#koeb" class="btn line">Find forhandler</a>
-    </div>
-    <div class="pack hl">
-      <div class="k">Ny i XGT · Gavepakken</div>
-      <h4>Klar til brug</h4>
-      <ul>
-        <li><b>HS014GZ</b> rundsav</li>
-        <li><b>Batteri</b> BL4040F og <b>lader</b> DC40RA</li>
-        <li><b>Ekstra klinge</b> B-69462 (45T)</li>
-      </ul>
-      <a href="#koeb" class="btn">Find forhandler</a>
-    </div>
-  </div>
-  <p class="fine">Pakkerne er mit forslag til forhandlernes salg. Varenumre fra Makitas sortiment.</p>
 </div></section>
 
 <section class="spor" id="spor"><div class="wrap">
@@ -259,6 +218,26 @@
     </div>
   </div>
   <p class="fine">Data og tilbehør fra Makitas produktside for HS014G på makita.dk.</p>
+</div></section>
+
+<section class="buy compact" id="koeb"><div class="wrap">
+  <div class="cbuy">
+    <div class="ct">
+      <div class="kicker">Køb</div>
+      <h3>Find nærmeste forhandler</h3>
+      <form id="finderForm">
+        <input type="text" inputmode="numeric" maxlength="4" placeholder="Postnummer, fx 8700" aria-label="Postnummer">
+        <button class="btn" type="submit">Find forhandler</button>
+      </form>
+      <div class="types" data-group="type" hidden><button class="chip" aria-pressed="true" data-v="alle">Alle</button><button class="chip" aria-pressed="false" data-v="fag">Fagforhandler</button><button class="chip" aria-pressed="false" data-v="demo">Med demo</button></div>
+      <div class="msg" id="finderMsg" aria-live="polite"></div>
+    </div>
+    <div class="cp">
+      <div><b>Har du XGT:</b> saven alene (HS014GZ) + føringsskinne og AWS-støvsuger.</div>
+      <div><b>Ny i XGT (gavepakken):</b> HS014GZ, batteri BL4040F, lader DC40RA og ekstra klinge B-69462.</div>
+      <p class="fine" style="margin-top:6px">Pakkerne er mit forslag til forhandlernes salg.</p>
+    </div>
+  </div>
 </div></section>
 
 <section class="news" id="nyhedsbrev"><div class="wrap">

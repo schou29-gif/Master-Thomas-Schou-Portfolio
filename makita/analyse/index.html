@@ -1,0 +1,215 @@
+<!DOCTYPE html>
+<html lang="da">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Analyse: Mit bud til Makita · Thomas Hansen</title>
+<meta name="robots" content="noindex, nofollow">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Roboto+Condensed:wght@400;700&display=swap" rel="stylesheet">
+<style>
+:root{--teal:#1F839F;--teal-2:#82BECD;--red:#EC1B24;--dark:#2A2D30;--grey:#595959;--light:#F6F6F6;--line:#E2E4E6;--white:#fff;
+  --head:'Roboto Condensed','Helvetica Neue LT Std','Helvetica Neue',Arial Narrow,Arial,sans-serif;--body:'Helvetica Neue',Helvetica,Arial,sans-serif}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:var(--body);color:var(--dark);background:var(--white);font-size:16px;line-height:1.55;-webkit-font-smoothing:antialiased}
+a{color:inherit}
+.wrap{max-width:1180px;margin:0 auto;padding:0 24px}
+h1,h2,h3{font-family:var(--head);font-weight:700;line-height:1.05;text-transform:uppercase}
+h2{font-size:clamp(28px,3.6vw,42px);margin-bottom:12px}
+h3{font-size:21px;margin-bottom:6px}
+.kicker{font-family:var(--head);font-weight:700;font-size:13px;letter-spacing:.14em;text-transform:uppercase;color:var(--teal);margin-bottom:8px}
+.sub{color:var(--grey);max-width:720px;font-size:17px}
+section{padding:64px 0}
+.mitbud{background:var(--dark);color:#cfd3d6;font-size:13px}
+.mitbud .wrap{display:flex;justify-content:space-between;align-items:center;gap:14px;min-height:40px;padding-top:6px;padding-bottom:6px}
+.mitbud b{color:#fff}
+.mitbud a{color:#fff;text-decoration:none;border:1px solid #6b7075;border-radius:3px;padding:4px 10px;white-space:nowrap}
+.mitbud a:hover{background:#fff;color:var(--dark)}
+nav.top{position:sticky;top:0;z-index:10;background:#fff;border-bottom:3px solid var(--teal)}
+nav.top .wrap{display:flex;align-items:center;justify-content:space-between;gap:16px;min-height:58px}
+nav.top .logo{font-family:var(--head);font-weight:700;font-size:20px;text-transform:uppercase}
+nav.top .logo span{color:var(--teal)}
+nav.top ul{list-style:none;display:flex;gap:22px}
+nav.top a{text-decoration:none;font-family:var(--head);font-weight:700;font-size:14px;text-transform:uppercase;letter-spacing:.04em}
+nav.top a:hover{color:var(--teal)}
+.hero{background:var(--dark);color:#fff;padding:64px 0 56px}
+.hero h1{font-size:clamp(38px,6vw,72px);margin:6px 0 16px}
+.hero .line{border-left:4px solid var(--red);padding-left:14px;font-family:var(--head);font-weight:700;font-size:clamp(18px,2.2vw,24px);text-transform:uppercase;max-width:640px}
+.hero p{color:#cfd3d6;margin-top:18px;max-width:640px}
+.hero .meta{display:flex;flex-wrap:wrap;gap:10px;margin-top:22px}
+.chip{display:inline-block;border:1px solid #6b7075;border-radius:3px;padding:4px 10px;font-size:13px;color:#fff}
+.btn{display:inline-flex;align-items:center;gap:8px;background:var(--teal);color:#fff;text-decoration:none;font-family:var(--head);font-weight:700;text-transform:uppercase;font-size:14px;letter-spacing:.04em;padding:11px 16px;border-radius:2px}
+.btn:hover{background:#176a81}
+.btn.ghost{background:transparent;border:1px solid var(--teal);color:var(--teal)}
+.btn.ghost:hover{background:var(--teal);color:#fff}
+/* Dele */
+.cases{display:grid;grid-template-columns:1fr 1fr;gap:24px;margin-top:28px}
+.case{border:1px solid var(--line);display:flex;flex-direction:column}
+.case img{width:100%;aspect-ratio:16/8;object-fit:cover;display:block}
+.case .in{padding:22px;display:flex;flex-direction:column;gap:14px;flex:1}
+.case .tag{font-family:var(--head);font-weight:700;font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:#fff;background:var(--teal);padding:3px 8px;align-self:flex-start}
+.links{list-style:none;border-top:1px solid var(--line)}
+.links li{border-bottom:1px solid var(--line)}
+.links a{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:10px 2px;text-decoration:none}
+.links a:hover{color:var(--teal)}
+.links a span{color:var(--grey);font-size:14px}
+.links a b{font-weight:700}
+.links a::after{content:"→";color:var(--teal);font-weight:700}
+/* Analyse */
+.ana{background:var(--light)}
+.agrid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:22px}
+.acard{background:#fff;border-top:4px solid var(--teal);padding:20px}
+.acard .n{font-family:var(--head);font-weight:700;font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:var(--teal)}
+.acard .big{font-family:var(--head);font-weight:700;font-size:40px;color:var(--teal);line-height:1;margin:10px 0 4px}
+.acard .big small{font-size:16px;color:var(--grey);font-weight:400;text-transform:none}
+.acard p{font-size:15px;color:var(--grey)}
+.acard.dark{background:var(--dark);border-top-color:var(--red);color:#fff}
+.acard.dark p{color:#cfd3d6}
+.acard.dark .n{color:var(--teal-2)}
+.case-h{display:flex;align-items:baseline;justify-content:space-between;gap:12px;margin-top:44px;flex-wrap:wrap}
+.case-h a{font-size:14px;color:var(--teal);text-decoration:none;font-weight:700}
+.method{display:grid;grid-template-columns:repeat(4,1fr);gap:18px;margin-top:22px}
+.method div{border-left:3px solid var(--teal);padding:2px 0 2px 14px}
+.method b{display:block;font-family:var(--head);text-transform:uppercase;font-size:17px;margin-bottom:2px}
+.method p{font-size:14px;color:var(--grey)}
+.note{font-size:13px;color:var(--grey);margin-top:16px}
+/* Flow */
+.flow{display:grid;grid-template-columns:repeat(5,1fr);gap:0;margin-top:26px}
+.step{padding:20px 18px;background:var(--light);border-right:2px solid #fff;position:relative}
+.step:last-child{background:var(--dark);color:#fff}
+.step:last-child p{color:#cfd3d6}
+.step .no{width:30px;height:30px;border-radius:50%;background:var(--teal);color:#fff;display:grid;place-items:center;font-weight:700;font-size:14px;margin-bottom:10px}
+.step:last-child .no{background:var(--red)}
+.step b{display:block;font-family:var(--head);text-transform:uppercase;font-size:18px;margin-bottom:4px}
+.step p{font-size:14px;color:var(--grey);margin-bottom:8px}
+.step a{font-size:13px;color:var(--teal);font-weight:700;text-decoration:none;display:block}
+.step:last-child a{color:var(--teal-2)}
+footer{background:var(--dark);color:#cfd3d6;font-size:13px;padding:26px 0}
+footer .wrap{display:flex;justify-content:space-between;gap:14px;flex-wrap:wrap}
+footer a{color:#fff}
+@media (max-width:900px){
+  .cases{grid-template-columns:1fr}
+  .agrid{grid-template-columns:1fr 1fr}
+  .method{grid-template-columns:1fr 1fr}
+  .flow{grid-template-columns:1fr 1fr}
+  .step{border-bottom:2px solid #fff}
+  nav.top ul{gap:14px}
+}
+@media (max-width:560px){
+  .mitbud .txt{display:none}
+  nav.top ul{display:none}
+  .agrid,.method,.flow{grid-template-columns:1fr}
+  section{padding:48px 0}
+}
+.ch-h{display:flex;justify-content:space-between;align-items:baseline;gap:16px;margin:36px 0 14px;flex-wrap:wrap}
+.ch-h h3{font-size:22px}
+.ch-h a{font-family:var(--head);font-weight:700;text-transform:uppercase;font-size:14px;color:var(--teal);text-decoration:none}
+.chgrid{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
+.ch{display:block;text-decoration:none;border:1px solid var(--line);background:#fff;transition:border-color .15s}
+.ch:hover{border-color:var(--teal)}
+.ch img{width:100%;aspect-ratio:16/9;object-fit:cover;display:block;border-bottom:1px solid var(--line)}
+.ch div{padding:10px 12px}
+.ch b{display:block;font-family:var(--head);font-weight:700;text-transform:uppercase;font-size:15px}
+.ch span{color:var(--grey);font-size:13px}
+@media (max-width:900px){.chgrid{grid-template-columns:repeat(2,1fr)}}
+.smap{background:var(--light);border-bottom:1px solid var(--line);padding:18px 0}
+.smap .grid{display:grid;grid-template-columns:1fr 1fr 0.7fr;gap:22px}
+.smap h4{font-family:var(--head);font-weight:700;text-transform:uppercase;font-size:13px;letter-spacing:.12em;color:var(--teal);margin-bottom:8px}
+.smap ul{list-style:none;display:flex;flex-wrap:wrap;gap:6px}
+.smap a{display:inline-block;text-decoration:none;background:#fff;border:1px solid var(--line);border-radius:2px;padding:6px 10px;font-family:var(--head);font-weight:700;text-transform:uppercase;font-size:13px;letter-spacing:.03em}
+.smap a:hover{border-color:var(--teal);color:var(--teal)}
+@media (max-width:860px){.smap .grid{grid-template-columns:1fr;gap:14px}}
+.lande{background:#fff;border:1px solid var(--line);padding:28px;margin:34px 0 10px}
+.lande h3{font-size:24px;margin-bottom:6px}
+.lgrid{display:grid;grid-template-columns:1fr 1fr 0.9fr;gap:34px;margin-top:22px;align-items:start}
+.lchart h4{font-family:var(--head);font-weight:700;text-transform:uppercase;font-size:14px;margin-bottom:12px}
+.lrow{display:grid;grid-template-columns:72px 1fr 40px;align-items:center;gap:10px;margin-bottom:9px;font-size:14px}
+.lrow .bar{height:16px;background:var(--light);border-radius:0 4px 4px 0}
+.lrow .bar div{height:100%;background:#a6a6a6;border-radius:0 4px 4px 0}
+.lrow.dk{font-weight:700}
+.lrow.dk .bar div{background:var(--teal)}
+.lrow b{text-align:right;font-variant-numeric:tabular-nums}
+.llearn{display:grid;gap:12px}
+.llearn div{border-left:4px solid var(--teal);padding:4px 0 4px 12px}
+.llearn b{font-family:var(--head);text-transform:uppercase;display:block}
+.llearn p{font-size:14.5px;color:var(--grey)}
+.llearn div.next{border-color:var(--red)}
+@media (max-width:900px){.lgrid{grid-template-columns:1fr;gap:26px}}
+</style>
+  <script defer src="/analytics.js"></script>
+</head>
+<body>
+
+<div class="mitbud"><div class="wrap">
+  <span><b>Mit bud · Analyse</b><span class="txt"> – analysen bag mine to cases. Lavet af Thomas Hansen, ikke en officiel Makita-side.</span></span>
+  <a href="../oversigt/">← Oversigt</a>
+</div></div>
+
+
+<nav class="top"><div class="wrap">
+  <div class="logo">Mit bud <span>· XGT®</span></div>
+  <ul>
+    <li><a href="#lande">Landene</a></li>
+    <li><a href="#case1">Rundsaven</a></li>
+    <li><a href="#case2">Rygblæseren</a></li>
+    <li><a href="../oversigt/">← Oversigt</a></li>
+  </ul>
+</div></nav>
+
+<section id="analyse" class="ana" style="padding-top:40px"><div class="wrap">
+  <div class="kicker">Analysearbejdet</div>
+  <h2>Jeg startede med analysen</h2>
+  <p class="sub">Før kampagnen kiggede jeg på, hvad der virker på jeres Instagram, hvordan I ligger mod konkurrenterne og nabolandene, og hvor maskinerne står i markedet.</p>
+
+  <div class="method">
+    <div><b>Instagram</b><p>Jeg har sammenlignet Makitas profiler i Danmark, Norden og Tyskland med konkurrenternes. For hver profil har jeg set på de ca. 12 seneste opslag.</p></div>
+    <div><b>Konkurrenter</b><p>Maskiner i samme klasse, sammenlignet på producenternes egne data.</p></div>
+    <div><b>Sortimentet</b><p>Hvor de nye maskiner passer ind i XGT-serien på makita.dk.</p></div>
+    <div><b>Forretningen</b><p>Sell-in, sell-out, kurvstørrelse og XGT som platform.</p></div>
+  </div>
+
+  <div class="lande" id="lande">
+    <div class="kicker">Makita i de andre lande</div>
+    <h3>Danmark når langt ud, Sverige får flest likes</h3>
+    <p class="sub" style="font-size:16px">Makita Danmark sammenlignet med søsterselskaberne i Norge, Sverige, Finland og Tyskland på Instagram.</p>
+    <div class="lgrid">
+      <div class="lchart" role="img" aria-label="Følgere pr. 1.000 indbyggere: Norge 4,3, Danmark 3,7, Finland 3,0, Sverige 2,3, Tyskland 1,8"><h4>Følgere pr. 1.000 indbyggere</h4><div class="lrow"><span>Norge</span><div class="bar"><div style="width:100.0%"></div></div><b>4,3</b></div><div class="lrow dk"><span>Danmark</span><div class="bar"><div style="width:86.0%"></div></div><b>3,7</b></div><div class="lrow"><span>Finland</span><div class="bar"><div style="width:69.8%"></div></div><b>3,0</b></div><div class="lrow"><span>Sverige</span><div class="bar"><div style="width:53.5%"></div></div><b>2,3</b></div><div class="lrow"><span>Tyskland</span><div class="bar"><div style="width:41.9%"></div></div><b>1,8</b></div></div>
+      <div class="lchart" role="img" aria-label="Likes pr. 1.000 følgere: Sverige 5,3, Norge 2,5, Finland 2,2, Danmark 2,1, Tyskland 2,0"><h4>Likes pr. 1.000 følgere</h4><div class="lrow"><span>Sverige</span><div class="bar"><div style="width:100.0%"></div></div><b>5,3</b></div><div class="lrow"><span>Norge</span><div class="bar"><div style="width:47.2%"></div></div><b>2,5</b></div><div class="lrow"><span>Finland</span><div class="bar"><div style="width:41.5%"></div></div><b>2,2</b></div><div class="lrow dk"><span>Danmark</span><div class="bar"><div style="width:39.6%"></div></div><b>2,1</b></div><div class="lrow"><span>Tyskland</span><div class="bar"><div style="width:37.7%"></div></div><b>2,0</b></div></div>
+      <div class="llearn">
+        <div><b>Danmark: nr. 2 på rækkevidde</b><p>Kun Norge når flere i forhold til befolkningen. Engagementet er på niveau med Finland og Tyskland.</p></div>
+        <div><b>Norge: håndværkerne i feedet</b><p>Samarbejder med håndværkere fylder ca. halvdelen af feedet. Det er den model, mine ambassadører bygger på.</p></div>
+        <div><b>Sverige: 2,5× så mange likes</b><p>5,3 likes pr. 1.000 følgere mod 2,1 i Danmark.</p></div>
+        <div class="next"><b>Næste skridt</b><p>Spørg kollegerne i Sverige og Norge, hvad der virker. Det er en fordel ved at være en del af en international koncern.</p></div>
+      </div>
+    </div>
+    <p class="note" style="margin-top:16px">Følgere: DK 22.000, SE 24.000, NO 24.000, FI 17.000, DE 154.000. Likes på egne opslag uden konkurrencer, ca. 12 seneste pr. profil, set uden login 14.12.2026. Befolkningstal afrundet.</p>
+  </div>
+
+  <div class="case-h" id="case1"><h3>Case 1 · Rundsaven</h3><a href="../oversigt/Makita_Case1_HS014GZ.pdf" target="_blank" rel="noopener">Se analyse 1–5 i præsentationen →</a></div>
+  <div class="agrid">
+    <div class="acard"><div class="n">Analyse 1 · Norden og Tyskland</div><div class="big">Nr. 2</div><p>Danmark har den næststørste rækkevidde i forhold til befolkningen. Sverige får over dobbelt så mange likes pr. følger, og Norge bruger håndværkere i halvdelen af feedet.</p></div>
+    <div class="acard"><div class="n">Analyse 2 · Følgere og konkurrenter</div><div class="big">+30 %<small> likes pr. følger</small></div><p>Færre følgere end Milwaukee og Ryobi, men flere likes pr. følger end Milwaukee og dobbelt så mange som Ryobi. På niveau med Stihl.</p></div>
+    <div class="acard"><div class="n">Analyse 3 · Jeres Instagram</div><div class="big">ca. 11×<small> flere likes</small></div><p>Samarbejder med håndværkere fik i snit 509 likes mod 46 på egne opslag i stikprøven.</p></div>
+    <div class="acard"><div class="n">Analyse 4 · Sortimentet</div><div class="big">125 mm</div><p>Den mindste og hurtigste XGT-rundsav (6.400 omdr./min.). Den åbner et nyt segment: den kompakte sav til arbejde inde i boligen.</p></div>
+    <div class="acard"><div class="n">Analyse 5 · Konkurrenterne</div><div class="big">6.400<small> mod 3.600–3.850</small></div><p>Eneste kompakte sav på 40V. Samme størrelse som 12V-savene, men flere omdrejninger, og 1–2 kg lettere end 18V-savene.</p></div>
+    <div class="acard dark"><div class="n">Konklusion</div><h3 style="margin-top:10px">Håndværkerne skal sælge saven</h3><p>Et lille, fast hold af håndværker-ambassadører med hvert sit link til "Find forhandler", så vi kan måle, hvem der sender kunder videre.</p></div>
+  </div>
+
+  <div class="case-h" id="case2"><h3>Case 2 · Rygblæseren</h3><a href="../oversigt/Makita_Case2_UB004GZ.pdf" target="_blank" rel="noopener">Se analyse 1–2 i præsentationen →</a></div>
+  <div class="agrid">
+    <div class="acard"><div class="n">Analyse 1 · Konkurrenterne</div><div class="big">96 m/s · 32 N</div><p>Højest lufthastighed og blæsekraft blandt batteri-rygblæserne fra Stihl, Husqvarna og EGO. Makita sammenligner den selv med en 65 cm³ benzinblæser.</p></div>
+    <div class="acard"><div class="n">Analyse 2 · Instagram</div><div class="big">22.000<small> følgere</small></div><p>Den største danske profil blandt havemærkerne, dobbelt så stor som Stihl. Rækkevidden er der, men følgerne er mest håndværkere.</p></div>
+    <div class="acard dark"><div class="n">Konklusion</div><h3 style="margin-top:10px">To slags aktivering</h3><p>Brugeren skal se kraften i brug via anlægsgartnere som ambassadører. Indkøberen skal have dokumentation og en demodag.</p></div>
+  </div>
+  <p class="note">Instagram-tal er en vejledende stikprøve, set uden login i december 2026. Maskindata er producenternes egne oplysninger og varierer lidt mellem markeder.</p>
+</div></section>
+
+<footer><div class="wrap">
+  <span>Mit bud til Makita Elværktøj Danmark · Thomas Hansen · Ikke en officiel Makita-side</span>
+  <a href="../">Tilbage til jobsiden</a>
+</div></footer>
+
+</body>
+</html>

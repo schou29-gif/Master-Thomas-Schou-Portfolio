@@ -140,145 +140,89 @@ footer a{color:#fff}
 </style>
   <script defer src="/analytics.js"></script>
 <script defer src="/makita/flow.js"></script>
+<style id="start">
+.st-hero{background:var(--dark);color:#fff;display:grid;grid-template-columns:1.2fr 1fr;min-height:calc(100vh - 90px)}
+.st-hero .tx{padding:clamp(32px,7vh,80px) clamp(24px,5vw,72px);display:flex;flex-direction:column;justify-content:center}
+.st-hero .k{font-family:var(--head);font-weight:700;font-size:15px;letter-spacing:.14em;text-transform:uppercase;color:var(--teal-2);margin-bottom:14px}
+.st-hero h1{font-size:clamp(40px,min(6vw,10vh),84px);line-height:.98;margin-bottom:24px}
+.st-hero .two{display:grid;gap:10px;margin-bottom:34px}
+.st-hero .two div{border-left:5px solid var(--red);padding-left:14px;font-family:var(--head);font-weight:700;text-transform:uppercase;font-size:clamp(18px,1.9vw,24px)}
+.st-hero .two span{color:var(--teal-2)}
+.st-go{display:inline-flex;align-items:center;gap:12px;background:var(--teal);color:#fff;text-decoration:none;font-family:var(--head);font-weight:700;text-transform:uppercase;font-size:clamp(18px,1.7vw,22px);letter-spacing:.04em;padding:16px 26px;width:max-content}
+.st-go:hover{background:#176a81}
+.st-hero .img{display:grid;grid-template-rows:1fr 1fr}
+.st-hero .img div{background:#333 center/cover}
+.prog{padding:clamp(40px,8vh,80px) 0}
+.prog h2{font-size:clamp(30px,3.6vw,46px);margin-bottom:8px}
+.prog .sub{margin-bottom:30px}
+.steps{display:grid;grid-template-columns:1fr 1fr 1.6fr 1.6fr 1fr;gap:14px;align-items:stretch}
+.sx{background:var(--light);padding:20px;display:flex;flex-direction:column}
+.sx .n{font-family:var(--head);font-weight:700;color:var(--teal);font-size:15px;letter-spacing:.12em;text-transform:uppercase}
+.sx h3{font-size:clamp(22px,2vw,28px);margin:6px 0 8px}
+.sx p{font-size:15px;color:var(--grey);margin-bottom:14px}
+.sx a.one{margin-top:auto;font-family:var(--head);font-weight:700;text-transform:uppercase;font-size:14px;color:var(--teal);text-decoration:none}
+.sx.case{background:#fff;border:1px solid var(--line);border-top:5px solid var(--teal)}
+.sx.case.c2{border-top-color:var(--red)}
+.sx ol{list-style:none;display:grid;gap:8px;margin-top:auto}
+.sx ol a{display:flex;justify-content:space-between;align-items:center;text-decoration:none;background:var(--light);padding:10px 12px;font-family:var(--head);font-weight:700;text-transform:uppercase;font-size:15px}
+.sx ol a:hover,.sx a.one:hover{color:var(--teal)}
+.sx ol a span{font-family:var(--body);font-weight:400;text-transform:none;font-size:13px;color:var(--grey)}
+.sx.end{background:var(--dark);color:#fff}
+.sx.end .n{color:var(--teal-2)}.sx.end p{color:#cfd3d6}.sx.end a.one{color:#fff}
+.thread{background:var(--light);padding:clamp(36px,7vh,64px) 0}
+.thread .t3{display:grid;grid-template-columns:repeat(3,1fr);gap:22px;margin-top:22px}
+.thread .t3 div{border-top:5px solid var(--teal);padding-top:14px}
+.thread b{display:block;font-family:var(--head);text-transform:uppercase;font-size:22px}
+.thread p{color:var(--grey);font-size:16px;margin-top:6px}
+@media (max-width:1000px){.steps{grid-template-columns:1fr 1fr}.sx.case{grid-column:span 2}.sx.end{grid-column:span 2}}
+@media (max-width:760px){.st-hero{grid-template-columns:1fr;min-height:0}.st-hero .img{grid-template-rows:200px;grid-template-columns:1fr 1fr}.steps{grid-template-columns:1fr}.sx.case,.sx.end{grid-column:auto}.thread .t3{grid-template-columns:1fr}}
+</style>
 </head>
 <body>
 
 <div class="mitbud"><div class="wrap">
-  <span><b>Mit bud · Oversigt</b><span class="txt"> – alt fra mine to cases samlet ét sted. Lavet af Thomas Hansen, ikke en officiel Makita-side.</span></span>
-  <a href="../">← Jobsiden</a>
+  <span><b>Mit bud · Makita</b><span class="txt"> – to nyhedslanceringer til samtalen 17. december. Lavet af Thomas Hansen, ikke en officiel Makita-side.</span></span>
+  <a href="../">Jobsiden</a>
 </div></div>
 
-<nav class="top"><div class="wrap">
-  <div class="logo">Mit bud <span>· XGT®</span></div>
-  <ul>
-    <li><a href="../praesentation/">Præsentation</a></li>
-    <li><a href="#dele">Casene</a></li>
-    <li><a href="../analyse/">Analysen</a></li>
-    <li><a href="#kanaler">Kanalerne</a></li>
-    <li><a href="#kaede">Sammenhængen</a></li>
-    <li><a href="../dashboard/">Dashboard</a></li>
-  </ul>
-</div></nav>
-
-<div class="smap" aria-label="Alle sider"><div class="wrap"><div class="grid">
-  <div><h4>Case 1 · Rundsaven</h4><ul><li><a href="../rundsav/">Kampagneside</a></li><li><a href="../rundsav/some/">Facebook og Instagram</a></li><li><a href="../rundsav/nyhedsbrev/">Nyhedsbrev</a></li><li><a href="../rundsav/#beregner">Sammenligning</a></li><li><a href="../rundsav/#koeb">Find forhandler</a></li><li><a href="../rundsav/#registrer">MyMakita</a></li><li><a href="Makita_Case1_HS014GZ.pdf" target="_blank" rel="noopener">Præsentation (PDF)</a></li></ul></div>
-  <div><h4>Case 2 · Rygblæseren</h4><ul><li><a href="../loevblaeser/">Kampagneside</a></li><li><a href="../loevblaeser/some/">Facebook og Instagram</a></li><li><a href="../loevblaeser/nyhedsbrev/">Nyhedsbrev</a></li><li><a href="../loevblaeser/#demodage">Demodage</a></li><li><a href="../loevblaeser/#beregner">Sammenligning</a></li><li><a href="../loevblaeser/#registrer">MyMakita</a></li><li><a href="Makita_Case2_UB004GZ.pdf" target="_blank" rel="noopener">Præsentation (PDF)</a></li></ul></div>
-  <div><h4>Fælles</h4><ul><li><a href="../praesentation/">Præsentationen</a></li><li><a href="../kampagnehjul/">Kampagnehjul</a></li><li><a href="../dashboard/">KPI-dashboard</a></li><li><a href="../analyse/">Analysen</a></li><li><a href="../analyse/#lande">Landene</a></li><li><a href="#kanaler">Kanal for kanal</a></li><li><a href="../">Jobsiden</a></li></ul></div>
-</div></div></div>
-
-<header class="hero"><div class="wrap">
-  <div class="kicker" style="color:var(--teal-2)">Oversigt til samtalen · 17. december</div>
-  <h1>Solidt håndværk kræver<br>solide maskiner.</h1>
-  <div class="line">Rundsaven til tømreren. Rygblæseren til anlægsgartneren.</div>
-  <p>Samme kampagneidé i begge lanceringer. Alt peger mod forhandleren og måles fra klik til salg.</p>
-  <div class="meta">
-    <span class="chip">Facebook</span><span class="chip">Instagram</span><span class="chip">Sælgerens iPad</span><span class="chip">Hjemmesiden</span><span class="chip">Nyhedsbrev</span><span class="chip">MyMakita</span>
+<header class="st-hero">
+  <div class="tx">
+    <div class="k">Mit bud · to nyhedslanceringer</div>
+    <h1>Solidt håndværk kræver solide maskiner.</h1>
+    <div class="two">
+      <div>Rundsav HS014GZ <span>· til tømreren</span></div>
+      <div>Rygblæser UB004GZ <span>· til anlægsgartneren</span></div>
+    </div>
+    <a class="st-go" href="../analyse/">Start med analysen →</a>
   </div>
-</div></header>
+  <div class="img" aria-hidden="true">
+    <div style="background-image:url('../rundsav/img/HS014G_act_1.jpg')"></div>
+    <div style="background-image:url('../loevblaeser/img/UB004G_act_2.jpg')"></div>
+  </div>
+</header>
 
-<section id="dele"><div class="wrap">
-  <div class="kicker">Casene</div>
-  <h2>Alle dele, ét klik væk</h2>
-  <p class="sub">Præsentationen, kampagnesiden, nyhedsbrevet, sammenligningen og registreringen for hver maskine.</p>
-  <div class="cases">
-    <article class="case">
-      <img src="../rundsav/img/HS014G_act_1.jpg" alt="Rundsav XGT HS014GZ i brug">
-      <div class="in">
-        <span class="tag">Case 1</span>
-        <h3>Rundsav XGT® HS014GZ</h3>
-        <p class="sub" style="font-size:15px">Kompakt 40V-sav til tømreren. To spor: erhverv og gave.</p>
-        <ul class="links">
-          <li><a href="Makita_Case1_HS014GZ.pdf" target="_blank" rel="noopener"><b>Præsentationen</b><span>PDF · 24 slides</span></a></li>
-          <li><a href="../rundsav/"><b>Kampagnesiden</b><span>Produkt og køb</span></a></li>
-          <li><a href="../kampagnehjul/#rundsav"><b>Kampagnehjul</b><span>Tre faser · sell-in og sell-out</span></a></li>
-          <li><a href="../rundsav/some/"><b>Facebook og Instagram</b><span>Annoncer og opslag i feedet</span></a></li>
-          <li><a href="../rundsav/#koeb"><b>Køb hos forhandler</b><span>Postnummer → forhandler</span></a></li>
-          <li><a href="../rundsav/#spor"><b>Erhverv og gave</b><span>De to spor</span></a></li>
-          <li><a href="../rundsav/#beregner"><b>Sammenligning</b><span>Mod 12V og 18V</span></a></li>
-          <li><a href="../rundsav/nyhedsbrev/"><b>Nyhedsbrevet</b><span>"Lille sav. Stort snit."</span></a></li>
-          <li><a href="../rundsav/#registrer"><b>Registrering i MyMakita</b><span>Starten på LCM</span></a></li>
-          <li><a href="../dashboard/"><b>KPI-dashboard</b><span>Fiktive tal</span></a></li>
-        </ul>
-      </div>
-    </article>
-    <article class="case">
-      <img src="../loevblaeser/img/UB004G_act_2.jpg" alt="Rygblæser XGT UB004GZ i brug">
-      <div class="in">
-        <span class="tag">Case 2</span>
-        <h3>Rygblæser XGT® UB004GZ</h3>
-        <p class="sub" style="font-size:15px">Benzinkraft på batteri til anlægsgartneren. To spor: bruger og indkøber.</p>
-        <ul class="links">
-          <li><a href="Makita_Case2_UB004GZ.pdf" target="_blank" rel="noopener"><b>Præsentationen</b><span>PDF · 20 slides</span></a></li>
-          <li><a href="../loevblaeser/"><b>Kampagnesiden</b><span>Produkt, video og køb</span></a></li>
-          <li><a href="../kampagnehjul/#loevblaeser"><b>Kampagnehjul</b><span>Tre faser · sell-in og sell-out</span></a></li>
-          <li><a href="../loevblaeser/some/"><b>Facebook og Instagram</b><span>Annoncer og opslag i feedet</span></a></li>
-          <li><a href="../loevblaeser/#demodage"><b>Demodage</b><span>Kalender, forår og efterår</span></a></li>
-          <li><a href="../loevblaeser/#beregner"><b>Sammenligning</b><span>Mod 36V og benzin</span></a></li>
-          <li><a href="../loevblaeser/nyhedsbrev/"><b>Nyhedsbrevet</b><span>"Benzinkraft. Uden dunken."</span></a></li>
-          <li><a href="../loevblaeser/#registrer"><b>Registrering i MyMakita</b><span>Starten på LCM</span></a></li>
-          <li><a href="../dashboard/"><b>KPI-dashboard</b><span>Fiktive tal</span></a></li>
-        </ul>
-      </div>
-    </article>
+<section class="prog"><div class="wrap">
+  <div class="kicker">Programmet</div>
+  <h2>Sådan går vi igennem det</h2>
+  <p class="sub">Samme rækkefølge som bjælken øverst. Klik på et trin for at hoppe direkte dertil.</p>
+  <div class="steps">
+    <div class="sx"><div class="n">1</div><h3>Analysen</h3><p>Hvad virker, og hvor står I?</p><a class="one" href="../analyse/">Åbn →</a></div>
+    <div class="sx"><div class="n">2</div><h3>Kampagnehjulet</h3><p>Tre faser, sell-in og sell-out.</p><a class="one" href="../kampagnehjul/">Åbn →</a></div>
+    <div class="sx case"><div class="n">Case 1</div><h3>Rundsav HS014GZ</h3><p>Til tømreren. Erhverv og gave.</p>
+      <ol><li><a href="../rundsav/">3 · Produktside</a></li><li><a href="../rundsav/nyhedsbrev/">4 · Nyhedsbrev</a></li><li><a href="../rundsav/some/">5 · Facebook og Instagram</a></li></ol></div>
+    <div class="sx case c2"><div class="n">Case 2</div><h3>Rygblæser UB004GZ</h3><p>Til anlægsgartneren og indkøberen.</p>
+      <ol><li><a href="../loevblaeser/">6 · Produktside</a></li><li><a href="../loevblaeser/nyhedsbrev/">7 · Nyhedsbrev</a></li><li><a href="../loevblaeser/some/">8 · Facebook og Instagram</a></li></ol></div>
+    <div class="sx end"><div class="n">9</div><h3>Målingen</h3><p>Fra klik til salg. Fiktive tal.</p><a class="one" href="../dashboard/">Åbn →</a></div>
   </div>
 </div></section>
 
-<section id="analyse" class="ana"><div class="wrap">
-  <div class="kicker">Analysearbejdet</div>
-  <h2>Jeg startede med analysen</h2>
-  <p class="sub">Instagram i Danmark, Norden og Tyskland, konkurrenterne, sortimentet og forretningen. Her er de vigtigste fund.</p>
-  <div class="agrid" style="margin-top:26px">
-    <div class="acard"><div class="n">Landene</div><div class="big">Nr. 2</div><p>Danmark har næsthøjest rækkevidde i forhold til befolkningen. Sverige får 2,5× så mange likes.</p></div>
-    <div class="acard"><div class="n">Jeres Instagram</div><div class="big">ca. 11×<small> flere likes</small></div><p>Samarbejder med håndværkere slår jeres egne opslag.</p></div>
-    <div class="acard"><div class="n">Rundsaven mod konkurrenterne</div><div class="big">6.400<small> omdr./min.</small></div><p>Eneste kompakte sav på 40V.</p></div>
-    <div class="acard"><div class="n">Rygblæseren mod konkurrenterne</div><div class="big">96 m/s · 32 N</div><p>Mest luft og kraft blandt batteri-rygblæserne.</p></div>
-    <div class="acard dark"><div class="n">Konklusion</div><h3 style="margin-top:10px">Håndværkerne skal sælge maskinerne</h3><p>Ambassadører med eget link til "Find forhandler", og demodage til indkøberen.</p></div>
-  </div>
-  <p style="margin-top:22px"><a class="btn" href="../analyse/">Se hele analysen →</a></p>
-</div></section>
-
-<section id="kanaler"><div class="wrap">
-  <div class="kicker">Kampagnen</div>
-  <h2>Kanal for kanal</h2>
-  <p class="sub">Hver kanal fra præsentationerne. Klik på en slide for at åbne den i PDF'en.</p>
-  <div class="ch-h"><h3>Case 1 · Rundsaven</h3><a href="Makita_Case1_HS014GZ.pdf" target="_blank" rel="noopener">Hele præsentationen →</a></div>
-  <div class="chgrid">
-    <a class="ch" href="Makita_Case1_HS014GZ.pdf#page=14" target="_blank" rel="noopener"><img src="img/c1-14.jpg" alt="Slide 14: Facebook" loading="lazy"><div><b>Facebook</b><span>Én annonce pr. spor · slide 14</span></div></a>
-    <a class="ch" href="Makita_Case1_HS014GZ.pdf#page=15" target="_blank" rel="noopener"><img src="img/c1-15.jpg" alt="Slide 15: Instagram" loading="lazy"><div><b>Instagram</b><span>Ambassadører og egen tone · slide 15</span></div></a>
-    <a class="ch" href="Makita_Case1_HS014GZ.pdf#page=16" target="_blank" rel="noopener"><img src="img/c1-16.jpg" alt="Slide 16: Sælgerens iPad" loading="lazy"><div><b>Sælgerens iPad</b><span>Mod konkurrenterne · slide 16</span></div></a>
-    <a class="ch" href="Makita_Case1_HS014GZ.pdf#page=17" target="_blank" rel="noopener"><img src="img/c1-17.jpg" alt="Slide 17: Hjemmesiden" loading="lazy"><div><b>Hjemmesiden</b><span>Én side, to spor · slide 17</span></div></a>
-    <a class="ch" href="Makita_Case1_HS014GZ.pdf#page=18" target="_blank" rel="noopener"><img src="img/c1-18.jpg" alt="Slide 18: Fra produkt til butik" loading="lazy"><div><b>Fra produkt til butik</b><span>Alle kanaler → forhandler · slide 18</span></div></a>
-    <a class="ch" href="Makita_Case1_HS014GZ.pdf#page=19" target="_blank" rel="noopener"><img src="img/c1-19.jpg" alt="Slide 19: POS i butikken" loading="lazy"><div><b>POS i butikken</b><span>Plakat, hyldestopper, display · slide 19</span></div></a>
-    <a class="ch" href="Makita_Case1_HS014GZ.pdf#page=20" target="_blank" rel="noopener"><img src="img/c1-20.jpg" alt="Slide 20: Lanceringsplan" loading="lazy"><div><b>Lanceringsplan</b><span>Erhverv først, så private · slide 20</span></div></a>
-    <a class="ch" href="Makita_Case1_HS014GZ.pdf#page=21" target="_blank" rel="noopener"><img src="img/c1-21.jpg" alt="Slide 21: Måling" loading="lazy"><div><b>Måling</b><span>Fra klik til kasse · slide 21</span></div></a>
-  </div>
-  <div class="ch-h"><h3>Case 2 · Rygblæseren</h3><a href="Makita_Case2_UB004GZ.pdf" target="_blank" rel="noopener">Hele præsentationen →</a></div>
-  <div class="chgrid">
-    <a class="ch" href="Makita_Case2_UB004GZ.pdf#page=11" target="_blank" rel="noopener"><img src="img/c2-11.jpg" alt="Slide 11: Facebook" loading="lazy"><div><b>Facebook</b><span>Én annonce pr. spor · slide 11</span></div></a>
-    <a class="ch" href="Makita_Case2_UB004GZ.pdf#page=12" target="_blank" rel="noopener"><img src="img/c2-12.jpg" alt="Slide 12: Instagram" loading="lazy"><div><b>Instagram</b><span>Anlægsgartnerne viser den · slide 12</span></div></a>
-    <a class="ch" href="Makita_Case2_UB004GZ.pdf#page=13" target="_blank" rel="noopener"><img src="img/c2-13.jpg" alt="Slide 13: Sælgerens iPad" loading="lazy"><div><b>Sælgerens iPad</b><span>To salgssamtaler · slide 13</span></div></a>
-    <a class="ch" href="Makita_Case2_UB004GZ.pdf#page=14" target="_blank" rel="noopener"><img src="img/c2-14.jpg" alt="Slide 14: Hjemmesiden" loading="lazy"><div><b>Hjemmesiden</b><span>Én side, to spor · slide 14</span></div></a>
-    <a class="ch" href="Makita_Case2_UB004GZ.pdf#page=15" target="_blank" rel="noopener"><img src="img/c2-15.jpg" alt="Slide 15: Fra produkt til ordre" loading="lazy"><div><b>Fra produkt til ordre</b><span>Demo før ordre · slide 15</span></div></a>
-    <a class="ch" href="Makita_Case2_UB004GZ.pdf#page=16" target="_blank" rel="noopener"><img src="img/c2-16.jpg" alt="Slide 16: POS hos forhandleren" loading="lazy"><div><b>POS hos forhandleren</b><span>Roll-up, plakat, hyldestopper · slide 16</span></div></a>
-    <a class="ch" href="Makita_Case2_UB004GZ.pdf#page=17" target="_blank" rel="noopener"><img src="img/c2-17.jpg" alt="Slide 17: Lanceringsplan" loading="lazy"><div><b>Lanceringsplan</b><span>Før sæsonen og i løvfald · slide 17</span></div></a>
-    <a class="ch" href="Makita_Case2_UB004GZ.pdf#page=18" target="_blank" rel="noopener"><img src="img/c2-18.jpg" alt="Slide 18: Måling" loading="lazy"><div><b>Måling</b><span>Fra klik til ordre · slide 18</span></div></a>
-  </div>
-  <div class="ch-h"><h3>Måling på tværs</h3></div>
-  <ul class="links" style="max-width:720px">
-    <li><a href="../dashboard/"><b>KPI-dashboard</b><span>Alle sociale kampagner · fiktive tal</span></a></li>
-  </ul>
-</div></section>
-
-<section id="kaede"><div class="wrap">
-  <div class="kicker">Fra analyse til salg</div>
-  <h2>Sådan hænger det sammen</h2>
-  <p class="sub">Analysen bestemmer idéen, idéen går igen i alle kanaler, og alle kanaler ender hos forhandleren.</p>
-  <div class="flow">
-    <div class="step"><div class="no">1</div><b>Analyse</b><p>Håndværkerne giver flest likes, og maskinerne slår konkurrenterne på kraft.</p><a href="../analyse/">Se analysen</a></div>
-    <div class="step"><div class="no">2</div><b>Idé</b><p>Solidt håndværk kræver solide maskiner. Samme idé i begge lanceringer.</p><a href="Makita_Case1_HS014GZ.pdf" target="_blank" rel="noopener">Se præsentationen</a></div>
-    <div class="step"><div class="no">3</div><b>Kanaler</b><p>Facebook, Instagram, sælgerens iPad, hjemmesiden og nyhedsbrevet.</p><a href="../rundsav/nyhedsbrev/">Nyhedsbrev, sav</a><a href="../loevblaeser/nyhedsbrev/">Nyhedsbrev, blæser</a></div>
-    <div class="step"><div class="no">4</div><b>Forhandleren</b><p>"Find forhandler" overalt og demodage til indkøberen.</p><a href="../rundsav/#koeb">Find forhandler</a><a href="../loevblaeser/#demodage">Demodage</a></div>
-    <div class="step"><div class="no">5</div><b>Måling og LCM</b><p>Fra klik til salg, og registrering i MyMakita starter forløbet efter købet.</p><a href="../rundsav/#registrer">Registrering</a><a href="../dashboard/">KPI-dashboard (fiktive tal)</a></div>
+<section class="thread"><div class="wrap">
+  <div class="kicker">Den røde tråd</div>
+  <h2 style="font-size:clamp(26px,3vw,38px)">Fra analyse til salg</h2>
+  <div class="t3">
+    <div><b>Håndværkerne sælger</b><p>De giver 11× flere likes end egne opslag. Derfor lancerer vi med influencere.</p></div>
+    <div><b>Annoncer følger op</b><p>Dem, der har set indholdet, får produktet i annoncer.</p></div>
+    <div><b>Alt ender hos forhandleren</b><p>Og måles fra klik til salg.</p></div>
   </div>
 </div></section>
 

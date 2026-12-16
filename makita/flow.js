@@ -1,7 +1,7 @@
 /* Forløbsbjælke: binder Makita-siderne sammen i samme rækkefølge som præsentationen */
 (function () {
   var steps = [
-    { p: '/makita/oversigt/', t: 'Oversigt', l: 'Oversigten' },
+    { p: '/makita/oversigt/', t: 'Start', l: 'Start' },
     { p: '/makita/analyse/', t: 'Analyse', l: 'Analysen' },
     { p: '/makita/kampagnehjul/', t: 'Kampagnehjul', l: 'Kampagnehjulet' },
     { p: '/makita/rundsav/', t: 'Produktside', l: 'Rundsaven: produktsiden', g: 'Case 1 · Rundsav' },
@@ -49,7 +49,7 @@
   steps.forEach(function (s, i) {
     if (s.g && s.g !== lastG) { h += '<span class="g">' + s.g + '</span>'; }
     lastG = s.g || '';
-    h += '<a href="' + s.p + '" class="' + (i === cur ? 'on' : i < cur ? 'done' : '') + '"' + (i === cur ? ' aria-current="page"' : '') + '><i>' + (i + 1) + '</i>' + s.t + '</a>';
+    h += '<a href="' + s.p + '" class="' + (i === cur ? 'on' : i < cur ? 'done' : '') + '"' + (i === cur ? ' aria-current="page"' : '') + '><i>' + (i === 0 ? '⌂' : i) + '</i>' + s.t + '</a>';
   });
   bar.innerHTML = h + '</div>';
 

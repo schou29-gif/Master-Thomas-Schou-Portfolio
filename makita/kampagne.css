@@ -300,3 +300,13 @@ footer a{color:#fff}
 @media (max-width:560px){.ev{grid-template-columns:70px 1fr}.ev .btn{grid-column:1/-1;justify-content:center}}
 .cal-head .seg button{white-space:nowrap;padding:11px 18px}
 .ev{grid-template-columns:86px 1fr}
+
+/* Registrering og LCM (kompakt) */
+.reg-bar{margin-top:22px;display:flex;align-items:center;justify-content:space-between;gap:24px;background:var(--light);border-left:5px solid var(--teal);padding:20px 24px}
+.reg-bar h3{font-size:22px;margin:2px 0 4px}
+.reg-bar p{font-size:14px;color:var(--grey);margin-bottom:10px}
+.rb-flow{display:flex;flex-wrap:wrap;gap:6px;align-items:center;font-size:12px}
+.rb-flow span{background:#fff;border:1px solid var(--line);border-radius:999px;padding:3px 9px}
+.rb-flow i{font-style:normal;color:var(--teal);font-weight:700}
+.reg-bar .btn{flex-shrink:0}
+@media (max-width:760px){.reg-bar{flex-direction:column;align-items:flex-start}}

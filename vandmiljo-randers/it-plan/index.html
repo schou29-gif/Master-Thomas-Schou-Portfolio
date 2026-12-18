@@ -1,0 +1,321 @@
+<!DOCTYPE html>
+<html lang="da">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mit bud: de første 100 dage som IT-leder i Vandmiljø Randers – Thomas Hansen</title>
+<meta name="robots" content="noindex, nofollow">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Work+Sans:wght@300;400;600;700;900&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --navy:#203868; --navy-2:#152f46; --teal:#0199ae; --sand:#e4d5be; --cream:#FAF7F2;
+    --sage:#8ca5a7; --ink:#152f46; --muted:#58595b; --line:#e3ddd2; --orange:#F54D04; --green:#4eb748;
+    --max:1120px;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth}
+  body{font-family:"Work Sans",system-ui,sans-serif;color:var(--ink);background:#fff;font-size:17px;line-height:1.6;-webkit-font-smoothing:antialiased}
+  a{color:var(--teal)}
+  .wrap{max-width:var(--max);margin:0 auto;padding:0 24px}
+  nav{position:sticky;top:0;z-index:10;background:rgba(255,255,255,.96);border-bottom:1px solid var(--line);backdrop-filter:blur(6px)}
+  nav .wrap{display:flex;align-items:center;justify-content:space-between;height:62px;gap:16px}
+  nav .back{font-weight:600;text-decoration:none;color:var(--navy);font-size:15px}
+  nav ul{display:flex;list-style:none;gap:22px;font-size:14px}
+  nav ul a{text-decoration:none;color:var(--muted);font-weight:600}
+  nav ul a:hover{color:var(--navy)}
+  @media (max-width:760px){nav ul{display:none}}
+
+  header{background:var(--navy);color:#fff;padding:84px 0 72px;position:relative;overflow:hidden}
+  header:after{content:"";position:absolute;right:-120px;bottom:-160px;width:460px;height:460px;border-radius:50%;background:radial-gradient(circle,rgba(1,153,174,.45),transparent 65%)}
+  .kicker{display:inline-block;font-size:13px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--sand)}
+  h1{font-size:clamp(36px,5.6vw,64px);line-height:1.05;font-weight:900;margin:16px 0 20px;max-width:15ch}
+  h1 em{font-style:normal;color:#5fd3e2}
+  header p.lead{max-width:62ch;font-size:19px;color:#dfe6f2;font-weight:300}
+  .note{margin-top:22px;display:inline-flex;gap:10px;align-items:center;background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.2);padding:10px 14px;border-radius:8px;font-size:14px;color:#e8eef7}
+  .note b{color:var(--sand)}
+
+  section{padding:76px 0}
+  section.alt{background:var(--cream)}
+  .idx{font-size:13px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--teal)}
+  h2{font-size:clamp(28px,3.6vw,42px);line-height:1.12;font-weight:800;color:var(--navy);margin:10px 0 16px}
+  .intro{max-width:68ch;color:var(--muted);margin-bottom:34px}
+  .skon{display:inline-block;font-size:11px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;background:var(--sand);color:var(--navy-2);padding:2px 8px;border-radius:4px;vertical-align:middle;margin-left:6px}
+
+  /* Timeline */
+  .phases{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+  .phase{background:#fff;border:1px solid var(--line);border-top:5px solid var(--teal);border-radius:10px;padding:24px}
+  .phase:nth-child(2){border-top-color:var(--navy)}
+  .phase:nth-child(3){border-top-color:var(--green)}
+  .phase .d{font-size:13px;font-weight:700;color:var(--muted);letter-spacing:.06em;text-transform:uppercase}
+  .phase h3{font-size:22px;color:var(--navy);margin:6px 0 10px}
+  .phase ul{list-style:none;display:grid;gap:8px;font-size:15.5px}
+  .phase li{padding-left:18px;position:relative}
+  .phase li:before{content:"";position:absolute;left:0;top:.62em;width:8px;height:8px;border-radius:50%;background:var(--teal)}
+  @media (max-width:860px){.phases{grid-template-columns:1fr}}
+
+  /* Tasks table */
+  .tasks{display:grid;gap:12px}
+  .task{display:grid;grid-template-columns:52px 1.1fr 1.6fr;gap:18px;align-items:start;background:#fff;border:1px solid var(--line);border-radius:10px;padding:18px 20px}
+  .task .n{width:40px;height:40px;border-radius:50%;background:var(--navy);color:#fff;display:grid;place-items:center;font-weight:800;font-size:15px}
+  .task h4{font-size:17px;color:var(--navy);line-height:1.3}
+  .task h4 small{display:block;font-size:12px;letter-spacing:.1em;text-transform:uppercase;color:var(--teal);font-weight:700;margin-bottom:3px}
+  .task p{font-size:15.5px;color:#333}
+  .task p b{color:var(--navy)}
+  @media (max-width:760px){.task{grid-template-columns:40px 1fr}.task p{grid-column:2}}
+
+  /* Model: matrix + level stairs */
+  .models{display:grid;grid-template-columns:1fr 1fr;gap:28px}
+  @media (max-width:860px){.models{grid-template-columns:1fr}}
+  .card{background:#fff;border:1px solid var(--line);border-radius:12px;padding:24px}
+  .card h3{font-size:20px;color:var(--navy);margin-bottom:6px}
+  .card > p{font-size:15px;color:var(--muted);margin-bottom:16px}
+  .matrix{display:grid;grid-template-columns:26px 1fr 1fr;grid-template-rows:1fr 1fr 26px;gap:6px;height:330px}
+  .matrix .cell{border-radius:8px;padding:14px;display:flex;flex-direction:column;justify-content:flex-end;font-size:14px}
+  .matrix .cell b{font-size:17px;display:block}
+  .c1{background:var(--orange);color:#fff}
+  .c2{background:var(--navy);color:#fff}
+  .c3{background:var(--teal);color:#fff}
+  .c4{background:var(--sand);color:var(--navy-2)}
+  .ax{font-size:12px;font-weight:700;color:var(--muted);text-transform:uppercase;letter-spacing:.08em;display:flex;align-items:center;justify-content:center}
+  .ax.y{writing-mode:vertical-rl;transform:rotate(180deg)}
+  .stairs{display:grid;gap:10px}
+  .stair{display:grid;grid-template-columns:44px 1fr;gap:14px;align-items:center;border-radius:10px;padding:14px 16px;border:1px solid var(--line)}
+  .stair:nth-child(1){margin-right:30%;background:var(--cream)}
+  .stair:nth-child(2){margin-right:15%;background:#eef6f7}
+  .stair:nth-child(3){background:#e8edf5}
+  .stair .lv{width:44px;height:44px;border-radius:10px;background:var(--navy);color:#fff;display:grid;place-items:center;font-weight:800}
+  .stair:nth-child(1) .lv{background:var(--teal)}
+  .stair h5{font-size:16px;color:var(--navy)}
+  .stair p{font-size:14px;color:var(--muted)}
+
+  /* Calculator */
+  .calc{display:grid;grid-template-columns:1.1fr .9fr;gap:28px;align-items:start}
+  @media (max-width:860px){.calc{grid-template-columns:1fr}}
+  .presets{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:18px}
+  .presets button{font:inherit;font-size:13.5px;font-weight:600;border:1px solid var(--navy);background:#fff;color:var(--navy);padding:7px 12px;border-radius:999px;cursor:pointer}
+  .presets button.on,.presets button:hover{background:var(--navy);color:#fff}
+  .slider{margin-bottom:18px}
+  .slider label{display:flex;justify-content:space-between;font-weight:600;font-size:15px;color:var(--navy)}
+  .slider label span{color:var(--teal);font-weight:800}
+  .slider small{display:block;color:var(--muted);font-size:13px;margin-bottom:6px}
+  input[type=range]{width:100%;accent-color:var(--teal)}
+  .check{display:flex;gap:10px;align-items:flex-start;font-size:15px;margin:4px 0 10px;color:var(--navy);font-weight:600}
+  .check input{margin-top:5px;accent-color:var(--orange);width:18px;height:18px}
+  .result{background:var(--navy);color:#fff;border-radius:12px;padding:26px;position:sticky;top:80px}
+  .result .lbl{font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:var(--sand);font-weight:700}
+  .result .score{font-size:64px;font-weight:900;line-height:1;margin:6px 0}
+  .bar{height:10px;background:rgba(255,255,255,.15);border-radius:6px;overflow:hidden;margin:6px 0 18px}
+  .bar i{display:block;height:100%;background:#5fd3e2;width:0;transition:width .3s}
+  .verdict{font-size:24px;font-weight:800;margin-bottom:6px}
+  .result p{color:#dfe6f2;font-size:15px}
+  .result .lvl{margin-top:16px;padding-top:16px;border-top:1px solid rgba(255,255,255,.2)}
+  .pill{display:inline-block;padding:3px 10px;border-radius:999px;font-size:13px;font-weight:700;margin-bottom:6px}
+
+  .cta{background:var(--navy-2);color:#fff;text-align:center;padding:70px 0}
+  .cta h2{color:#fff}
+  .cta p{color:#cfd8e6;max-width:60ch;margin:0 auto 24px}
+  .btn{display:inline-block;padding:13px 22px;border-radius:8px;font-weight:700;text-decoration:none;font-size:15.5px}
+  .btn.p{background:var(--teal);color:#fff}
+  .btn.g{border:1px solid rgba(255,255,255,.5);color:#fff;margin-left:8px}
+  @media (max-width:520px){.btn.g{margin:10px 0 0}}
+  footer{font-size:13px;color:var(--muted);padding:22px 0;text-align:center}
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="wrap">
+    <a class="back" href="../">← Thomas Hansen</a>
+    <ul>
+      <li><a href="#plan">100 dage</a></li>
+      <li><a href="#opgaver">Opgaverne</a></li>
+      <li><a href="#model">Modellen</a></li>
+      <li><a href="#beregner">Beregner</a></li>
+    </ul>
+  </div>
+</nav>
+
+<header>
+  <div class="wrap">
+    <span class="kicker">Mit bud · Leder til IT</span>
+    <h1>Mine første <em>100 dage</em> som IT-leder i Vandmiljø Randers.</h1>
+    <p class="lead">Jeg har på eget initiativ lavet et bud på, hvordan jeg vil gribe stillingen an: hvordan jeg lærer teamet og IT-miljøet at kende, hvordan vi prioriterer opgaverne, og hvordan vi vælger det rette niveau for løsningerne. Bygget op efter opgaverne i jeres jobopslag, i samme rækkefølge.</p>
+    <div class="note"><b>Bemærk</b> Jeg kender ikke jeres systemer indefra. Alt, der er markeret <span class="skon" style="margin:0">mit skøn</span>, er mit forslag ud fra opslaget.</div>
+  </div>
+</header>
+
+<section id="plan">
+  <div class="wrap">
+    <div class="idx">01 — De første 100 dage</div>
+    <h2>Lyt, prioritér, lever.</h2>
+    <p class="intro">En ny stilling med et team, der allerede løser opgaverne hver dag. Derfor starter jeg med at lytte, før jeg ændrer noget. <span class="skon">mit skøn</span></p>
+    <div class="phases">
+      <div class="phase">
+        <div class="d">Dag 1–30</div>
+        <h3>Lyt og lær</h3>
+        <ul>
+          <li>Én-til-én med alle seks i teamet: opgaver, styrker og ønsker</li>
+          <li>IT-sikkerhedspolitikken og NIS2-kravene gennemgået til bunds</li>
+          <li>Overblik over systemer, infrastruktur, licenser og brugeradgange</li>
+          <li>Kort over leverandører, aftaler og kontaktpersoner</li>
+          <li>Møder med fagområderne: Hvad fungerer, og hvad driller?</li>
+        </ul>
+      </div>
+      <div class="phase">
+        <div class="d">Dag 31–60</div>
+        <h3>Prioritér</h3>
+        <ul>
+          <li>Én fælles opgaveliste for Administrativ og Teknisk IT</li>
+          <li>Hver opgave vurderet på værdi, risiko og indsats</li>
+          <li>Prioriteringen aftalt med økonomichefen</li>
+          <li>Fast ugemøde i teamet og en enkel tavle, alle kan se</li>
+          <li>Selv med i driften: supportsager og fejlsøgning</li>
+        </ul>
+      </div>
+      <div class="phase">
+        <div class="d">Dag 61–100</div>
+        <h3>Lever</h3>
+        <ul>
+          <li>De første forbedringer sat i drift</li>
+          <li>Faste opfølgningsmøder med de vigtigste leverandører</li>
+          <li>Projektplan for de næste 12 måneder, som teamet står bag</li>
+          <li>Status til ledelsen i et klart og forståeligt sprog</li>
+          <li>Første forslag til, hvor ny teknologi som AI giver reel værdi</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="alt" id="opgaver">
+  <div class="wrap">
+    <div class="idx">02 — Jeres opgaver</div>
+    <h2>Sådan vil jeg løse dem.</h2>
+    <p class="intro">De ti ansvarsområder fra jobopslaget i samme rækkefølge – og hvad jeg konkret vil gøre ved hvert af dem. <span class="skon">mit skøn</span></p>
+    <div class="tasks">
+      <div class="task"><div class="n">1</div><h4><small>Ledelse</small>Personaleledelse og prioritering</h4><p>Én-til-én-samtaler fra dag ét og et fast ugemøde. Jeg giver plads til fagligheden hos hver medarbejder og <b>tager selv ansvaret for retning og prioritering</b>.</p></div>
+      <div class="task"><div class="n">2</div><h4><small>Hands-on</small>Selv med i den daglige drift</h4><p>Jeg tager selv supportsager og fejlsøgning – også for at lære miljøet at kende indefra. <b>Det gør mig til en bedre sparringspartner for teamet.</b></p></div>
+      <div class="task"><div class="n">3</div><h4><small>IT-miljø</small>Drift, vedligehold og udvikling</h4><p>Et samlet overblik over IT-miljøet og infrastrukturen – on-prem og cloud – med en plan for vedligehold, så <b>driften er stabil, før vi bygger nyt</b>.</p></div>
+      <div class="task"><div class="n">4</div><h4><small>Overblik</small>Systemer, licenser og brugeradgange</h4><p>Et register over systemer, licenser og adgange med en ejer på hvert. <b>Adgange følger rollen</b> og fjernes, når en medarbejder stopper.</p></div>
+      <div class="task"><div class="n">5</div><h4><small>Sikkerhed</small>IT-sikkerhed og beskyttelse af data</h4><p>IT-sikkerhedspolitikken og NIS2 bliver rammen for alle prioriteringer: <b>sikkerhed og stabilitet først</b> – også når vi vælger nye løsninger og leverandører.</p></div>
+      <div class="task"><div class="n">6</div><h4><small>Service</small>Support og IT-service</h4><p>Én indgang til IT for kollegerne, klare svartider og <b>træning, når nye systemer tages i brug</b>. Gentagne sager bliver til forbedringer.</p></div>
+      <div class="task"><div class="n">7</div><h4><small>Leverandører</small>Samarbejde og styring</h4><p>Faste opfølgningsmøder, klare krav og aftaler, der bliver fulgt op. <b>Leverandøren løser opgaven – vi ejer prioriteringen.</b></p></div>
+      <div class="task"><div class="n">8</div><h4><small>Projekter</small>IT- og digitaliseringsprojekter</h4><p>Få projekter ad gangen, hver med et klart mål, en ejer og en plan. <b>Struktur og fremdrift</b> – og status i et sprog, alle forstår.</p></div>
+      <div class="task"><div class="n">9</div><h4><small>Vurdering</small>Behov, risici og det rette niveau</h4><p>Hver opgave vurderes på værdi, risiko og indsats – og løses på det rette niveau. <b>Se modellen og beregneren nedenfor.</b></p></div>
+      <div class="task"><div class="n">10</div><h4><small>Udvikling</small>Ny teknologi – pragmatisk</h4><p>Vi følger udviklingen, men bruger kun ny teknologi, når den løser et reelt behov. <b>AI er et godt eksempel</b>: et hurtigt værktøj til analyse og dokumentation – altid med et menneske, der tjekker resultatet.</p></div>
+    </div>
+  </div>
+</section>
+
+<section id="model">
+  <div class="wrap">
+    <div class="idx">03 — Modellen</div>
+    <h2>Nødvendigt – eller "nice to have"?</h2>
+    <p class="intro">To enkle modeller, jeg vil bruge til at prioritere teamets opgaver og vælge det rette niveau. De gør det nemt at forklare valget – både for teamet og for organisationen. <span class="skon">mit skøn</span></p>
+    <div class="models">
+      <div class="card">
+        <h3>Prioriteringsmatrix</h3>
+        <p>Værdi for kerneopgaven mod risikoen, hvis vi lader være.</p>
+        <div class="matrix">
+          <div class="ax y" style="grid-row:1/3">Risiko, hvis vi lader være →</div>
+          <div class="cell c1"><b>Gør det nu</b>Høj værdi, høj risiko</div>
+          <div class="cell c2"><b>Sikr det</b>Lav værdi, høj risiko – fx sikkerhed og adgange</div>
+          <div class="cell c3"><b>Planlæg det</b>Høj værdi, lav risiko – projekter og udvikling</div>
+          <div class="cell c4"><b>Nice to have</b>Lav værdi, lav risiko – venter</div>
+          <div></div>
+          <div class="ax" style="grid-column:2/4">← Værdi for kerneopgaven</div>
+        </div>
+      </div>
+      <div class="card">
+        <h3>Det rette niveau</h3>
+        <p>Hvem løser opgaven – og hvor stor skal løsningen være?</p>
+        <div class="stairs">
+          <div class="stair"><div class="lv">1</div><div><h5>Løs det selv</h5><p>Små, kendte opgaver: én i teamet løser det samme dag.</p></div></div>
+          <div class="stair"><div class="lv">2</div><div><h5>Løs det i teamet</h5><p>Kræver flere fagligheder – Administrativ og Teknisk IT sammen.</p></div></div>
+          <div class="stair"><div class="lv">3</div><div><h5>Projekt eller leverandør</h5><p>Store eller specialiserede opgaver med plan, budget og klare krav til leverandøren.</p></div></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="alt" id="beregner">
+  <div class="wrap">
+    <div class="idx">04 — Prøv selv</div>
+    <h2>Prioriteringsberegneren.</h2>
+    <p class="intro">Vælg et eksempel eller flyt skyderne. Beregneren viser, hvor opgaven lander, og på hvilket niveau den bør løses. Vægtningen er <span class="skon">mit skøn</span> og ville blive tilpasset sammen med teamet.</p>
+    <div class="calc">
+      <div class="card">
+        <div class="presets" id="presets">
+          <button data-v="5" data-r="5" data-i="3" data-s="1">Adgang for en fratrådt medarbejder</button>
+          <button data-v="4" data-r="4" data-i="4" data-s="1">Opdatering af et driftssystem</button>
+          <button data-v="4" data-r="2" data-i="4" data-s="0">Ny app til medarbejderne i marken</button>
+          <button data-v="2" data-r="1" data-i="2" data-s="0">Nyt design på intranettet</button>
+        </div>
+        <div class="slider"><label>Værdi for kerneopgaven <span id="vV">3</span></label><small>Hvor meget hjælper det kollegerne med drikkevand, spildevand og regnvand?</small><input type="range" id="v" min="1" max="5" value="3"></div>
+        <div class="slider"><label>Risiko, hvis vi lader være <span id="rV">3</span></label><small>Hvad sker der for driften og sikkerheden, hvis opgaven venter?</small><input type="range" id="r" min="1" max="5" value="3"></div>
+        <div class="slider"><label>Indsats <span id="iV">3</span></label><small>1 = en time · 5 = et større projekt</small><input type="range" id="i" min="1" max="5" value="3"></div>
+        <label class="check"><input type="checkbox" id="s"> Berører IT-sikkerhed, data eller NIS2-krav</label>
+      </div>
+      <div class="result" aria-live="polite">
+        <div class="lbl">Prioritet</div>
+        <div class="score" id="score">0</div>
+        <div class="bar"><i id="barI"></i></div>
+        <div class="verdict" id="verdict">–</div>
+        <p id="why">–</p>
+        <div class="lvl">
+          <div class="lbl">Det rette niveau</div>
+          <span class="pill" id="lvlPill">–</span>
+          <p id="lvlTxt">–</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="cta">
+  <div class="wrap">
+    <h2>Lad os tage en snak.</h2>
+    <p>Jeg vil gerne høre, hvordan I selv ser de første måneder – og fortælle mere om, hvordan jeg vil lede IT-teamet sikkert, stabilt og med kerneopgaven i centrum.</p>
+    <a class="btn p" href="mailto:schou29@gmail.com">schou29@gmail.com</a><a class="btn g" href="../">Se min profil og erfaring</a>
+  </div>
+</section>
+
+<footer>Thomas Hansen · Lavet på eget initiativ til stillingen som leder til IT i Vandmiljø Randers · +45 24 25 25 27</footer>
+
+<script>
+const $=id=>document.getElementById(id);
+const v=$('v'),r=$('r'),i=$('i'),s=$('s');
+function calc(){
+  const V=+v.value,R=+r.value,I=+i.value,S=s.checked;
+  $('vV').textContent=V;$('rV').textContent=R;$('iV').textContent=I;
+  // Mit skøn: værdi og risiko vejer tungest, indsats trækker lidt ned, sikkerhed løfter risikoen
+  const risk=Math.min(5,R+(S?1:0));
+  let score=Math.round(((V*0.45+risk*0.45)/5*100)-(I-1)*4);
+  score=Math.max(0,Math.min(100,score));
+  $('score').textContent=score;$('barI').style.width=score+'%';
+  let verdict,why;
+  const hiV=V>=3.5,hiR=risk>=3.5;
+  if(hiV&&hiR){verdict='Gør det nu';why='Høj værdi og høj risiko. Opgaven går forrest i køen.'}
+  else if(hiR){verdict='Sikr det';why='Risikoen er for høj til at vente, selv om værdien er begrænset.'}
+  else if(hiV){verdict='Planlæg det';why='God værdi, men ingen akut risiko. Den får plads i planen.'}
+  else {verdict='Nice to have';why='Lav værdi og lav risiko. Den venter, til der er luft.'}
+  if(S) why+=' Den berører sikkerhed, så den vurderes også op mod IT-sikkerhedspolitikken og NIS2.';
+  $('verdict').textContent=verdict;$('why').textContent=why;
+  let lp,lt,bg;
+  if(I<=2){lp='1 · Løs det selv';lt='En i teamet kan løse den hurtigt. Ingen grund til et projekt.';bg='#0199ae'}
+  else if(I<=3){lp='2 · Løs det i teamet';lt='Administrativ og Teknisk IT løser den sammen.';bg='#4eb748'}
+  else {lp='3 · Projekt eller leverandør';lt='Mål, ejer og plan – og klare krav, hvis en leverandør skal løse den.';bg='#F54D04'}
+  $('lvlPill').textContent=lp;$('lvlPill').style.background=bg;$('lvlTxt').textContent=lt;
+}
+[v,r,i,s].forEach(e=>e.addEventListener('input',calc));
+document.querySelectorAll('#presets button').forEach(b=>b.addEventListener('click',()=>{
+  document.querySelectorAll('#presets button').forEach(x=>x.classList.remove('on'));b.classList.add('on');
+  v.value=b.dataset.v;r.value=b.dataset.r;i.value=b.dataset.i;s.checked=b.dataset.s==='1';calc();
+}));
+calc();
+</script>
+</body>
+</html>

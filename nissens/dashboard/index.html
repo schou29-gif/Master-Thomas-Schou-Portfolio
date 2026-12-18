@@ -1,0 +1,908 @@
+<!DOCTYPE html>
+<html lang="da">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<!-- Koncept: masterdata-dashboard til Nissens (scenarie med fiktive tal og RACI pr. afdeling i halv bredde; forside uden RACI + underside pr. afdeling, tydelig top) -->
+<title>Klar til D365 F&amp;O – masterdata-cockpit (koncept)</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Open+Sans:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+.viz-root{
+  color-scheme:light;
+  --page:#f4f4f4; --surface-1:#ffffff; --brand:#004a80; --brand-2:#00acec;
+  --text-primary:#141414; --text-secondary:#5f6b75; --grid:#e7e7e7; --axis:#c2c2c2;
+  --border:rgba(11,11,11,.10); --chip:#e8f1f8; --hl:#e6f6fd;
+  --s-dc:#1b64be; --s-cc:#00acec; --s-em:#f47230;
+  --good:#0aac23; --warn:#fbb315; --crit:#dc3c3d; --good-text:#006c10; --crit-text:#b42324;
+  --seq-1:#cce3fd; --seq-2:#9dc8f7; --seq-3:#6aabf1; --seq-4:#338ced; --seq-5:#2370cd; --seq-6:#1757ac; --seq-7:#0e3d7e;
+}
+@media (prefers-color-scheme:dark){
+  :root:where(:not([data-theme="light"])) .viz-root{
+    color-scheme:dark;
+    --page:#0d1318; --surface-1:#141b22; --brand:#7cc0f0; --brand-2:#00acec;
+    --text-primary:#eef2f5; --text-secondary:#9aa7b2; --grid:#25303a; --axis:#3d4a56;
+    --border:rgba(255,255,255,.10); --chip:#1c2a36; --hl:#16324a;
+    --s-dc:#338ced; --s-cc:#00a888; --s-em:#e76624;
+    --good-text:#53c556; --crit-text:#ff8a8a;
+    --seq-1:#1d2a36; --seq-2:#0e3d7e; --seq-3:#1757ac; --seq-4:#2370cd; --seq-5:#338ced; --seq-6:#6aabf1; --seq-7:#b6d5f8;
+  }
+}
+*{box-sizing:border-box}
+body{margin:0;font-family:"Open Sans",system-ui,-apple-system,"Segoe UI",sans-serif;background:var(--page);color:var(--text-primary)}
+.viz-root{background:var(--page);min-height:100vh;padding-bottom:40px}
+header.top{background:#004a80;color:#fff}
+.top-in{max-width:1680px;margin:0 auto;padding:26px 20px 22px;display:flex;justify-content:space-between;align-items:center;gap:24px;flex-wrap:wrap}
+header.top .eyebrow{font-size:13px;letter-spacing:.06em;text-transform:uppercase;color:#9fd8f5;font-weight:700}
+header.top h1{margin:6px 0 6px;font-size:34px;font-weight:700;line-height:1.15}
+header.top p{margin:0;font-size:15px;opacity:.9;max-width:760px}
+.top-r{display:flex;gap:12px}
+.dl{background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.18);border-radius:10px;padding:12px 18px;min-width:170px}
+.dl-k{font-size:12px;color:#9fd8f5;font-weight:700;text-transform:uppercase;letter-spacing:.06em}
+.dl-v{font-size:22px;font-weight:700;margin-top:2px}
+.dl-s{font-size:12.5px;opacity:.85}
+.scen{background:#00385f;color:#cfe6f7;font-size:12.5px;text-align:center;padding:6px 20px}
+.scen::before{content:"⚠ ";color:#fbb315}
+main{max-width:1680px;margin:0 auto;padding:0 20px}
+.filters{display:flex;flex-wrap:wrap;gap:18px;align-items:end;margin:20px 0 16px}
+.filters label{display:flex;flex-direction:column;gap:4px;font-size:12px;color:var(--text-secondary);font-weight:600}
+.seg{display:inline-flex;background:var(--surface-1);border:1px solid var(--border);border-radius:8px;padding:3px;gap:2px;flex-wrap:wrap}
+.seg button{border:0;background:transparent;color:var(--text-primary);font:inherit;font-size:13px;padding:6px 12px;border-radius:6px;cursor:pointer}
+.seg button[aria-pressed="true"]{background:#004a80;color:#fff;font-weight:600}
+.seg button:focus-visible{outline:2px solid var(--brand-2);outline-offset:1px}
+.hero{display:grid;grid-template-columns:1.1fr 1fr;gap:16px;margin-bottom:16px}
+@media (max-width:900px){.hero,.grid{grid-template-columns:1fr !important}}
+.card{background:var(--surface-1);border:1px solid var(--border);border-radius:10px;padding:16px 18px;margin-bottom:16px;position:relative}
+.card h2{font-size:16px;margin:0 0 2px;color:var(--brand)}
+.card .sub{font-size:12.5px;color:var(--text-secondary);margin:0 0 12px}
+.card .tools{position:absolute;right:16px;top:14px}
+.linkbtn{font:inherit;font-size:12px;background:var(--chip);color:var(--text-primary);border:1px solid var(--border);border-radius:6px;padding:4px 9px;cursor:pointer}
+.big{display:flex;gap:22px;align-items:center;flex-wrap:wrap}
+.big .num{font-size:54px;font-weight:700;line-height:1;color:var(--text-primary)}
+.big .lbl{font-size:13px;color:var(--text-secondary)}
+.meter{height:14px;background:var(--grid);border-radius:999px;position:relative;margin:14px 0 6px;overflow:visible}
+.meter .fill{position:absolute;left:0;top:0;bottom:0;border-radius:999px}
+.meter .mk{position:absolute;top:-5px;bottom:-5px;width:2px;background:var(--text-primary);opacity:.6}
+.meter-l{display:flex;justify-content:space-between;font-size:11.5px;color:var(--text-secondary)}
+.facts{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:14px}
+.fact{background:var(--chip);border-radius:8px;padding:10px 12px}
+.fact .k{font-size:11.5px;color:var(--text-secondary);font-weight:600}
+.fact .v{font-size:20px;font-weight:700;margin-top:2px}
+.nudge{border-left:4px solid var(--brand-2);background:var(--hl);border-radius:8px;padding:12px 14px;margin-top:14px;font-size:14px}
+.nudge b{color:var(--text-primary)}
+.status{display:inline-flex;align-items:center;gap:5px;font-size:12.5px;font-weight:700}
+.dot{width:10px;height:10px;border-radius:50%;display:inline-block;flex:none}
+.pace{display:grid;grid-template-columns:110px 1fr 70px;gap:10px;align-items:center;font-size:13px;margin:6px 0}
+.pace .bar{height:16px;border-radius:0 4px 4px 0}
+.fields .row{display:grid;grid-template-columns:170px 1fr 62px;gap:10px;align-items:center;font-size:13px;padding:6px 0;border-bottom:1px solid var(--grid)}
+.fields .row:last-child{border-bottom:0}
+.track{height:14px;position:relative;background:var(--grid);border-radius:0 4px 4px 0}
+.track .fill{position:absolute;left:0;top:0;bottom:0;border-radius:0 4px 4px 0}
+.track .bm{position:absolute;top:-4px;width:2px;height:22px}
+.track .bm.avg{background:var(--text-primary);opacity:.55}
+.track .bm.best{background:var(--text-primary);opacity:.9}
+.track .bm.best::after{content:"";position:absolute;top:-4px;left:-3px;width:8px;height:8px;border-radius:50%;background:var(--text-primary)}
+.val{text-align:right;font-variant-numeric:tabular-nums;font-weight:600}
+.miss{font-size:11.5px;color:var(--text-secondary);grid-column:2 / 4}
+.legend{display:flex;flex-wrap:wrap;gap:14px;font-size:12px;color:var(--text-secondary);margin-top:10px;align-items:center}
+.legend .sw{display:inline-block;width:12px;height:12px;border-radius:3px;margin-right:5px;vertical-align:-2px}
+.ramp{display:inline-flex;gap:2px;vertical-align:middle}
+.ramp span{width:18px;height:10px;border-radius:2px}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+table.heat{border-collapse:separate;border-spacing:2px;width:100%;font-size:13px}
+table.heat th{font-weight:600;color:var(--text-secondary);font-size:12px;text-align:center;padding:4px}
+table.heat th.rh{text-align:left}
+table.heat tr.me th.rh{color:var(--text-primary)}
+table.heat tr.me th.rh::before{content:"▶ ";color:var(--brand-2)}
+table.heat td{white-space:nowrap}
+table.heat td.cell{text-align:center;border-radius:4px;padding:10px 3px;font-weight:700;font-variant-numeric:tabular-nums;cursor:default}
+table.heat td.cell:hover{outline:2px solid var(--text-primary);outline-offset:-2px}
+table.list{width:100%;border-collapse:collapse;font-size:13px}
+table.list th{text-align:left;color:var(--text-secondary);font-size:12px;font-weight:600;border-bottom:1px solid var(--axis);padding:6px}
+table.list td{border-bottom:1px solid var(--grid);padding:6px;vertical-align:middle}
+table.list tr.me td{background:var(--hl)}
+table.list .num{text-align:right;font-variant-numeric:tabular-nums}
+.mini{display:inline-block;height:8px;border-radius:0 3px 3px 0;vertical-align:middle}
+.tip{position:fixed;pointer-events:none;background:var(--surface-1);color:var(--text-primary);border:1px solid var(--border);box-shadow:0 6px 24px rgba(0,0,0,.16);border-radius:8px;padding:8px 10px;font-size:12.5px;z-index:20;display:none;min-width:160px}
+.tip b{display:block;margin-bottom:3px}
+.tip .r{display:flex;justify-content:space-between;gap:14px}
+footer{max-width:1680px;margin:0 auto;padding:0 20px;font-size:12px;color:var(--text-secondary)}
+.sr{position:absolute;left:-9999px}
+.topnav{background:var(--surface-1);border-bottom:1px solid var(--border);position:sticky;top:0;z-index:10;box-shadow:0 2px 8px rgba(0,0,0,.06)}
+.topnav-in{max-width:1680px;margin:0 auto;padding:0 20px;display:flex;gap:6px;overflow-x:auto}
+.topnav a{color:var(--text-secondary);text-decoration:none;font-size:15px;font-weight:600;padding:15px 18px 12px;border-bottom:4px solid transparent;white-space:nowrap;display:flex;align-items:center;gap:8px}
+.topnav a:hover{color:var(--text-primary);background:var(--chip)}
+.topnav a[aria-current="page"]{color:var(--brand);border-bottom-color:#004a80;font-weight:700}
+.topnav .dot{width:10px;height:10px}
+.topnav .navpct{font-size:12.5px;font-weight:700;background:var(--chip);color:var(--text-primary);border-radius:999px;padding:2px 8px;margin-left:2px}
+.topnav .sep{width:1px;background:var(--border);margin:10px 6px}
+.ov-hero{background:var(--surface-1);border:1px solid var(--border);border-radius:14px;padding:36px 40px;margin:28px 0 24px;text-align:center}
+.ov-kicker{font-size:13px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--text-secondary)}
+.ov-big{font-size:96px;font-weight:700;line-height:1.05;margin-top:8px}
+.ov-lbl{font-size:16px;color:var(--text-secondary)}
+.ov-meter{position:relative;height:22px;background:var(--grid);border-radius:999px;margin:26px auto 10px;max-width:900px}
+.ov-meter .fill{position:absolute;left:0;top:0;bottom:0;border-radius:999px;background:#004a80}
+.ov-meter .goal{position:absolute;right:0;top:28px;font-size:12px;color:var(--text-secondary)}
+.ov-stats{display:flex;justify-content:center;gap:48px;flex-wrap:wrap;margin-top:30px}
+.ov-stats .k{font-size:12.5px;color:var(--text-secondary);font-weight:600}
+.ov-stats .v{font-size:24px;font-weight:700;margin-top:2px}
+.ov-h{font-size:16px;color:var(--brand);margin:0 0 10px}
+.ov-list{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+@media (max-width:900px){.ov-list{grid-template-columns:1fr}.ov-big{font-size:64px}}
+.raci{display:inline-flex;align-items:center;justify-content:center;width:24px;height:24px;border-radius:6px;font-weight:700;font-size:12.5px}
+.raci-R{background:#004a80;color:#fff}
+.raci-A{background:#00acec;color:#00223b}
+.raci-C{background:var(--chip);color:var(--text-primary);border:1px solid var(--border)}
+.raci-I{background:transparent;color:var(--text-secondary);border:1px dashed var(--axis)}
+.raci-t td,.raci-t th{vertical-align:middle}
+.raci-t .me-col{background:var(--hl)}
+.kpibar{display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap;background:var(--surface-1);border:1px solid var(--border);border-bottom:0;border-radius:10px 10px 0 0;padding:14px 18px;margin-top:4px}
+.kpibar-t{font-size:16px;font-weight:700;color:var(--brand)}
+.kpibar-q{font-size:13px;color:var(--text-secondary);margin-top:2px}
+.kpibar-q b{color:var(--text-primary)}
+.kpigrid{background:var(--chip);border:1px solid var(--border);border-top:3px solid #004a80;border-radius:0 0 10px 10px;padding:14px 14px 0;margin-bottom:16px}
+.kpigrid .card{margin-bottom:14px}
+.ov-kpis{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.ov-kpi{background:var(--chip);border-radius:10px;padding:14px 16px}
+.ov-kpi .k{font-size:13px;font-weight:700}
+.ov-kpi .q{font-size:11.5px;color:var(--text-secondary);min-height:30px}
+.ov-kpi .v{font-size:30px;font-weight:700;margin:4px 0 6px}
+.ov-row{display:grid;grid-template-columns:170px 1fr 60px 100px;gap:10px;align-items:center;font-size:13px;padding:5px 0;border-bottom:1px solid var(--grid)}
+.ov-row:last-child{border-bottom:0}
+.ov-row .m{font-size:12px;color:var(--text-secondary);text-align:right}
+.ov-card .row2{display:flex;justify-content:space-between;font-size:12.5px;color:var(--text-secondary);margin-top:4px}
+.ov-card{background:var(--surface-1);border:1px solid var(--border);border-radius:10px;padding:16px 18px;cursor:pointer;font:inherit;color:inherit;display:flex;flex-direction:column;gap:8px;text-align:left;transition:box-shadow .15s,transform .15s}
+.ov-card:hover,.ov-card:focus-visible{box-shadow:0 6px 24px rgba(0,0,0,.12);transform:translateY(-2px);outline:none}
+.ov-card .nm{font-size:15px;font-weight:700;display:flex;align-items:center;gap:8px}
+.ov-card .pc{font-size:13px;color:var(--text-secondary);margin-top:3px}
+.ov-card .go{font-size:22px;color:var(--brand);font-weight:700}
+.backbtn{font:inherit;font-size:13px;font-weight:600;background:var(--surface-1);color:var(--brand);border:1px solid var(--border);border-radius:8px;padding:8px 12px;cursor:pointer;align-self:end}
+</style>
+</head>
+<body>
+<div class="viz-root">
+<header class="top">
+  <div class="top-in">
+    <div class="top-l">
+      <div class="eyebrow" id="crumb">Hele huset · forside</div>
+      <h1 id="pageTitle">Klar til D365 F&amp;O – ved udgangen af 2027</h1>
+      <p id="pageIntro">Samlet fremdrift for hele Nissens.</p>
+    </div>
+    <div class="top-r">
+      <div class="dl"><div class="dl-k">Deadline</div><div class="dl-v">31. dec. 2027</div><div class="dl-s" id="dlWeeks"></div></div>
+      <div class="dl"><div class="dl-k" id="stK">Status</div><div class="dl-v" id="stV"></div><div class="dl-s" id="stS"></div></div>
+    </div>
+  </div>
+  <div class="scen">Scenarie med fiktive tal · Thomas Schou Hansens bud på, hvor Nissens kan være med en Master Data Specialist ved roret</div>
+</header>
+<nav class="topnav" aria-label="Sider"><div class="topnav-in" id="topnav"></div></nav>
+
+<main>
+  <section id="overview">
+    <div class="ov-hero">
+      <div class="ov-kicker">Samlet fremdrift · hele Nissens</div>
+      <div class="ov-big" id="ovPct"></div>
+      <div class="ov-lbl">af alle produktdatafelter er klar til D365 F&amp;O</div>
+      <div class="ov-meter"><div class="fill" id="ovFill"></div><div class="goal">Mål 100 %</div></div>
+      <div class="ov-stats" id="ovStats"></div>
+    </div>
+    <div class="grid">
+      <section class="card">
+        <h2>Udvikling for hele virksomheden</h2>
+        <p class="sub">Fuld linje = faktisk. Stiplet = prognose med nuværende tempo.</p>
+        <div id="ovTrend"></div>
+      </section>
+      <section class="card">
+        <h2>Datakvalitet – de fire KPI'er</h2>
+        <p class="sub">Gennemsnit for alle varer og felter.</p>
+        <div class="ov-kpis" id="ovKpis"></div>
+      </section>
+    </div>
+    <div class="grid">
+      <section class="card">
+        <h2>Hvor mangler vi mest?</h2>
+        <p class="sub">Andel udfyldt pr. felt for hele virksomheden. Laveste først.</p>
+        <div id="ovFields"></div>
+      </section>
+      <section class="card">
+        <h2>Readiness-trappen</h2>
+        <p class="sub">Hvor langt er felterne nået på vejen mod migrering?</p>
+        <div id="ovStairs"></div>
+        <h2 style="margin-top:22px">Åbne rettelser</h2>
+        <p class="sub">Dubletter, fejl og afvigelser, der skal løses med forretningen.</p>
+        <div id="ovIssues"></div>
+      </section>
+    </div>
+    <h2 class="ov-h">Afdelingernes sider</h2>
+    <div class="ov-list" id="ovCards"></div>
+  </section>
+
+  <div id="detail" hidden>
+<div style="height:20px"></div>
+
+  <div class="grid">
+    <section class="card">
+      <h2 id="dRaciTitle">Hvem gør hvad? – RACI</h2>
+      <p class="sub">Én står på mål for hver opgave. Master Data Specialisten koordinerer, måler og driver fremdriften.</p>
+      <div id="dRaci"></div>
+    </section>
+    <section class="card" aria-labelledby="h-roles">
+      <h2 id="h-roles">Ansvar og godkendelser</h2>
+      <p class="sub" id="rolesSub">Hvem ejer data, hvem retter, og hvilke felter er godkendt?</p>
+      <div id="roles"></div>
+    </section>
+  </div>
+
+  <div class="hero">
+    <section class="card" aria-labelledby="h-me">
+      <h2 id="h-me">Hvor langt er I?</h2>
+      <p class="sub" id="meSub"></p>
+      <div class="big">
+        <div><div class="num" id="meNum"></div><div class="lbl">af alle krævede felter er udfyldt</div></div>
+        <div id="meStatus"></div>
+      </div>
+      <div class="meter" id="meter"></div>
+      <div class="meter-l"><span>0 %</span><span>Mål: 100 % ved udgangen af 2027</span></div>
+      <div class="facts" id="facts"></div>
+      <div class="nudge" id="nudge"></div>
+      <div style="margin-top:12px;display:flex;gap:10px;align-items:center;flex-wrap:wrap">
+        <button type="button" id="exportBtn" style="font:inherit;font-weight:600;font-size:13px;background:#004a80;color:#fff;border:0;border-radius:6px;padding:9px 14px;cursor:pointer">⬇ Udtræk rettefil (Excel/CSV)</button>
+        <span id="exportNote" style="font-size:12px;color:var(--text-secondary)">Liste over varer med manglende felter – klar til at rette i Excel.</span>
+      </div>
+    </section>
+
+    <section class="card" aria-labelledby="h-pace">
+      <h2 id="h-pace">Tempo: kan I nå det?</h2>
+      <p class="sub">Rettede felter pr. uge – jeres tempo de seneste 4 uger mod det, der skal til.</p>
+      <div id="pace"></div>
+      <h2 style="margin-top:18px" id="h-rank">Placering</h2>
+      <p class="sub">Afdelingerne sorteret efter, hvor langt de er.</p>
+      <div id="rank"></div>
+    </section>
+  </div>
+
+  <section class="card" aria-labelledby="h-ex">
+    <h2 id="h-ex">Hvad har varerne brug for? To AC-varer fra kundeportalen</h2>
+    <p class="sub">891147 Compressor og 941105 Condenser (begge Climate Control). Værdierne er fra customerportal.nissens.com.</p>
+    <div id="example"></div>
+  </section>
+
+  <div>
+    <section class="card" aria-labelledby="h-stairs">
+      <h2 id="h-stairs">Readiness-trappen før migrering</h2>
+      <p class="sub">Andel af alle felter, der er nået hvert trin: identificeret → valideret → renset → godkendt af Data Owner.</p>
+      <div class="tools"><button class="linkbtn" data-toggle="stairs">Vis som tabel</button></div>
+      <div id="stairs"></div>
+      <div class="legend" id="stairsLegend"></div>
+    </section>
+  </div>
+
+  <div class="kpibar">
+    <div>
+      <div class="kpibar-t">Datakvalitet felt for felt</div>
+      <div class="kpibar-q" id="kpiQ"></div>
+    </div>
+    <div class="seg" id="fKpi" role="group" aria-label="Vælg kvalitets-KPI for de to bokse herunder"></div>
+  </div>
+  <div class="grid kpigrid">
+    <section class="card" aria-labelledby="h-fields">
+      <h2 id="h-fields">Felt for felt</h2>
+      <p class="sub" id="fieldsSub">Jeres andel udfyldt – med firmagennemsnit og bedste afdeling som pejlemærker.</p>
+      <div class="fields" id="fields"></div>
+      <div class="legend"><span id="lgMe"></span><span><span class="sw" style="background:var(--text-primary);opacity:.55;width:2px"></span>Gennemsnit</span><span>● Bedste afdeling</span></div>
+    </section>
+
+    <section class="card" aria-labelledby="h-heat">
+      <h2 id="h-heat">Benchmark: afdeling × felt</h2>
+      <p class="sub">Andel udfyldt. Jeres afdeling er markeret med ▶.</p>
+      <div class="tools"><button class="linkbtn" data-toggle="heat">Vis som tabel</button></div>
+      <div id="heat"></div>
+      <div class="legend" id="heatLegend"></div>
+    </section>
+  </div>
+
+  <section class="card" aria-labelledby="h-trend">
+    <h2 id="h-trend">Udvikling og prognose mod udgangen af 2027</h2>
+    <p class="sub">Fuld linje = faktisk. Stiplet = hvor I lander med jeres nuværende tempo.</p>
+    <div class="tools"><button class="linkbtn" data-toggle="trend">Vis som tabel</button></div>
+    <div id="trend"></div>
+    <div class="legend" id="trendLegend"></div>
+  </section>
+
+  <div class="grid">
+    <section class="card" aria-labelledby="h-lines">
+      <h2 id="h-lines">Jeres produktlinjer – hvor mangler der mest?</h2>
+      <p class="sub">Sorteret efter antal manglende felter. Start fra toppen.</p>
+      <table class="list" id="lines"></table>
+    </section>
+    <section class="card" aria-labelledby="h-board">
+      <h2 id="h-board">Mest forbedret de seneste 4 uger</h2>
+      <p class="sub">Produktlinjer på tværs af alle afdelinger. Jeres er fremhævet.</p>
+      <table class="list" id="board"></table>
+    </section>
+  </div>
+
+  <section class="card" aria-labelledby="h-issues">
+    <h2 id="h-issues">Rettelser, der koordineres med forretningen</h2>
+    <p class="sub" id="issuesSub">Dubletter, fejl og uoverensstemmelser – hver med en ejer og en frist.</p>
+    <table class="list" id="issues"></table>
+  </section>
+  </div>
+</main>
+<footer>Koncept til samtale om rollen som Master Data Specialist. Afdelinger og produktlinjer er fra nissens.com/the-widest-range. Alle tal er opdigtede eksempler, der kun viser idéen.</footer>
+<div class="tip" id="tip" role="tooltip"></div>
+</div>
+
+<script>
+(function(){
+let seed = 20271231;
+const rnd = () => { seed = (seed * 1664525 + 1013904223) % 4294967296; return seed / 4294967296; };
+
+const DIVS = [
+  {id:"dc", name:"Drivetrain Cooling", color:"var(--s-dc)",
+   lines:["Radiators","EC Fans","Fan clutches","Oil coolers","Expansion tanks","Water pumps","Temperature sensors"]},
+  {id:"cc", name:"Climate Control", color:"var(--s-cc)",
+   lines:["Condensers","AC Compressors","Pressure sensors","Interior blowers","Receiver driers","Evaporators","Heaters","AC Fans","Expansion valves","AC Hoses","HVAC Door Actuators"]},
+  {id:"em", name:"Engine Management", color:"var(--s-em)",
+   lines:["Turbochargers","Intercoolers","Oil feed pipes","EGR valves, coolers and modules","Throttle bodies","Ignition Coils"]}
+];
+// Felter som på varer i Nissens' kundeportal (891147 Compressor, 941105 Condenser)
+const FIELDS = [
+  {id:"weight", name:"Vægt (brutto/netto)", short:"Vægt", owner:"Logistik"},
+  {id:"box", name:"Kassemål", short:"Kassemål", owner:"Logistik"},
+  {id:"ean", name:"EAN", short:"EAN", owner:"Logistik"},
+  {id:"mat", name:"Materiale", short:"Materiale", owner:"Produktudvikling"},
+  {id:"dim", name:"Dimensioner (fx diametre)", short:"Dimensioner", owner:"Produktudvikling"},
+  {id:"tech", name:"Tekniske attributter", short:"Tekn. attr.", owner:"Produktudvikling"},
+  {id:"cad", name:"CAD-tegning", short:"CAD", owner:"Produktudvikling"},
+  {id:"epd", name:"EPD", short:"EPD", owner:"Bæredygtighed"},
+  {id:"oe", name:"OE-numre", short:"OE-numre", owner:"Katalog & produktdata"},
+  {id:"veh", name:"Køretøjer (TecDoc)", short:"Køretøjer", owner:"Katalog & produktdata"}
+];
+// Fiktive basisniveauer pr. afdeling og felt
+const BASE = {
+  dc:{weight:99,box:96,ean:99,mat:90,dim:92,tech:86,cad:76,epd:52,oe:99,veh:98},
+  cc:{weight:92,box:88,ean:99,mat:82,dim:84,tech:77,cad:64,epd:41,oe:97,veh:94},
+  em:{weight:84,box:82,ean:98,mat:72,dim:76,tech:68,cad:62,epd:32,oe:94,veh:90}
+};
+const PACE = {dc:1.60, cc:1.45, em:1.32}; // tempo i forhold til krævet
+const TODAY = new Date(2026, 11, 16);
+const DEADLINE = new Date(2027, 11, 31);
+const WEEKS_LEFT = Math.round((DEADLINE - TODAY) / (7*864e5));
+
+const lines = [];
+DIVS.forEach(d => d.lines.forEach(l => {
+  const items = Math.round(250 + rnd()*2200);
+  const f = {};
+  FIELDS.forEach(x => f[x.id] = Math.max(12, Math.min(99.5, BASE[d.id][x.id] + (rnd()*16 - 8))));
+  lines.push({div:d.id, name:l, items, f, gain4w: 0});
+}));
+
+// De fire kvalitets-KPI'er fra jobopslaget
+const KPIS = [
+  {id:"comp", name:"Komplethed", q:"Er feltet udfyldt?", gap:"varer mangler"},
+  {id:"acc",  name:"Korrekthed", q:"Består feltet valideringsreglerne?", gap:"varer med fejl"},
+  {id:"cons", name:"Ensartethed", q:"Er værdien ens i D365, PIM og TecDoc?", gap:"varer med afvigelser"},
+  {id:"adh",  name:"Overholdelse", q:"Er feltet oprettet via standard og godkendelsesflow?", gap:"varer uden om flowet"}
+];
+const QBASE = {dc:{acc:96,cons:93,adh:93}, cc:{acc:94,cons:90,adh:88}, em:{acc:92,cons:87,adh:84}};
+lines.forEach(l => {
+  l.k = {comp:l.f};
+  ["acc","cons","adh"].forEach(m => { l.k[m] = {}; FIELDS.forEach(x => l.k[m][x.id] = Math.max(40, Math.min(99.5, QBASE[l.div][m] + (rnd()*10 - 5) - (x.id==="epd"||x.id==="cad"||x.id==="tech" ? 4 : 0)))); });
+});
+const APPROVED = {dc:.90, cc:.84, em:.78};  // andel af rensede felter, som Data Owner har godkendt
+const VALIDATED = {dc:.8, cc:.72, em:.65}; // andel af resterende felter, der er valideret
+const ISSUE_DEF = [
+  {t:"Samme vare oprettet to gange (dublet)", kpi:"acc", who:"Data Steward"},
+  {t:"Flere leverandører på samme varenummer", kpi:"acc", who:"Data Steward · Indkøb"},
+  {t:"Vægt afviger mellem D365 og PIM", kpi:"cons", who:"Data Steward"},
+  {t:"Dimensioner i forskellige enheder (mm/cm)", kpi:"cons", who:"Data Steward"},
+  {t:"EPD mangler for aktive varer", kpi:"comp", who:"Data Owner · Bæredygtighed"},
+  {t:"CAD-tegning ikke knyttet til varen", kpi:"comp", who:"Data Steward · Produktudvikling"},
+  {t:"Vare oprettet uden om godkendelsesflowet", kpi:"adh", who:"Data Owner"}
+];
+const ISSUES = {};
+DIVS.forEach(d => {
+  ISSUES[d.id] = ISSUE_DEF.map((it, i) => {
+    const q = QBASE[d.id][it.kpi] || 80;
+    const n = Math.round((100 - q) * (6 + rnd()*14) * (it.kpi==="comp" ? 2.2 : 1));
+    const st = ["Åben","I gang","I gang","Til godkendelse"][Math.floor(rnd()*4)];
+    const due = new Date(2027, 1 + Math.floor(rnd()*9), 1 + Math.floor(rnd()*27));
+    return {...it, n, st, due};
+  }).sort((a,b)=>b.n-a.n);
+});
+
+function divAgg(divId){
+  const ls = lines.filter(l => l.div === divId);
+  const items = ls.reduce((s,l)=>s+l.items,0);
+  const f = {};
+  FIELDS.forEach(x => f[x.id] = ls.reduce((s,l)=>s + l.f[x.id]*l.items,0) / items);
+  const k = {};
+  KPIS.forEach(K => { k[K.id] = {}; FIELDS.forEach(x => k[K.id][x.id] = ls.reduce((s,l)=>s + l.k[K.id][x.id]*l.items,0) / items); });
+  const total = items * FIELDS.length;
+  const filled = ls.reduce((s,l)=>s + FIELDS.reduce((t,x)=>t + l.items * l.f[x.id]/100,0),0);
+  return {items, f, k, total, filled, missing: total - filled, pct: filled/total*100};
+}
+const AGG = Object.fromEntries(DIVS.map(d => [d.id, divAgg(d.id)]));
+DIVS.forEach(d => {
+  const a = AGG[d.id];
+  a.required = a.missing / WEEKS_LEFT;
+  a.pace = a.required * PACE[d.id];
+  a.projected = Math.min(100, (a.filled + a.pace * WEEKS_LEFT) / a.total * 100);
+  a.weeksNeeded = a.missing / a.pace;
+});
+lines.forEach(l => {
+  const a = AGG[l.div];
+  const missing = l.items * FIELDS.reduce((s,x)=>s + (100 - l.f[x.id])/100, 0);
+  l.missing = missing;
+  l.pct = 100 - missing / (l.items*FIELDS.length) * 100;
+  l.gain4w = (a.pace * 4) * (missing / a.missing) * (0.5 + rnd());
+  l.gainPct = l.gain4w / (l.items*FIELDS.length) * 100;
+});
+// Historik (månedlig) bagud fra nu
+const MONTHS = ["Jul 26","Aug 26","Sep 26","Okt 26","Nov 26","Dec 26"];
+const FUT = ["Mar 27","Jun 27","Sep 27","Dec 27"];
+const hist = {};
+DIVS.forEach(d => {
+  const a = AGG[d.id];
+  const perMonth = a.pace * 4.33 / a.total * 100;
+  hist[d.id] = MONTHS.map((m,i) => a.pct - perMonth * (MONTHS.length - 1 - i) * (0.85 + rnd()*0.3));
+  hist[d.id][MONTHS.length-1] = a.pct;
+});
+
+const state = {div:null, kpi:"comp", view:{heat:"chart", trend:"chart", stairs:"chart"}};
+
+const avg = a => a.reduce((s,x)=>s+x,0)/a.length;
+const fmt = v => v.toFixed(1).replace(".", ",") + " %";
+const fmt0 = v => Math.round(v).toLocaleString("da-DK");
+const name = id => DIVS.find(d=>d.id===id).name;
+const color = id => DIVS.find(d=>d.id===id).color;
+function onTrack(a){
+  if (a.pace >= a.required*1.25) return {c:"var(--good)", icon:"▲", label:"Foran plan", tx:"var(--good-text)"};
+  if (a.pace >= a.required) return {c:"var(--good)", icon:"✓", label:"Når målet", tx:"var(--good-text)"};
+  if (a.pace >= a.required*0.75) return {c:"var(--warn)", icon:"!", label:"Lidt bagud", tx:"var(--text-primary)"};
+  return {c:"var(--crit)", icon:"✕", label:"Bagud", tx:"var(--crit-text)"};
+}
+const stHTML = s => `<span class="status" style="color:${s.tx}"><span class="dot" style="background:${s.c}"></span>${s.icon} ${s.label}</span>`;
+function seqStep(v){ return Math.max(1, Math.min(7, Math.ceil((v - 30) / (70/7)))); }
+function inkOn(step){
+  const dark = document.documentElement.dataset.theme === "dark" || (!document.documentElement.dataset.theme && matchMedia("(prefers-color-scheme: dark)").matches);
+  return dark ? (step >= 6 ? "#0b0b0b" : "#ffffff") : (step >= 4 ? "#ffffff" : "#0b0b0b");
+}
+const tip = document.getElementById("tip");
+function showTip(h, x, y){ tip.innerHTML = h; tip.style.display = "block"; const r = tip.getBoundingClientRect();
+  let L = x + 14, T = y + 14; if (L + r.width > innerWidth - 8) L = x - r.width - 14; if (T + r.height > innerHeight - 8) T = y - r.height - 14;
+  tip.style.left = L + "px"; tip.style.top = T + "px"; }
+const hideTip = () => tip.style.display = "none";
+function bindTip(el, h){ el.onmousemove = e => showTip(h, e.clientX, e.clientY); el.onmouseleave = hideTip; }
+
+function renderFilter(){
+  const el = document.getElementById("fDiv");
+  if (el) el.innerHTML = DIVS.map(d => `<button type="button" data-v="${d.id}" aria-pressed="${state.div===d.id}">${d.name}</button>`).join("");
+  if (el) el.onclick = e => { const b = e.target.closest("button"); if (b) location.hash = b.dataset.v; };
+  const ek = document.getElementById("fKpi");
+  ek.innerHTML = KPIS.map(K => `<button type="button" data-v="${K.id}" aria-pressed="${state.kpi===K.id}" >${K.name}</button>`).join("");
+  ek.onclick = e => { const b = e.target.closest("button"); if (b) { state.kpi = b.dataset.v; render(); } };
+  document.getElementById("kpiQ").innerHTML = `Viser nu <b>${K().name}</b>: ${K().q} Skift KPI for at se de to bokse herunder ændre sig.`;
+}
+const K = () => KPIS.find(k=>k.id===state.kpi);
+
+function renderHero(){
+  const a = AGG[state.div], s = onTrack(a);
+  const ranked = DIVS.map(d=>d.id).sort((x,y)=>AGG[y].pct-AGG[x].pct);
+  const rank = ranked.indexOf(state.div) + 1;
+  document.getElementById("meSub").textContent = `${name(state.div)} · ${fmt0(a.items)} aktive varer × ${FIELDS.length} felter`;
+  document.getElementById("meNum").textContent = fmt(a.pct);
+  document.getElementById("meStatus").innerHTML = stHTML(s) + `<div class="lbl" style="margin-top:4px">Prognose ved udgangen af 2027: <b>${fmt(a.projected)}</b></div>`;
+  document.getElementById("meter").innerHTML = `<div class="fill" style="width:${a.pct}%;background:${color(state.div)}"></div>` +
+    DIVS.filter(d=>d.id!==state.div).map(d=>`<div class="mk" style="left:${AGG[d.id].pct}%" title="${d.name}: ${fmt(AGG[d.id].pct)}"></div>`).join("");
+  document.getElementById("facts").innerHTML = [
+    {k:"Felter mangler", v:fmt0(a.missing)},
+    {k:"Uger til deadline", v:WEEKS_LEFT},
+    {k:"Placering", v:`${rank}. af ${DIVS.length}`}
+  ].map(f=>`<div class="fact"><div class="k">${f.k}</div><div class="v">${f.v}</div></div>`).join("");
+  const worstField = FIELDS.slice().sort((x,y)=>a.f[x.id]-a.f[y.id])[0];
+  const worstLine = lines.filter(l=>l.div===state.div).sort((x,y)=>y.missing-x.missing)[0];
+  const lineMissField = Math.round(worstLine.items * (100 - worstLine.f[worstField.id]) / 100);
+  const extra = Math.max(0, a.required - a.pace);
+  document.getElementById("nudge").innerHTML = a.pace >= a.required
+    ? `<b>I er foran planen – færdige ca. ${fmt0(WEEKS_LEFT - a.weeksNeeded)} uger før deadline.</b> Hold tempoet på ca. ${fmt0(a.pace)} felter om ugen. Næste skridt: <b>${worstField.name}</b> – start med <b>${worstLine.name}</b>, hvor ${fmt0(lineMissField)} varer mangler det.`
+    : `<b>I skal rette ${fmt0(extra)} felter mere om ugen</b> for at nå det til udgangen af 2027. Største hul: <b>${worstField.name}</b>. Start med <b>${worstLine.name}</b> – her mangler ${worstField.short} på ${fmt0(lineMissField)} varer.`;
+}
+
+function renderPace(){
+  const a = AGG[state.div];
+  const mx = Math.max(a.required, a.pace) * 1.1;
+  document.getElementById("pace").innerHTML =
+    [{k:"Jeres tempo", v:a.pace, c:color(state.div)}, {k:"Krævet tempo", v:a.required, c:"var(--text-secondary)"}]
+    .map(r=>`<div class="pace"><div>${r.k}</div><div><div class="bar" style="width:${r.v/mx*100}%;background:${r.c}"></div></div><div class="val">${fmt0(r.v)}/uge</div></div>`).join("") +
+    `<div style="font-size:12.5px;color:var(--text-secondary);margin-top:6px">Med nuværende tempo er I færdige om ca. <b style="color:var(--text-primary)">${fmt0(a.weeksNeeded)} uger</b> – deadline er om ${WEEKS_LEFT} uger.</div>`;
+  const ranked = DIVS.slice().sort((x,y)=>AGG[y.id].pct-AGG[x.id].pct);
+  document.getElementById("rank").innerHTML = `<table class="list"><tr><th>#</th><th>Afdeling</th><th class="num">Udfyldt</th><th>Tempo</th></tr>` +
+    ranked.map((d,i)=>`<tr class="${d.id===state.div?"me":""}"><td>${i+1}</td><td><span class="dot" style="background:${d.color}"></span> ${d.name}</td><td class="num">${fmt(AGG[d.id].pct)}</td><td>${stHTML(onTrack(AGG[d.id]))}</td></tr>`).join("") + `</table>`;
+}
+
+function renderFields(){
+  const a = AGG[state.div], kp = state.kpi;
+  document.getElementById("fieldsSub").textContent = `${K().name}: ${K().q} Med firmagennemsnit og bedste afdeling som pejlemærker.`;
+  document.getElementById("lgMe").innerHTML = `<span class="sw" style="background:${color(state.div)}"></span>${name(state.div)}`;
+  const el = document.getElementById("fields");
+  el.innerHTML = FIELDS.map(x => {
+    const mine = a.k[kp][x.id];
+    const others = DIVS.map(d=>AGG[d.id].k[kp][x.id]);
+    const av = avg(others), best = Math.max(...others);
+    const bestDiv = DIVS.find(d=>AGG[d.id].k[kp][x.id]===best);
+    const miss = a.items * (100 - mine) / 100;
+    return `<div class="row" data-f="${x.id}"><div>${x.name}</div>
+      <div class="track"><div class="fill" style="width:${mine}%;background:${color(state.div)}"></div><div class="bm avg" style="left:${av}%"></div><div class="bm best" style="left:${best}%"></div></div>
+      <div class="val">${fmt(mine)}</div>
+      <div></div><div class="miss">${fmt0(miss)} ${K().gap} · bedst: ${bestDiv.id===state.div?"jer":bestDiv.name} ${fmt(best)}</div></div>`;
+  }).join("");
+  el.querySelectorAll(".row").forEach(r => {
+    const id = r.dataset.f, x = FIELDS.find(f=>f.id===id);
+    bindTip(r, `<b>${x.name} · ${K().name}</b>` + DIVS.map(d=>`<div class="r"><span><span class="dot" style="background:${d.color}"></span> ${d.name}</span><span>${fmt(AGG[d.id].k[kp][id])}</span></div>`).join(""));
+  });
+}
+
+function renderStairs(){
+  const el = document.getElementById("stairs");
+  const STEPS = [
+    {id:"ident", name:"Kun identificeret", c:"var(--seq-3)"},
+    {id:"val", name:"Valideret", c:"var(--seq-4)"},
+    {id:"clean", name:"Renset", c:"var(--seq-6)"},
+    {id:"appr", name:"Godkendt af Data Owner", c:"var(--seq-7)"}
+  ];
+  const stairs = d => { const a = AGG[d]; const clean = a.pct, appr = clean * APPROVED[d], val = Math.min(100, clean + (100 - clean) * VALIDATED[d]);
+    return {appr, clean: clean - appr, val: val - clean, ident: 100 - val, approvedTotal: appr}; };
+  document.getElementById("stairsLegend").innerHTML = STEPS.slice().reverse().map(s=>`<span><span class="sw" style="background:${s.c}"></span>${s.name}</span>`).join("");
+  if (state.view.stairs === "table") {
+    el.innerHTML = `<table class="list"><tr><th>Afdeling</th>${STEPS.slice().reverse().map(s=>`<th class="num">${s.name}</th>`).join("")}</tr>` +
+      DIVS.map(d => { const s = stairs(d.id); return `<tr class="${d.id===state.div?"me":""}"><td>${d.name}</td><td class="num">${fmt(s.appr)}</td><td class="num">${fmt(s.clean)}</td><td class="num">${fmt(s.val)}</td><td class="num">${fmt(s.ident)}</td></tr>`; }).join("") + `</table>`;
+    return;
+  }
+  el.innerHTML = DIVS.map(d => {
+    const s = stairs(d.id), me = d.id === state.div;
+    const segs = ["appr","clean","val","ident"].map(k => {
+      const st = STEPS.find(x=>x.id===k), w = s[k];
+      const step = {ident:3, val:4, clean:6, appr:7}[k];
+      return `<div class="seg-s" data-tip="${d.name}|${st.name}|${w}" style="flex:${w} 0 0;background:${st.c};color:${inkOn(step)}">${w >= 9 ? Math.round(w) + " %" : ""}</div>`;
+    }).join("");
+    return `<div style="margin:8px 0"><div style="font-size:13px;font-weight:${me?700:400};margin-bottom:4px">${me?"▶ ":""}${d.name} <span style="color:var(--text-secondary);font-weight:400">· ${fmt(s.approvedTotal)} godkendt</span></div>
+      <div style="display:flex;gap:2px;height:26px;border-radius:4px;overflow:hidden;font-size:11.5px;font-weight:700">${segs}</div></div>`;
+  }).join("");
+  el.querySelectorAll(".seg-s").forEach(sg => { sg.style.display="flex"; sg.style.alignItems="center"; sg.style.justifyContent="center";
+    const [dn, sn, w] = sg.dataset.tip.split("|"); bindTip(sg, `<b>${dn}</b><div class="r"><span>${sn}</span><span>${fmt(+w)}</span></div>`); });
+}
+
+function renderExample(){
+  // Rigtige værdier fra customerportal.nissens.com (891147 og 941105). "–" = feltet findes ikke på varetypen.
+  const C = "Fælles", A = "Kun kompressor", B = "Kun kondensator";
+  const rows = [
+    ["Vægt brutto / netto","6,28 / 5,28 kg","2,34 / 1,74 kg",C,"Logistik"],
+    ["Kassemål","280 × 187 × 215 mm","730 × 499 × 92 mm",C,"Logistik"],
+    ["EAN","5707286537637","5707286461352",C,"Logistik"],
+    ["Materiale","Aluminium","Aluminium",C,"Produktudvikling"],
+    ["Indløb / udløb diameter","28,40 / 15,30","15,50 / 10,20",C,"Produktudvikling"],
+    ["Kølemiddel","R1234yf","R134a / R1234yf",C,"Produktudvikling"],
+    ["Køretøjer (TecDoc)","59","2 (Abarth/Fiat 124)",C,"Katalog & produktdata"],
+    ["Produktmål","–","498 × 408 × 16 mm",B,"Produktudvikling"],
+    ["Korrosionsbeskyttet","–","Ja",B,"Produktudvikling"],
+    ["Fyldt med nitrogen","–","Ja",B,"Produktudvikling"],
+    ["Tørrefilter medfølger","–","Ja",B,"Produktudvikling"],
+    ["Olietype og mængde","PAG 46 · 100 ml","–",A,"Produktudvikling"],
+    ["Forfyldt med PAG-olie","Ja","–",A,"Produktudvikling"],
+    ["Kompressor-ID","6sas14c","–",A,"Produktudvikling"],
+    ["Stik: form · type · pins · volt","Oval · han · 3 · 12 V","–",A,"Produktudvikling"],
+    ["Remskive / kobling / ventiler","V-rem · kobling · envejs- og sikkerhedsventil","–",A,"Produktudvikling"],
+    ["OE-numre","?","?",C,"Katalog & produktdata"],
+    ["CAD-tegning","?","?",C,"Produktudvikling"],
+    ["EPD","?","?",C,"Bæredygtighed"]
+  ];
+  const tag = g => g===C ? `<span class="status"><span class="dot" style="background:#004a80"></span>Fælles</span>` : `<span class="status"><span class="dot" style="background:${g===A?"var(--s-em)":"var(--s-cc)"}"></span>${g}</span>`;
+  const cnt = g => rows.filter(r=>r[3]===g).length;
+  document.getElementById("example").innerHTML =
+    `<div class="facts" style="margin-bottom:12px"><div class="fact"><div class="lbl">Fælles for alle varer</div><div class="v">${cnt(C)} felter</div></div><div class="fact"><div class="lbl">Kun kompressor</div><div class="v">${cnt(A)} felter</div></div><div class="fact"><div class="lbl">Kun kondensator</div><div class="v">${cnt(B)} felter</div></div></div>` +
+    `<table class="list"><tr><th>Felt</th><th>891147 Compressor</th><th>941105 Condenser</th><th>Behov</th><th>Ansvarlig (forslag)</th></tr>` +
+    rows.map(r => `<tr><td><b>${r[0]}</b></td><td>${r[1]}</td><td>${r[2]}</td><td>${tag(r[3])}</td><td>${r[4]}</td></tr>`).join("") +
+    `</table><p class="sub" style="margin-top:8px"><b>Pointen:</b> En fælles kerne gælder for alle varer, men hver varetype har sine egne tekniske felter. Derfor får hver produktlinje sin egen skabelon i D365. Dashboardet måler så komplethed mod skabelonen for den varetype, ikke mod alle felter. "?" = vises ikke offentligt i portalen (OE kræver login; CAD og EPD ses ikke).</p>`;
+}
+
+function renderRoles(){
+  const a = AGG[state.div];
+  document.getElementById("rolesSub").textContent = `${name(state.div)}: hvem ejer data, hvem retter, og hvilke felter er godkendt til migrering?`;
+  const roles = [
+    {r:"Data Owner", w:`${PEOPLE[state.div].owner} (fiktiv)`, a:"Godkender standarder og giver sign-off før migrering"},
+    {r:"Data Steward", w:`${PEOPLE[state.div].steward} (fiktiv)`, a:"Opretter og retter data efter standarden"},
+    {r:"Master Data Specialist", w:"Thomas Schou Hansen", a:"Rammer, KPI'er, koordinering med D365-programmet"},
+    {r:"Master Data Council", w:"Data Owners + IT + D365", a:"Månedligt møde: beslutninger og eskalering"}
+  ];
+  const chips = FIELDS.map(x => {
+    const c = a.k.comp[x.id], ad = a.k.adh[x.id];
+    const s = c >= 85 && ad >= 82 ? {c:"var(--good)", i:"✓", l:"Godkendt"} : c >= 65 ? {c:"var(--warn)", i:"⏳", l:"Afventer sign-off"} : {c:"var(--crit)", i:"✕", l:"Ikke klar"};
+    return `<tr><td>${x.name}</td><td><span class="status"><span class="dot" style="background:${s.c}"></span>${s.i} ${s.l}</span></td><td class="num">${fmt(c)}</td></tr>`;
+  }).join("");
+  document.getElementById("roles").innerHTML =
+    `<table class="list"><tr><th>Rolle</th><th>Hvem</th><th>Ansvar</th></tr>${roles.map(r=>`<tr><td><b>${r.r}</b></td><td>${r.w}</td><td>${r.a}</td></tr>`).join("")}</table>
+     <table class="list" style="margin-top:12px"><tr><th>Felt</th><th>Data Owner sign-off</th><th class="num">Udfyldt</th></tr>${chips}</table>`;
+}
+
+function renderIssues(){
+  const list = ISSUES[state.div];
+  const kName = id => KPIS.find(k=>k.id===id).name;
+  const stC = s => s === "Åben" ? "var(--crit)" : s === "Til godkendelse" ? "var(--good)" : "var(--warn)";
+  document.getElementById("issuesSub").textContent = `${name(state.div)}: dubletter, fejl og uoverensstemmelser – hver med en ejer, en status og en frist.`;
+  document.getElementById("issues").innerHTML = `<tr><th>Problem</th><th>KPI</th><th class="num">Varer</th><th>Ejer</th><th>Status</th><th>Frist</th></tr>` +
+    list.map(i => `<tr><td>${i.t}</td><td>${kName(i.kpi)}</td><td class="num">${fmt0(i.n)}</td><td>${i.who}</td><td><span class="status"><span class="dot" style="background:${stC(i.st)}"></span>${i.st}</span></td><td>${i.due.toLocaleDateString("da-DK",{day:"numeric",month:"short",year:"numeric"})}</td></tr>`).join("");
+}
+
+// ---------- Rettefil (CSV til Excel) ----------
+function exportFile(){
+  const d = state.div, ls = lines.filter(l=>l.div===d);
+  const owner = Object.fromEntries(FIELDS.map(f => [f.id, f.owner]));
+  let r = 20261216 + d.charCodeAt(0); const rr = () => { r = (r * 1664525 + 1013904223) % 4294967296; return r / 4294967296; };
+  const rows = [["Varenummer (eksempel)","Produktlinje","Afdeling",...FIELDS.map(f=>f.name),"Antal mangler","Ansvarlig for at rette","Frist","Kommentar"]];
+  const prefix = {dc:"DC", cc:"CC", em:"EM"}[d];
+  let n = 1;
+  ls.forEach(l => {
+    const sample = Math.min(60, Math.round(l.items / 40));
+    for (let i = 0; i < sample; i++) {
+      const vals = FIELDS.map(f => rr()*100 < l.f[f.id] ? "OK" : "");
+      const miss = vals.filter(v=>!v).length;
+      if (!miss) continue;
+      const missF = FIELDS.filter((f,j)=>!vals[j]).map(f=>owner[f.id]);
+      rows.push([`${prefix}-${String(10000 + n++)}`, l.name, name(d), ...vals, miss, [...new Set(missF)].join(" / "), "31-12-2027", ""]);
+    }
+  });
+  const csv = "﻿" + rows.map(row => row.map(c => { c = String(c); return /[;"\n]/.test(c) ? `"${c.replace(/"/g,'""')}"` : c; }).join(";")).join("\r\n");
+  const a = document.createElement("a");
+  a.href = URL.createObjectURL(new Blob([csv], {type:"text/csv;charset=utf-8"}));
+  a.download = `Rettefil - ${name(d)} - eksempel.csv`;
+  document.body.appendChild(a); a.click(); a.remove();
+  document.getElementById("exportNote").textContent = `${fmt0(rows.length-1)} varer med manglende felter udtrukket for ${name(d)}. Tomme felter skal udfyldes – "OK" er allerede på plads.`;
+}
+
+function renderHeat(){
+  const el = document.getElementById("heat");
+  const table = state.view.heat === "table", kp = state.kpi;
+  document.querySelector("#h-heat + .sub").textContent = `${K().name} pr. afdeling og felt. Jeres afdeling er markeret med ▶.`;
+  let h = `<table class="heat"><caption class="sr">${K().name} pr. afdeling og felt</caption><tr><th class="rh">Afdeling</th>${FIELDS.map(x=>`<th title="${x.name}">${x.short}</th>`).join("")}<th>I alt</th></tr>`;
+  DIVS.forEach(d => {
+    const a = AGG[d.id];
+    h += `<tr class="${d.id===state.div?"me":""}"><th class="rh" scope="row">${d.name}</th>`;
+    FIELDS.forEach(x => {
+      const v = a.k[kp][x.id];
+      if (table) h += `<td style="text-align:center;font-variant-numeric:tabular-nums">${fmt(v)}</td>`;
+      else { const s = seqStep(v); h += `<td class="cell" data-d="${d.id}" data-f="${x.id}" style="background:var(--seq-${s});color:${inkOn(s)}">${Math.round(v)}</td>`; }
+    });
+    h += `<td style="text-align:center;font-weight:700;font-variant-numeric:tabular-nums">${fmt(kp==="comp" ? a.pct : avg(FIELDS.map(x=>a.k[kp][x.id])))}</td></tr>`;
+  });
+  el.innerHTML = h + `</table>`;
+  document.getElementById("heatLegend").innerHTML = table ? "" : `<span>30 % <span class="ramp">${[1,2,3,4,5,6,7].map(i=>`<span style="background:var(--seq-${i})"></span>`).join("")}</span> 100 %</span><span>Tal i cellerne = ${K().name.toLowerCase()} i %</span>`;
+  el.querySelectorAll("td.cell").forEach(td => {
+    const d = td.dataset.d, f = td.dataset.f, a = AGG[d];
+    bindTip(td, `<b>${name(d)} · ${FIELDS.find(x=>x.id===f).name}</b>` + KPIS.map(k=>`<div class="r"><span>${k.name}</span><span>${fmt(a.k[k.id][f])}</span></div>`).join("") + `<div class="r"><span>Varer mangler feltet</span><span>${fmt0(a.items*(100-a.f[f])/100)}</span></div>`);
+  });
+}
+
+function renderTrend(){
+  const el = document.getElementById("trend");
+  const X = MONTHS.concat(FUT);
+  const proj = id => { const a = AGG[id]; const per = a.pace/a.total*100; return FUT.map((m,i)=>Math.min(100, a.pct + per * 13 * (i+1))); };
+  document.getElementById("trendLegend").innerHTML = DIVS.map(d=>`<span><span class="sw" style="background:${d.color}"></span>${d.name}</span>`).join("") + `<span>– – Mål 100 % · udgangen af 2027</span>`;
+  if (state.view.trend === "table") {
+    el.innerHTML = `<table class="list"><tr><th>Måned</th>${DIVS.map(d=>`<th class="num">${d.name}</th>`).join("")}</tr>` +
+      X.map((m,i)=>`<tr><td>${m}${i>=MONTHS.length?" (prognose)":""}</td>${DIVS.map(d=>`<td class="num">${fmt(i<MONTHS.length?hist[d.id][i]:proj(d.id)[i-MONTHS.length])}</td>`).join("")}</tr>`).join("") + `</table>`;
+    return;
+  }
+  const W = el.clientWidth || 900, H = 270, m = {l:40, r:190, t:12, b:28};
+  const iw = W - m.l - m.r, ih = H - m.t - m.b, lo = 40, hi = 100;
+  const x = i => m.l + iw * i / (X.length - 1);
+  const y = v => m.t + ih * (1 - (v - lo) / (hi - lo));
+  let s = `<svg width="${W}" height="${H}" role="img" aria-label="Udvikling og prognose pr. afdeling">`;
+  [40,60,80,100].forEach(v => s += `<line x1="${m.l}" x2="${m.l+iw}" y1="${y(v)}" y2="${y(v)}" stroke="var(--grid)"/><text x="${m.l-6}" y="${y(v)+4}" text-anchor="end" font-size="11" fill="var(--text-secondary)">${v}</text>`);
+  s += `<rect x="${x(MONTHS.length-1)}" y="${m.t}" width="${x(X.length-1)-x(MONTHS.length-1)}" height="${ih}" fill="var(--chip)" opacity=".6"/>`;
+  s += `<text x="${x(MONTHS.length-1)+6}" y="${m.t+12}" font-size="11" fill="var(--text-secondary)">Prognose</text>`;
+  X.forEach((mm,i) => s += `<text x="${x(i)}" y="${H-8}" text-anchor="middle" font-size="11" fill="var(--text-secondary)">${mm}</text>`);
+  s += `<line x1="${m.l}" x2="${m.l+iw}" y1="${y(100)}" y2="${y(100)}" stroke="var(--text-primary)" stroke-opacity=".55" stroke-dasharray="5 4"/>`;
+  const ends = [];
+  DIVS.forEach(d => {
+    const hp = hist[d.id].map((v,i)=>`${x(i)},${y(v)}`).join(" ");
+    const pp = [hist[d.id][MONTHS.length-1]].concat(proj(d.id)).map((v,i)=>`${x(MONTHS.length-1+i)},${y(v)}`).join(" ");
+    const me = d.id === state.div;
+    s += `<polyline points="${hp}" fill="none" stroke="${d.color}" stroke-width="${me?3:2}" stroke-opacity="${me?1:.55}" stroke-linejoin="round" stroke-linecap="round"/>`;
+    s += `<polyline points="${pp}" fill="none" stroke="${d.color}" stroke-width="${me?3:2}" stroke-opacity="${me?1:.55}" stroke-dasharray="6 5" stroke-linecap="round"/>`;
+    const last = proj(d.id)[FUT.length-1];
+    ends.push({d, v:last, y:y(last), me});
+  });
+  ends.sort((a,b)=>a.y-b.y);
+  for (let i=1;i<ends.length;i++) if (ends[i].y - ends[i-1].y < 16) ends[i].y = ends[i-1].y + 16;
+  ends.forEach(e => s += `<circle cx="${x(X.length-1)}" cy="${y(e.v)}" r="4" fill="${e.d.color}" stroke="var(--surface-1)" stroke-width="2"/><text x="${x(X.length-1)+9}" y="${e.y+4}" font-size="12" font-weight="${e.me?700:400}" fill="var(--text-primary)">${e.d.name} ${fmt(e.v)}</text>`);
+  s += `<line id="xh" y1="${m.t}" y2="${m.t+ih}" stroke="var(--axis)" visibility="hidden"/><rect id="hit" x="${m.l}" y="${m.t}" width="${iw}" height="${ih}" fill="transparent"/></svg>`;
+  el.innerHTML = s;
+  const svg = el.querySelector("svg"), xh = svg.querySelector("#xh");
+  svg.querySelector("#hit").onmousemove = e => {
+    const r = svg.getBoundingClientRect();
+    const i = Math.max(0, Math.min(X.length-1, Math.round((e.clientX - r.left - m.l) / iw * (X.length-1))));
+    xh.setAttribute("x1", x(i)); xh.setAttribute("x2", x(i)); xh.setAttribute("visibility","visible");
+    showTip(`<b>${X[i]}${i>=MONTHS.length?" · prognose":""}</b>` + DIVS.map(d=>`<div class="r"><span><span class="dot" style="background:${d.color}"></span> ${d.name}</span><span>${fmt(i<MONTHS.length?hist[d.id][i]:proj(d.id)[i-MONTHS.length])}</span></div>`).join(""), e.clientX, e.clientY);
+  };
+  svg.querySelector("#hit").onmouseleave = () => { xh.setAttribute("visibility","hidden"); hideTip(); };
+}
+
+function renderLines(){
+  const ls = lines.filter(l=>l.div===state.div).sort((a,b)=>b.missing-a.missing).slice(0,8);
+  const mx = ls[0].missing;
+  document.getElementById("lines").innerHTML = `<tr><th>Produktlinje</th><th class="num">Udfyldt</th><th>Mangler (felter)</th><th>Største hul</th></tr>` +
+    ls.map(l => { const w = FIELDS.slice().sort((x,y)=>l.f[x.id]-l.f[y.id])[0];
+      return `<tr><td>${l.name}</td><td class="num">${fmt(l.pct)}</td><td><span class="mini" style="width:${Math.max(4, l.missing/mx*90)}px;background:${color(state.div)}"></span> ${fmt0(l.missing)}</td><td>${w.name} (${fmt(l.f[w.id])})</td></tr>`; }).join("");
+}
+
+function renderBoard(){
+  const ls = lines.slice().sort((a,b)=>b.gainPct-a.gainPct).slice(0,8);
+  document.getElementById("board").innerHTML = `<tr><th>#</th><th>Produktlinje</th><th>Afdeling</th><th class="num">+ point</th></tr>` +
+    ls.map((l,i)=>`<tr class="${l.div===state.div?"me":""}"><td>${i+1}</td><td>${l.name}</td><td><span class="dot" style="background:${color(l.div)}"></span> ${name(l.div)}</td><td class="num">+${l.gainPct.toFixed(1).replace(".",",")}</td></tr>`).join("");
+}
+
+document.querySelectorAll("[data-toggle]").forEach(b => b.onclick = () => {
+  const k = b.dataset.toggle; state.view[k] = state.view[k] === "chart" ? "table" : "chart";
+  b.textContent = state.view[k] === "chart" ? "Vis som tabel" : "Vis som diagram"; render();
+});
+const projOf = id => { const a = AGG[id]; const per = a.pace/a.total*100; return FUT.map((m,i)=>Math.min(100, a.pct + per * 13 * (i+1))); };
+const PEOPLE = {
+  dc:{owner:"Mette Lund", steward:"Kasper Holm"},
+  cc:{owner:"Lars Bech", steward:"Anne Juhl"},
+  em:{owner:"Peter Friis", steward:"Camilla Vestergaard"}
+};
+function renderRaci(target, div){
+  const own = div ? {n:PEOPLE[div].owner, d:"Divisionsdirektør, " + name(div)} : {n:"3 Data Owners", d:DIVS.map(d=>PEOPLE[d.id].owner + " (" + d.name + ")").join(", ")};
+  const stw = div ? {n:PEOPLE[div].steward, d:"Produktdata, " + name(div)} : {n:"3 Data Stewards", d:DIVS.map(d=>PEOPLE[d.id].steward + " (" + d.name + ")").join(", ")};
+  const P = [
+    {n:own.n, r:div ? "Data Owner" : "Én pr. afdeling", d:own.d},
+    {n:stw.n, r:div ? "Data Steward" : "Én pr. afdeling", d:stw.d},
+    {n:"Thomas Schou Hansen", r:"Master Data Specialist", d:"IT", me:true},
+    {n:"Sofie Krogh", r:"D365-programleder", d:"IT"},
+    {n:"Henrik Dahl", r:"Sponsor", d:"IT-direktør"}
+  ];
+  const A = [
+    ["Fastlægge datastandarder og skabeloner pr. produktlinje", "A","C","R","C","I"],
+    ["Oprette og berige varedata", "A","R","C","I",""],
+    ["Rense dubletter og fejl før migrering", "A","R","C","I",""],
+    ["Måle KPI'er og rapportere fremdrift", "I","I","A","I","I"],
+    ["Godkende data før migrering (sign-off)", "A","C","R","C","I"],
+    ["Migrere data til D365 F&O", "I","C","R","A","I"],
+    ["Beslutte og eskalere i Master Data Council", "C","I","R","C","A"],
+    ["Adgangsstyring og intern kontrol", "C","I","R","C","A"]
+  ];
+  const pill = v => v ? `<span class="raci raci-${v}">${v}</span>` : `<span style="color:var(--axis)">–</span>`;
+  document.getElementById(target).innerHTML = `<div style="overflow-x:auto"><table class="list raci-t"><tr><th>Opgave</th>${P.map(p=>`<th class="${p.me?"me-col":""}" style="text-align:center;font-size:11px" title="${p.d}"><div style="color:var(--text-primary);font-weight:700">${p.n}</div><div>${p.r}</div></th>`).join("")}</tr>` +
+    A.map(a => `<tr><td>${a[0]}</td>${a.slice(1).map((v,i)=>`<td class="${P[i].me?"me-col":""}" style="text-align:center">${pill(v)}</td>`).join("")}</tr>`).join("") +
+    `</table></div><div class="legend"><span>${pill("R")} Responsible – udfører</span><span>${pill("A")} Accountable – står på mål (kun én)</span><span>${pill("C")} Consulted – spørges</span><span>${pill("I")} Informed – holdes orienteret</span><span>Alle navne undtagen Thomas er fiktive.</span></div>`;
+}
+function renderOverview(){
+  const all = DIVS.map(d=>AGG[d.id]);
+  const total = all.reduce((s,a)=>s+a.total,0), filled = all.reduce((s,a)=>s+a.filled,0);
+  const pace = all.reduce((s,a)=>s+a.pace,0), required = all.reduce((s,a)=>s+a.required,0);
+  const pct = filled/total*100, projT = Math.min(100, (filled + pace*WEEKS_LEFT)/total*100);
+  const st = onTrack({pace, required});
+  document.getElementById("ovPct").textContent = fmt(pct);
+  document.getElementById("ovFill").style.width = pct + "%";
+  document.getElementById("ovStats").innerHTML = [
+    ["Status", `<span class="status" style="font-size:20px;color:${st.tx}"><span class="dot" style="background:${st.c};width:14px;height:14px"></span>${st.icon} ${st.label}</span>`],
+    ["Felter mangler", fmt0(total - filled)],
+    ["Færdige før deadline", `${fmt0(WEEKS_LEFT - (total - filled)/pace)} uger`],
+    ["Prognose dec. 2027", fmt(projT)]
+  ].map(([k,v]) => `<div><div class="k">${k}</div><div class="v">${v}</div></div>`).join("");
+  // Udvikling (vægtet efter antal felter)
+  const W = d => AGG[d.id].total / total;
+  const H = MONTHS.map((m,i) => DIVS.reduce((s,d)=>s + hist[d.id][i]*W(d),0));
+  const P = FUT.map((m,i) => DIVS.reduce((s,d)=>s + projOf(d.id)[i]*W(d),0));
+  const X = MONTHS.concat(FUT), vw = 640, vh = 230, L = 40, R = 70, T = 14, B = 28;
+  const lo = Math.floor(Math.min(...H)/10)*10;
+  const x = i => L + i*(vw-L-R)/(X.length-1), y = v => T + (100-v)/(100-lo)*(vh-T-B);
+  const grid = [lo, (lo+100)/2, 100].map(v=>`<line x1="${L}" x2="${vw-R}" y1="${y(v)}" y2="${y(v)}" stroke="var(--grid)"/><text x="${L-6}" y="${y(v)+4}" text-anchor="end" font-size="11" fill="var(--text-secondary)">${Math.round(v)}</text>`).join("");
+  const hp = H.map((v,i)=>`${x(i)},${y(v)}`).join(" ");
+  const pp = [H[H.length-1]].concat(P).map((v,i)=>`${x(MONTHS.length-1+i)},${y(v)}`).join(" ");
+  const ticks = X.map((m,i)=> i%1===0 ? `<text x="${x(i)}" y="${vh-8}" text-anchor="middle" font-size="10.5" fill="var(--text-secondary)">${m}</text>` : "").join("");
+  document.getElementById("ovTrend").innerHTML = `<svg viewBox="0 0 ${vw} ${vh}" width="100%" role="img" aria-label="Samlet udvikling fra ${fmt(H[0])} til ${fmt(pct)} i dag, prognose ${fmt(projT)} i december 2027">
+    <rect x="${x(MONTHS.length-1)}" y="${T}" width="${x(X.length-1)-x(MONTHS.length-1)}" height="${vh-T-B}" fill="var(--hl)" opacity=".6"/>
+    ${grid}${ticks}
+    <line x1="${L}" x2="${vw-R}" y1="${y(100)}" y2="${y(100)}" stroke="var(--text-secondary)" stroke-dasharray="4 4"/>
+    <polyline points="${hp}" fill="none" stroke="#004a80" stroke-width="2.5"/>
+    <polyline points="${pp}" fill="none" stroke="#004a80" stroke-width="2.5" stroke-dasharray="6 5"/>
+    <circle cx="${x(0)}" cy="${y(H[0])}" r="4" fill="#004a80"/><text x="${x(0)}" y="${y(H[0])-10}" font-size="12" font-weight="700" fill="var(--text-primary)">${fmt(H[0])}</text>
+    <circle cx="${x(MONTHS.length-1)}" cy="${y(pct)}" r="5" fill="#004a80" stroke="var(--surface-1)" stroke-width="2"/><text x="${x(MONTHS.length-1)}" y="${y(pct)+20}" text-anchor="middle" font-size="12" font-weight="700" fill="var(--text-primary)">I dag ${fmt(pct)}</text>
+    <circle cx="${x(X.length-1)}" cy="${y(projT)}" r="4" fill="#004a80"/><text x="${x(X.length-1)+8}" y="${y(projT)+4}" font-size="12" font-weight="700" fill="var(--text-primary)">${fmt(projT)}</text>
+    <text x="${vw-R+8}" y="${y(100)+4}" font-size="11" fill="var(--text-secondary)">Mål</text>
+  </svg>`;
+
+  // KPI'er
+  const kAvg = id => DIVS.reduce((s,d)=> s + avg(FIELDS.map(f=>AGG[d.id].k[id][f.id]))*W(d), 0);
+  document.getElementById("ovKpis").innerHTML = KPIS.map(K => { const v = kAvg(K.id);
+    return `<div class="ov-kpi"><div class="k">${K.name}</div><div class="q">${K.q}</div><div class="v">${fmt(v)}</div>
+      <div class="track" style="height:10px"><div class="fill" style="width:${v}%;background:var(--seq-${seqStep(v)})"></div></div></div>`; }).join("");
+
+  // Felter
+  const fRows = FIELDS.map(f => { const filledF = DIVS.reduce((s,d)=>s + AGG[d.id].f[f.id]*AGG[d.id].items,0), items = DIVS.reduce((s,d)=>s+AGG[d.id].items,0);
+    return {f, v: filledF/items, miss: items - filledF/100}; }).sort((a,b)=>a.v-b.v);
+  document.getElementById("ovFields").innerHTML = fRows.map(r => `<div class="ov-row" data-f="${r.f.id}"><div>${r.f.name}</div>
+    <div class="track"><div class="fill" style="width:${r.v}%;background:#004a80"></div></div>
+    <div class="val">${fmt(r.v)}</div><div class="m">${fmt0(r.miss)} mangler</div></div>`).join("");
+  document.querySelectorAll("#ovFields .ov-row").forEach(el => { const id = el.dataset.f;
+    bindTip(el, `<b>${FIELDS.find(f=>f.id===id).name}</b>` + DIVS.map(d=>`<div class="r"><span><span class="dot" style="background:${d.color}"></span> ${d.name}</span><span>${fmt(AGG[d.id].f[id])}</span></div>`).join("")); });
+
+  // Readiness-trappen samlet
+  const st4 = {appr:0, clean:0, val:0, ident:0};
+  DIVS.forEach(d => { const a = AGG[d.id], c = a.pct, ap = c*APPROVED[d.id], v = Math.min(100, c + (100-c)*VALIDATED[d.id]);
+    st4.appr += ap*W(d); st4.clean += (c-ap)*W(d); st4.val += (v-c)*W(d); st4.ident += (100-v)*W(d); });
+  const SS = [["appr","Godkendt af Data Owner",7],["clean","Renset",6],["val","Valideret",4],["ident","Kun identificeret",3]];
+  document.getElementById("ovStairs").innerHTML = `<div style="display:flex;gap:2px;height:30px;border-radius:5px;overflow:hidden;font-size:12px;font-weight:700">` +
+    SS.map(([k,n,s]) => `<div style="flex:${st4[k]} 0 0;background:var(--seq-${s});color:${inkOn(s)};display:flex;align-items:center;justify-content:center">${Math.round(st4[k])} %</div>`).join("") + `</div>
+    <div class="legend">${SS.map(([k,n,s])=>`<span><span class="sw" style="background:var(--seq-${s})"></span>${n}</span>`).join("")}</div>`;
+
+  // Rettelser samlet
+  const all_i = DIVS.flatMap(d => ISSUES[d.id]);
+  const byKpi = KPIS.map(K => ({K, n: all_i.filter(i=>i.kpi===K.id && i.st!=="Til godkendelse").reduce((s,i)=>s+i.n,0)}));
+  const open = all_i.filter(i=>i.st==="Åben").length, prog = all_i.filter(i=>i.st==="I gang").length, appr = all_i.filter(i=>i.st==="Til godkendelse").length;
+  document.getElementById("ovIssues").innerHTML = `<div class="facts" style="margin-top:0">
+      <div class="fact"><div class="k"><span class="dot" style="background:var(--crit)"></span> Åbne</div><div class="v">${open}</div></div>
+      <div class="fact"><div class="k"><span class="dot" style="background:var(--warn)"></span> I gang</div><div class="v">${prog}</div></div>
+      <div class="fact"><div class="k"><span class="dot" style="background:var(--good)"></span> Til godkendelse</div><div class="v">${appr}</div></div></div>
+    <p class="sub" style="margin:10px 0 0">Berørte varer: ${byKpi.map(b=>`${b.K.name} <b style="color:var(--text-primary)">${fmt0(b.n)}</b>`).join(" · ")}</p>`;
+
+  // Afdelinger
+  document.getElementById("ovCards").innerHTML = DIVS.map(d => {
+    const a = AGG[d.id], s = onTrack(a);
+    return `<button type="button" class="ov-card" data-v="${d.id}" aria-label="Gå til ${d.name}">
+      <div style="display:flex;justify-content:space-between;align-items:center"><div class="nm"><span class="dot" style="background:${d.color};width:12px;height:12px"></span>${d.name}</div><div class="go">→</div></div>
+      <div style="display:flex;align-items:baseline;gap:12px"><span style="font-size:30px;font-weight:700">${fmt(a.pct)}</span><span class="status" style="color:${s.tx}"><span class="dot" style="background:${s.c}"></span>${s.icon} ${s.label}</span></div>
+      <div class="track" style="height:10px"><div class="fill" style="width:${a.pct}%;background:${d.color}"></div></div>
+      <div class="row2"><span>${fmt0(a.missing)} felter mangler</span><span>Tempo ${fmt0(a.pace)} / krævet ${fmt0(a.required)} pr. uge</span></div>
+      <div class="row2"><span>${fmt0(a.items)} varer</span><span>Prognose dec. 2027: <b style="color:var(--text-primary)">${fmt(a.projected)}</b></span></div>
+    </button>`;
+  }).join("");
+}
+function renderNav(){
+  document.getElementById("topnav").innerHTML = `<a href="#" ${!state.div?'aria-current="page"':""}>🏠 Hele huset</a><span class="sep"></span>` +
+    DIVS.map(d => { const s = onTrack(AGG[d.id]); return `<a href="#${d.id}" ${state.div===d.id?'aria-current="page"':""}><span class="dot" style="background:${d.color}"></span>${d.name}<span class="navpct">${fmt(AGG[d.id].pct)} <span style="color:${s.tx}">${s.icon}</span></span></a>`; }).join("");
+  const T = document.getElementById("pageTitle"), I = document.getElementById("pageIntro"), C = document.getElementById("crumb");
+  document.getElementById("dlWeeks").textContent = `${WEEKS_LEFT} uger tilbage`;
+  const all = DIVS.map(d=>AGG[d.id]);
+  const a = state.div ? AGG[state.div] : {pace: all.reduce((s,x)=>s+x.pace,0), required: all.reduce((s,x)=>s+x.required,0), pct: all.reduce((s,x)=>s+x.filled,0)/all.reduce((s,x)=>s+x.total,0)*100};
+  const st = onTrack(a);
+  document.getElementById("stK").textContent = state.div ? "Afdelingens status" : "Status hele huset";
+  document.getElementById("stV").innerHTML = `<span style="color:${st.c === "var(--good)" ? "#6ee07c" : st.c}">${st.icon}</span> ${st.label}`;
+  document.getElementById("stS").textContent = `${fmt(a.pct)} klar i dag`;
+  if (state.div) {
+    C.textContent = `Hele huset › ${name(state.div)}`;
+    T.textContent = `${name(state.div)}: klar til D365 F&O`;
+    I.textContent = `Afdelingens egen side: hvor langt I er, hvad der mangler, hvem der gør hvad – og jeres rettefil.`;
+    document.title = `${name(state.div)} – masterdata-cockpit (koncept)`;
+  } else {
+    C.textContent = "Hele huset · forside";
+    T.textContent = "Klar til D365 F&O – ved udgangen af 2027";
+    I.textContent = "Samlet fremdrift for hele Nissens. Vælg en afdeling i menuen herunder for at se dens egen side.";
+    document.title = "Klar til D365 F&O – masterdata-cockpit (koncept)";
+  }
+}
+function route(){
+  const h = location.hash.slice(1);
+  state.div = DIVS.some(d=>d.id===h) ? h : null;
+  renderNav();
+  document.getElementById("overview").hidden = !!state.div;
+  document.getElementById("detail").hidden = !state.div;
+  render();
+  if (state.div) scrollTo(0,0);
+}
+function render(){ if (!state.div) { renderOverview(); return; } renderFilter(); renderRaci("dRaci", state.div); document.getElementById("dRaciTitle").textContent = `Hvem gør hvad i ${name(state.div)}? – RACI`; renderHero(); renderExample(); renderPace(); renderStairs(); renderRoles(); renderFields(); renderHeat(); renderTrend(); renderLines(); renderBoard(); renderIssues(); }
+document.getElementById("exportBtn").onclick = exportFile;
+document.getElementById("ovCards").onclick = e => { const b = e.target.closest(".ov-card"); if (b) location.hash = b.dataset.v; };
+
+addEventListener("hashchange", route);
+route();
+addEventListener("resize", () => { if (state.div) renderTrend(); });
+matchMedia("(prefers-color-scheme: dark)").addEventListener("change", render);
+})();
+</script>
+</body>
+</html>

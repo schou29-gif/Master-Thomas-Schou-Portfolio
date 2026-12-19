@@ -32,7 +32,7 @@ header p{margin:8px 0 0;font-size:18px;opacity:.9}
 <header>
   <div>
     <h1>Musikquiz</h1>
-    <p>20 spørgsmål om musik fra 50'erne til 90'erne. Tryk på det svar, du tror er rigtigt.</p>
+    <p>20 lidt sværere spørgsmål om musik fra 50'erne til 90'erne. Tryk på det svar, du tror er rigtigt.</p>
   </div>
   <svg class="rec" viewBox="0 0 100 100" aria-hidden="true">
     <circle cx="50" cy="50" r="49" fill="#111"/>
@@ -85,26 +85,26 @@ footer{text-align:center;padding:0 18px 30px;font-size:15px;opacity:.8}
 <script>
 {
 const Q=[
-["Hvilket band fra Liverpool bestod af John, Paul, George og Ringo?",["The Rolling Stones","The Beatles","The Kinks","The Who"],1],
-["Hvilket land vandt Melodi Grand Prix i 1974 med ABBA og \"Waterloo\"?",["Norge","Holland","Sverige","Danmark"],2],
-["Hvem blev kaldt \"The King of Rock and Roll\"?",["Elvis Presley","Chuck Berry","Johnny Cash","Little Richard"],0],
-["Hvem vandt Melodi Grand Prix for Danmark i 1963 med \"Dansevise\"?",["Birthe Kjær","Gitte Hænning","Brødrene Olsen","Grethe og Jørgen Ingmann"],3],
-["I hvilket år vandt Olsen Brødrene Melodi Grand Prix med \"Fly on the Wings of Love\"?",["1998","2000","2001","1995"],1],
-["Kim Larsen var forsanger i hvilket band, før han gik solo?",["Gnags","Shu-bi-dua","Gasolin'","Bifrost"],2],
-["Steffen Brandt er forsanger i hvilket dansk band?",["TV-2","Sneakers","Gnags","Malurt"],0],
-["Hvem var forsanger i Shu-bi-dua?",["Peter A.G. Nielsen","Michael Bundesen","Johnny Madsen","Poul Krebs"],1],
-["Hvilket år fandt Woodstock-festivalen sted?",["1967","1971","1965","1969"],3],
-["Hvornår udkom Michael Jacksons album \"Thriller\"?",["1979","1982","1986","1989"],1],
-["Freddie Mercury var forsanger i hvilket band?",["Queen","Genesis","Led Zeppelin","Deep Purple"],0],
-["Hvilket instrument er Louis Armstrong mest kendt for?",["Saxofon","Klaver","Trompet","Klarinet"],2],
-["I hvilket år blev den første Roskilde Festival holdt?",["1969","1975","1980","1971"],3],
-["Hvem sang \"Like a Rolling Stone\" i 1965?",["Bob Dylan","Mick Jagger","Neil Young","Leonard Cohen"],0],
-["Hvilken sangerinde blev kaldt \"Queen of Soul\"?",["Diana Ross","Tina Turner","Aretha Franklin","Whitney Houston"],2],
-["Hvilken gruppe bestod af brødrene Barry, Robin og Maurice Gibb?",["The Everly Brothers","Bee Gees","The Beach Boys","Hollies"],1],
-["Hvilket land kommer gruppen a-ha fra, kendt for \"Take On Me\"?",["Sverige","Finland","Norge","Island"],2],
-["Hvilken popstjerne blev født som Reginald Dwight?",["Rod Stewart","Elton John","David Bowie","Cliff Richard"],1],
-["Mark Knopfler var forsanger og guitarist i hvilket band?",["Dire Straits","The Police","Eagles","Fleetwood Mac"],0],
-["Hvilket dansk band fik et verdenshit med \"Barbie Girl\" i 1997?",["Aqua","Infernal","Junior Senior","Laid Back"],0]
+["I hvilket år udkom The Beatles' album \"Sgt. Pepper's Lonely Hearts Club Band\"?",["1965","1967","1969","1970"],1],
+["I hvilken by vandt ABBA Melodi Grand Prix i 1974 med \"Waterloo\"?",["Brighton","London","Dublin","Haag"],0],
+["Hvilken sang blev Elvis Presleys første nummer 1-hit i USA?",["Hound Dog","Love Me Tender","Jailhouse Rock","Heartbreak Hotel"],3],
+["Hvem af disse var IKKE medlem af Gasolin'?",["Franz Beckerlee","Peter A.G. Nielsen","Wili Jønsson","Søren Berlev"],1],
+["Hvilken by kommer TV-2 fra?",["Aarhus","Odense","Aalborg","København"],0],
+["Hvem af disse var IKKE medlem af Shu-bi-dua?",["Michael Hardinger","Bosse Hall Christensen","Thomas Helmig","Jørgen Thorup"],2],
+["Hvem afsluttede Woodstock-festivalen i 1969 med sin udgave af USA's nationalsang?",["Janis Joplin","Carlos Santana","Joe Cocker","Jimi Hendrix"],3],
+["Hvilken skuespiller lægger den uhyggelige stemme til i Michael Jacksons \"Thriller\"?",["Vincent Price","Christopher Lee","Boris Karloff","Orson Welles"],0],
+["På hvilket Queen-album finder man \"Bohemian Rhapsody\"?",["News of the World","A Kind of Magic","A Night at the Opera","Jazz"],2],
+["I hvilket år udkom Louis Armstrongs \"What a Wonderful World\"?",["1957","1962","1967","1972"],2],
+["I hvilket år fik Bob Dylan Nobelprisen i litteratur?",["2012","2016","2019","2008"],1],
+["Aretha Franklins \"Respect\" blev oprindeligt indspillet af en anden. Hvem?",["Otis Redding","Ray Charles","Sam Cooke","Marvin Gaye"],0],
+["Bee Gees' \"Stayin' Alive\" blev kendt fra hvilken film?",["Grease","Fame","Footloose","Saturday Night Fever"],3],
+["Hvad hedder forsangeren i a-ha?",["Magne Furuholmen","Morten Harket","Paul Waaktaar-Savoy","Jahn Teigen"],1],
+["Hvem handlede Elton Johns \"Candle in the Wind\" oprindeligt om, da den udkom i 1973?",["Marilyn Monroe","Prinsesse Diana","Grace Kelly","James Dean"],0],
+["Hvilken kendt sanger synger med på Dire Straits' \"Money for Nothing\"?",["Phil Collins","Bono","Sting","Peter Gabriel"],2],
+["Simon & Garfunkels \"Mrs. Robinson\" blev kendt fra hvilken film?",["Easy Rider","Kandidaten","Midnight Cowboy","Love Story"],1],
+["Hvilken dansk duo fik et stort hit med \"Sunshine Reggae\" i begyndelsen af 80'erne?",["Laid Back","Brødrene Olsen","Ray Dee Ohh","Gnags"],0],
+["Hvilket land kommer Aquas forsangerinde Lene Nystrøm fra?",["Sverige","Danmark","Island","Norge"],3],
+["I hvilket år vandt Danmark Melodi Grand Prix for første gang med \"Dansevise\"?",["1957","1963","1968","1971"],1]
 ];
 const L=["A","B","C","D"],$=id=>document.getElementById(id),st=$("stage");
 let s={i:0,a:Array(Q.length).fill(null)};

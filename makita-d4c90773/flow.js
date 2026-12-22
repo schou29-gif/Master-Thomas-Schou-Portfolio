@@ -1,18 +1,18 @@
 /* Forløbsbjælke: binder Makita-siderne sammen i samme rækkefølge som præsentationen */
 (function () {
   var steps = [
-    { p: '/makita/oversigt/', t: 'Start', l: 'Start' },
-    { p: '/makita/analyse/', t: 'Analyse', l: 'Analysen' },
-    { p: '/makita/rundsav/', t: 'Produktside', l: 'Rundsaven: produktsiden', g: 'Case 1 · Rundsav' },
-    { p: '/makita/rundsav/nyhedsbrev/', t: 'Nyhedsbrev', l: 'Rundsaven: nyhedsbrevet', g: 'Case 1 · Rundsav' },
-    { p: '/makita/rundsav/some/', t: 'FB og IG', l: 'Rundsaven på Facebook og Instagram', g: 'Case 1 · Rundsav' },
-    { p: '/makita/rundsav/ipad/', t: 'iPad', l: 'Rundsaven: sælgerens iPad', g: 'Case 1 · Rundsav' },
-    { p: '/makita/loevblaeser/', t: 'Produktside', l: 'Rygblæseren: produktsiden', g: 'Case 2 · Rygblæser' },
-    { p: '/makita/loevblaeser/nyhedsbrev/', t: 'Nyhedsbrev', l: 'Rygblæseren: nyhedsbrevet', g: 'Case 2 · Rygblæser' },
-    { p: '/makita/loevblaeser/some/', t: 'FB og IG', l: 'Rygblæseren på Facebook og Instagram', g: 'Case 2 · Rygblæser' },
-    { p: '/makita/loevblaeser/ipad/', t: 'iPad', l: 'Rygblæseren: sælgerens iPad', g: 'Case 2 · Rygblæser' },
-    { p: '/makita/dashboard/', t: 'Måling', l: 'Målingen: KPI-dashboard' },
-    { p: '/makita/kampagnehjul/', t: 'Kampagnehjul', l: 'Kampagnehjulet' }
+    { p: '/makita-d4c90773/oversigt/', t: 'Start', l: 'Start' },
+    { p: '/makita-d4c90773/analyse/', t: 'Analyse', l: 'Analysen' },
+    { p: '/makita-d4c90773/rundsav/', t: 'Produktside', l: 'Rundsaven: produktsiden', g: 'Case 1 · Rundsav' },
+    { p: '/makita-d4c90773/rundsav/nyhedsbrev/', t: 'Nyhedsbrev', l: 'Rundsaven: nyhedsbrevet', g: 'Case 1 · Rundsav' },
+    { p: '/makita-d4c90773/rundsav/some/', t: 'FB og IG', l: 'Rundsaven på Facebook og Instagram', g: 'Case 1 · Rundsav' },
+    { p: '/makita-d4c90773/rundsav/ipad/', t: 'iPad', l: 'Rundsaven: sælgerens iPad', g: 'Case 1 · Rundsav' },
+    { p: '/makita-d4c90773/loevblaeser/', t: 'Produktside', l: 'Rygblæseren: produktsiden', g: 'Case 2 · Rygblæser' },
+    { p: '/makita-d4c90773/loevblaeser/nyhedsbrev/', t: 'Nyhedsbrev', l: 'Rygblæseren: nyhedsbrevet', g: 'Case 2 · Rygblæser' },
+    { p: '/makita-d4c90773/loevblaeser/some/', t: 'FB og IG', l: 'Rygblæseren på Facebook og Instagram', g: 'Case 2 · Rygblæser' },
+    { p: '/makita-d4c90773/loevblaeser/ipad/', t: 'iPad', l: 'Rygblæseren: sælgerens iPad', g: 'Case 2 · Rygblæser' },
+    { p: '/makita-d4c90773/dashboard/', t: 'Måling', l: 'Målingen: KPI-dashboard' },
+    { p: '/makita-d4c90773/kampagnehjul/', t: 'Kampagnehjul', l: 'Kampagnehjulet' }
   ];
   var path = location.pathname.replace(/index\.html$/, '');
   if (path.slice(-1) !== '/') path += '/';
@@ -61,7 +61,7 @@
   var n = '<div class="fw">';
   if (cur > 0) n += '<a href="' + steps[cur - 1].p + '"><small>← Forrige</small><b>' + steps[cur - 1].l + '</b></a>';
   if (cur < steps.length - 1) n += '<a class="nx" href="' + steps[cur + 1].p + '"><small>Næste →</small><b>' + steps[cur + 1].l + '</b></a>';
-  else n += '<a class="nx" href="/makita/oversigt/"><small>Tilbage til</small><b>Start</b></a>';
+  else n += '<a class="nx" href="/makita-d4c90773/oversigt/"><small>Tilbage til</small><b>Start</b></a>';
   nx.innerHTML = n + '</div>';
 
   function place() {

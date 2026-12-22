@@ -1,0 +1,585 @@
+<!DOCTYPE html>
+<html lang="da">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Præsentation: Otte opgaver, én case · Thomas Hansen × Anker Andersen</title>
+<meta name="robots" content="noindex, nofollow">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@500;600;700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--paper:#FFFFFF;--paper-2:#E6EEF1;--ink:#141414;--ink-2:#55606A;--line:#CFD8DC;--accent:#306980;--soft:#E1ECF0;--deep:#1F4555;
+ --head:'Manrope',Arial,sans-serif;--body:'Inter',Arial,sans-serif}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{height:100%;background:#0f1a20;overflow:hidden}
+body{font-family:var(--body);color:var(--ink);-webkit-font-smoothing:antialiased}
+a{color:inherit}
+h1,h2,h3,h4{font-family:var(--head);font-weight:800;line-height:1.08;letter-spacing:-.01em}
+#viewport{position:fixed;inset:0 0 44px 0;overflow:hidden}
+#stage{width:1280px;height:720px;position:absolute;left:50%;top:50%;transform-origin:center center;box-shadow:0 20px 60px rgba(0,0,0,.45)}
+.ps{position:absolute;inset:0;background:var(--paper);overflow:hidden;display:none;padding:48px 60px 56px}
+.ps.on{display:block}
+.ps:not(.on){display:none!important}
+body.grid .ps:not(.on){display:block!important}
+.ps.dark{background:var(--deep);color:#fff}
+.kick{font-family:var(--head);font-weight:700;font-size:14px;letter-spacing:.14em;text-transform:uppercase;color:var(--accent);margin-bottom:8px;display:flex;gap:10px;align-items:center}
+.dark .kick{color:#9fc6d6}
+.kick .n{background:var(--accent);color:#fff;border-radius:4px;padding:2px 8px;letter-spacing:.05em}
+.ps h2{font-size:40px;margin-bottom:10px;max-width:1100px}
+.quote{font-size:15px;color:var(--ink-2);font-style:italic;margin-bottom:18px;max-width:900px}
+.dark .quote{color:#b9cfd8}
+.tag{display:inline-block;font-size:12px;font-style:italic;color:var(--ink-2);border:1px solid var(--line);background:var(--soft);padding:2px 9px;border-radius:10px;font-family:var(--body);font-weight:400;letter-spacing:0;text-transform:none}
+.foot{position:absolute;left:60px;right:60px;bottom:18px;display:flex;justify-content:space-between;font-size:12px;color:#8b979e}
+.more{display:inline-flex;align-items:center;gap:6px;font-family:var(--head);font-weight:700;font-size:14px;color:var(--accent);text-decoration:none;border:1.5px solid var(--accent);padding:7px 13px;border-radius:6px}
+.more:hover{background:var(--accent);color:#fff}
+.dark .more{color:#fff;border-color:#fff}
+/* case layout */
+.cs{display:grid;grid-template-columns:1fr 330px;gap:34px;align-items:start}
+.done{background:var(--paper-2);border-radius:10px;padding:20px 22px}
+.done small{display:block;font-family:var(--head);font-weight:800;font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--accent);margin-bottom:8px}
+.done p{font-size:15px;line-height:1.5;color:var(--ink)}
+.done p+p{margin-top:8px}
+.done .src{margin-top:12px;font-size:13px;color:var(--ink-2)}
+.thread{display:flex;align-items:center;gap:10px;background:var(--deep);color:#fff;border-radius:8px;padding:10px 16px;font-size:14px;margin-bottom:16px}
+.thread b{font-family:var(--head);color:#9fc6d6;white-space:nowrap}
+/* cover */
+.ps.cover.on,body.grid .ps.cover{display:grid!important}
+.cover{grid-template-columns:1.25fr 1fr;padding:0}
+.cover .tx{padding:70px 60px;display:flex;flex-direction:column}
+.cover h1{font-size:64px;margin:14px 0 22px}
+.cover .line{border-left:5px solid #9fc6d6;padding-left:16px;font-family:var(--head);font-weight:700;font-size:24px;max-width:520px;color:#dbe9ef}
+.cover .meta{margin-top:auto;color:#9fb5bf;font-size:14px}
+.cover .side{background:var(--accent);padding:60px 44px;display:flex;flex-direction:column;justify-content:center;gap:12px}
+.cover .side div{display:flex;gap:12px;align-items:center;font-family:var(--head);font-weight:700;font-size:17px}
+.cover .side span{width:30px;height:30px;border-radius:50%;background:#fff;color:var(--accent);display:grid;place-items:center;font-size:14px;flex:none}
+/* stats */
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:20px;margin-top:20px}
+.stat{border-top:3px solid var(--accent);padding-top:14px}
+.stat b{display:block;font-family:var(--head);font-weight:800;font-size:50px;line-height:1;color:var(--accent)}
+.dark .stat b{color:#fff}.dark .stat{border-color:#9fc6d6}
+.stat p{font-size:15px;color:var(--ink-2);margin-top:10px}
+.dark .stat p{color:#c4d7df}
+.big{font-size:21px;line-height:1.5;max-width:1050px;color:var(--ink)}
+.big em{font-style:normal;color:var(--accent);font-weight:600}
+/* thread overview */
+.loop{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-top:20px}
+.loop div{background:var(--paper-2);border-radius:10px;padding:16px 16px;min-height:118px}
+.loop div:nth-child(n+5){background:var(--soft)}
+.loop small{font-family:var(--head);font-weight:800;color:var(--accent);font-size:22px}
+.loop b{display:block;font-family:var(--head);font-size:17px;margin:4px 0}
+.loop p{font-size:13.5px;color:var(--ink-2)}
+.init{margin-top:18px;border:2px dashed var(--accent);border-radius:10px;padding:14px 18px;font-size:17px}
+.init b{font-family:var(--head);color:var(--accent)}
+/* stp */
+.seg{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:12px}
+.seg div{border:1px solid var(--line);border-radius:8px;padding:12px 14px}
+.seg small{font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.1em;color:var(--accent)}
+.seg b{display:block;font-family:var(--head);font-size:16px;margin:3px 0}
+.seg p{font-size:13px;color:var(--ink-2)}
+.pos{background:var(--deep);color:#fff;border-radius:8px;padding:14px 18px;font-size:16px;line-height:1.45}
+.pos small{display:block;font-size:11px;text-transform:uppercase;letter-spacing:.12em;color:#9fc6d6;font-weight:700;margin-bottom:4px}
+.rm{display:grid;grid-template-columns:repeat(3,1fr);gap:0;margin-top:14px}
+.rm div{padding:10px 14px;border-left:3px solid var(--line);font-size:13px;color:var(--ink-2)}
+.rm div.hl{border-color:var(--accent);background:var(--soft)}
+.rm b{display:block;font-family:var(--head);color:var(--ink);font-size:15px}
+/* funnel insight */
+.flow{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-top:6px}
+.flow div{background:var(--paper-2);border-radius:8px;padding:14px;position:relative}
+.flow div:not(:last-child)::after{content:"→";position:absolute;right:-12px;top:40%;color:var(--accent);font-weight:800}
+.flow small{font-size:11px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--accent)}
+.flow b{display:block;font-family:var(--head);font-size:16px;margin:2px 0 6px}
+.flow p{font-size:13px;color:var(--ink-2)}
+.sig{margin-top:14px;display:grid;gap:8px}
+.sig div{display:grid;grid-template-columns:120px 1fr;gap:12px;font-size:14.5px;border-bottom:1px solid var(--line);padding-bottom:7px}
+.sig span{font-weight:700;color:var(--accent);font-family:var(--head)}
+.res{margin-top:14px;background:var(--deep);color:#fff;border-radius:8px;padding:12px 16px;font-size:16px}
+.res b{color:#9fc6d6;font-family:var(--head);margin-right:6px}
+/* backlog */
+.bl{display:grid;gap:4px;margin-top:4px}
+.bl-row{display:grid;grid-template-columns:28px 1fr repeat(4,92px) 64px;gap:6px;align-items:center;padding:7px 10px;border-radius:6px;background:var(--paper-2);font-size:14px}
+.bl-head{background:none;font-size:11px;text-transform:uppercase;letter-spacing:.08em;color:var(--ink-2);font-weight:700}
+.bl-row.top{background:var(--deep);color:#fff}
+.bl-row .bn{font-family:var(--head);font-weight:800}
+.bc{display:flex;align-items:center;justify-content:center;gap:6px}
+.bc button{width:22px;height:22px;border-radius:50%;border:1px solid currentColor;background:transparent;color:inherit;cursor:pointer;font-size:13px;line-height:1}
+.bs{font-family:var(--head);font-weight:800;text-align:right}
+.formula{margin-top:10px;font-size:13px;color:var(--ink-2)}
+/* story */
+.story{background:var(--deep);color:#fff;border-radius:10px;padding:18px 22px;font-size:19px;line-height:1.45}
+.story small{display:block;font-size:11px;text-transform:uppercase;letter-spacing:.12em;color:#9fc6d6;font-weight:700;margin-bottom:6px}
+.acc{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:14px}
+.acc div{border:1px solid var(--line);border-radius:8px;padding:14px}
+.acc small{font-size:11px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--accent)}
+.acc b{display:block;font-family:var(--head);font-size:16px;margin:3px 0 6px}
+.acc p{font-size:13.5px;color:var(--ink-2);line-height:1.45}
+.split{margin-top:14px;display:grid;grid-template-columns:1fr 1fr;gap:12px;font-size:14px}
+.split div{background:var(--soft);border-radius:8px;padding:10px 14px}
+.split b{font-family:var(--head);color:var(--accent)}
+/* calc */
+.calc{display:grid;grid-template-columns:1fr 250px;gap:18px;background:var(--paper-2);border-radius:10px;padding:18px 20px}
+.calc label{display:grid;grid-template-columns:1fr 70px;font-size:14px;margin-bottom:4px}
+.calc label output{text-align:right;font-weight:700;font-family:var(--head)}
+.calc input{width:100%;accent-color:var(--accent);margin-bottom:10px}
+.pay{background:var(--deep);color:#fff;border-radius:8px;padding:18px;display:flex;flex-direction:column;justify-content:center}
+.pay small{font-size:11px;text-transform:uppercase;letter-spacing:.12em;color:#9fc6d6;font-weight:700}
+.pay b{font-family:var(--head);font-size:46px;line-height:1.1}
+.pay p{font-size:12.5px;color:#c4d7df;margin-top:6px}
+.gates{display:flex;gap:6px;margin-top:14px;align-items:center;font-size:12.5px}
+.gates div{flex:1;background:var(--soft);border-radius:6px;padding:8px 10px}
+.gates div b{display:block;font-family:var(--head);font-size:13.5px}
+.gates i{font-style:normal;background:var(--accent);color:#fff;border-radius:50%;width:26px;height:26px;display:grid;place-items:center;font-weight:700;font-size:11px;flex:none}
+/* plc */
+.plc{position:relative;height:190px;margin-top:4px}
+.plc svg{width:100%;height:100%}
+.kpis{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-top:10px}
+.kpis div{border:1px solid var(--line);border-radius:8px;padding:12px}
+.kpis small{font-size:11px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--accent)}
+.kpis b{display:block;font-family:var(--head);font-size:16px;margin:2px 0 4px}
+.kpis p{font-size:12.5px;color:var(--ink-2)}
+/* modules */
+.mods{display:grid;grid-template-columns:1fr 40px 1fr 40px 1fr;align-items:center;margin-top:6px}
+.mods .col{display:grid;gap:8px}
+.mods .col>small{font-size:11px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--ink-2)}
+.mods .col div{border-radius:7px;padding:10px 12px;font-size:14px;background:var(--paper-2)}
+.mods .col.base div{background:var(--deep);color:#fff}
+.mods .col div.hl{outline:3px solid var(--accent);background:var(--soft);color:var(--ink);font-weight:600}
+.mods .col.out div{background:var(--accent);color:#fff;font-family:var(--head);font-weight:700}
+.mods .ar{text-align:center;color:var(--accent);font-size:24px;font-weight:800}
+/* raci */
+.raci{width:100%;border-collapse:collapse;font-size:14.5px;margin-top:4px}
+.raci th{font-size:11px;text-transform:uppercase;letter-spacing:.1em;color:var(--ink-2);text-align:left;padding:6px 10px;border-bottom:2px solid var(--line)}
+.raci td{padding:9px 10px;border-bottom:1px solid var(--line)}
+.raci td:first-child{font-family:var(--head);font-weight:700}
+.raci .e{background:var(--deep);color:#fff;border-radius:5px;padding:3px 9px;font-weight:700;font-size:13px}
+.raci .b{background:var(--soft);color:var(--accent);border-radius:5px;padding:3px 9px;font-size:13px}
+.rhythm{margin-top:12px;display:grid;grid-template-columns:repeat(3,1fr);gap:10px;font-size:13.5px}
+.rhythm div{background:var(--paper-2);border-radius:8px;padding:10px 12px}
+.rhythm b{display:block;font-family:var(--head);color:var(--accent)}
+/* ai */
+.ai{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-top:16px}
+.ai div{background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.18);border-radius:10px;padding:14px}
+.ai small{font-family:var(--head);font-weight:800;color:#9fc6d6;font-size:13px}
+.ai p{font-size:14px;color:#dbe9ef;margin-top:4px;line-height:1.45}
+.proof{margin-top:16px;display:flex;gap:12px;flex-wrap:wrap}
+/* plan */
+.plan{display:grid;grid-template-columns:repeat(3,1fr);gap:22px;position:relative;margin-top:16px}
+.plan::before{content:"";position:absolute;left:22px;right:22px;top:22px;height:2px;background:var(--line)}
+.plan div{position:relative}
+.plan .nn{width:44px;height:44px;border-radius:50%;background:var(--accent);color:#fff;display:grid;place-items:center;font-family:var(--head);font-weight:800;position:relative}
+.plan small{display:block;margin-top:14px;font-weight:700;color:var(--accent);font-size:14px}
+.plan h3{font-size:24px;margin:4px 0 10px}
+.plan p{font-size:16px;color:var(--ink-2);line-height:1.5}
+/* end */
+.end{display:grid;grid-template-columns:1fr 360px;gap:44px;margin-top:10px}
+.end ol{list-style:none;display:grid;gap:16px}
+.end li{display:grid;grid-template-columns:40px 1fr;gap:14px}
+.end li span{width:40px;height:40px;border-radius:50%;background:#9fc6d6;color:var(--deep);display:grid;place-items:center;font-family:var(--head);font-weight:800}
+.end li b{display:block;font-size:20px;font-family:var(--head)}
+.end li p{color:#c4d7df;font-size:15px}
+.links{background:#fff;color:var(--ink);border-radius:10px;padding:20px;display:grid;gap:10px;align-content:start}
+.links small{font-size:11px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--accent)}
+.links a{font-family:var(--head);font-weight:700;color:var(--accent);text-decoration:none;font-size:15px}
+.thanks{font-family:var(--head);font-weight:800;font-size:46px;margin-top:30px}
+/* infografik */
+.ig{display:grid;grid-template-columns:1fr 1fr 1fr;gap:16px;position:relative}
+.ig-p{border:1.5px solid var(--line);border-radius:12px;padding:16px 18px;background:#fff}
+.ig-p.hot{border-color:var(--accent);box-shadow:0 0 0 3px var(--soft)}
+.ig-p.data{background:var(--deep);color:#fff;border-color:var(--deep)}
+.ig-p small{font-size:11px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--accent)}
+.ig-p.data small{color:#9fc6d6}
+.ig-p h3{font-size:26px;margin:2px 0 8px}
+.ig-n{display:flex;align-items:baseline;gap:8px;border-bottom:1px solid var(--line);padding-bottom:8px;margin-bottom:8px}
+.ig-p.data .ig-n{border-color:rgba(255,255,255,.2)}
+.ig-n b{font-family:var(--head);font-weight:800;font-size:34px;color:var(--accent);line-height:1}
+.ig-p.data .ig-n b{color:#fff}
+.ig-n span{font-size:13px;color:var(--ink-2)}
+.ig-p.data .ig-n span{color:#c4d7df}
+.ig-p ul{list-style:none;display:grid;gap:5px;font-size:13.5px;line-height:1.35}
+.ig-p li{padding-left:16px;position:relative}
+.ig-p li::before{content:"";position:absolute;left:0;top:6px;width:7px;height:7px;border-radius:50%;background:var(--accent)}
+.ig-p.data li::before{background:#9fc6d6}
+.ig-bars{margin-top:14px;display:grid;gap:7px}
+.ig-bars small{font-size:11px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--ink-2)}
+.ig-bars div{display:grid;grid-template-columns:120px 1fr 90px;gap:12px;align-items:center;font-size:14px}
+.ig-bars span{font-family:var(--head);font-weight:700}
+.ig-bars i{position:relative;height:16px;background:var(--paper-2);border-radius:8px;overflow:hidden;display:block}
+.ig-bars em{position:absolute;top:0;bottom:0;background:var(--accent);opacity:.55;border-radius:8px}
+.ig-bars em.h2{background:var(--deep);opacity:1}
+.ig-bars em.h{background:var(--deep);opacity:1}
+.ig-bars b{font-family:var(--head);font-weight:800;color:var(--accent)}
+.ig-more{margin-top:12px;font-size:12.5px;color:var(--ink-2);line-height:1.5}
+.ig-more b{color:var(--ink)}
+.ig-flow{margin-top:16px}
+.ig-flow small{font-size:11px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--ink-2)}
+.ig-flow div{display:flex;align-items:center;gap:10px;margin-top:7px;flex-wrap:wrap}
+.ig-flow span{border-radius:8px;padding:9px 14px;font-family:var(--head);font-weight:700;font-size:14px}
+.ig-flow .m{background:var(--soft);color:var(--accent);border:1.5px solid var(--accent)}
+.ig-flow .d{background:var(--deep);color:#fff}
+.ig-flow .k{background:var(--paper-2);color:var(--ink)}
+.ig-flow em{font-style:normal;color:var(--accent);font-weight:700;font-size:13px}
+.ps:not(.cover):not(.ig-slide)>*:not(.foot):not(aside){zoom:1.18}
+/* chrome */
+#bar{position:fixed;left:0;right:0;bottom:0;height:44px;background:#0b1317;color:#cfd8dc;display:flex;align-items:center;gap:12px;padding:0 14px;font-size:13px;z-index:5}
+#bar button,#bar a{background:transparent;border:1px solid #3d4a51;color:#fff;border-radius:4px;padding:5px 11px;font-size:13px;cursor:pointer;text-decoration:none;font-family:inherit}
+#bar button:hover,#bar a:hover{background:#1f2c33}
+#bar .prog{flex:1;height:4px;background:#1f2c33;border-radius:2px;overflow:hidden}
+#bar .prog div{height:100%;background:#9fc6d6;width:0;transition:width .2s}
+#bar .case{font-weight:700;color:#fff;min-width:200px}
+#notes{position:fixed;left:0;right:0;bottom:44px;max-height:34vh;overflow:auto;background:#fffbea;color:#222;border-top:3px solid #f2a600;padding:14px 22px;font-size:17px;line-height:1.5;display:none;z-index:4}
+#notes.on{display:block}
+#notes b{display:block;font-size:12px;text-transform:uppercase;letter-spacing:.1em;color:#8a6d00;margin-bottom:4px}
+body.grid #viewport{overflow:auto;padding:20px}
+body.grid #stage{position:static;transform:none!important;width:auto;height:auto;display:grid;grid-template-columns:repeat(auto-fill,320px);gap:16px;box-shadow:none;justify-content:center}
+body.grid .ps{display:block;position:relative;width:1280px;height:720px;transform:scale(.25);transform-origin:0 0;margin-right:-960px;margin-bottom:-540px;cursor:pointer;outline:6px solid transparent}
+body.grid .ps.on{outline-color:#9fc6d6}
+body.grid .gwrap{width:320px;height:180px;overflow:hidden}
+@media (max-width:760px){#bar .case,#bar #fsB,#bar #notesB{display:none}}
+@media (prefers-reduced-motion:reduce){#bar .prog div{transition:none}}
+</style>
+<script defer src="/analytics.js"></script>
+</head>
+<body>
+<div id="viewport"><div id="stage">
+
+<!-- 1 Forside -->
+<section class="ps dark cover" data-title="Forside"><div class="tx">
+<div class="kick">Til Anker Andersen · Teknisk Product Manager</div>
+<h1>Otte opgaver.<br>Én case.</h1>
+<div class="line">Fra kundebehov til produktvalg – vist på PanoptiCash og AAnalytics.</div>
+<div class="meta">Thomas Schou Hansen · 1. samtale · 6. januar 2027<br>Mit eget bud udefra, bygget på offentlige oplysninger</div></div>
+<div class="side">
+<div><span>1</span>Strategi &amp; roadmap</div><div><span>2</span>Indsigt → prioritering</div><div><span>3</span>Backlog</div><div><span>4</span>Krav &amp; accept</div>
+<div><span>5</span>Business case</div><div><span>6</span>Produktøkonomi</div><div><span>7</span>Standardisering</div><div><span>8</span>På tværs</div></div>
+<aside class="notes" hidden>Tak fordi jeg måtte komme. I min ansøgning lovede jeg at gemme SRP'en til samtalen – det her er den. Jeg har taget de otte opgaver fra jobopslaget, i samme rækkefølge, og bygget en case på hver af dem på PanoptiCash og AAnalytics. Det er mit eget bud udefra, bygget alene på offentlige oplysninger, ikke en facitliste.</aside></section>
+
+<!-- 2 Om mig -->
+<section class="ps" data-title="Om mig"><div class="kick">Hvem er jeg</div>
+<h2>"Hvad" og "hvorfor" er min styrke.</h2>
+<p class="big">I opslaget ejer CTO og R&amp;D det tekniske <em>hvordan</em>, mens Product Manageren definerer <em>hvad</em> og <em>hvorfor</em>. Det er den rolle, jeg har haft i 20 år: bindeleddet mellem marked og udvikling i B2B – fra kundens behov til krav, prioritering og opfølgning på, om det skabte værdi.</p>
+<div class="stats">
+<div class="stat"><b>15 → 120</b><p>Mio. kr. – B2B-webshoppen til optikerne hos Design Eyewear Group</p></div>
+<div class="stat"><b>25.000</b><p>Produkter i én standardiseret datastruktur, som jeg byggede op hos Plast-Line</p></div>
+<div class="stat"><b>5 → 1</b><p>Platforme samlet til én skalerbar løsning hos Design Eyewear Group</p></div>
+<div class="stat"><b>600</b><p>Mio. kr. om året på ok.dk og den prisvindende app Tank &amp; Betal</p></div>
+</div>
+<div class="foot"><span>Thomas Schou Hansen × Anker Andersen</span><span></span></div>
+<aside class="notes" hidden>Jeg er en lidt skæv profil, og det er netop min styrke. Jeg kommer fra en digital salgsstilling og har brugt 20 år på at gøre kundebehov til produkter, der sælger: appen Tank &amp; Betal hos OK, en B2B-webshop til optikerne, der voksede fra 15 til 120 mio. kr. hos Design Eyewear Group, og hele det digitale setup hos Plast-Line. Pant og cirkulær emballage ligger tæt på mit seneste job: hos Plast-Line arbejdede jeg med EPD'er og kender EPR-reglerne for emballage.</aside></section>
+
+<!-- 3 PanoptiCash -->
+<section class="ps dark" data-title="PanoptiCash"><div class="kick">Produktet i casen</div>
+<h2>PanoptiCash på fire tal og fakta.</h2>
+<p class="quote">Lanceret i maj 2026: en hel tælle- og sorteringsløsning i en 40-fods container, med AAnalytics indbygget. Et produkt, hvor mekanik, software og forretning skal spille tæt sammen.</p>
+<div class="stats">
+<div class="stat"><b>650–670</b><p>Emballager i minuttet – til sammenligning klarer HLZ-anlæggene 100–300</p></div>
+<div class="stat"><b>≥ 99,5 %</b><p>Registreringsnøjagtighed med 360° aflæsning af stregkoder via Panoptic</p></div>
+<div class="stat"><b>40 fod</b><p>Standardcontainer til udendørs brug, plads til op til 200.000 sammenpressede emballager</p></div>
+<div class="stat"><b>Maj 2026</b><p>Kommerciel lancering – med AAnalytics-dashboardet indbygget fra start</p></div>
+</div>
+<div class="foot"><span>Kilder: anker-andersen.dk (PanoptiCash og HLZ) og RVM Systems (lancering, maj 2026)</span><span></span></div>
+<aside class="notes" hidden>Da jeg læste om lanceringen af PanoptiCash i maj 2026, så jeg et produkt, hvor mekanik, software og forretning skal spille tæt sammen. Derfor har jeg valgt det som omdrejningspunkt. Tallene er fra jeres egne sider og RVM Systems.</aside></section>
+
+<!-- 3b Infografik -->
+<section class="ps ig-slide" data-title="Produkterne" style="padding:40px 56px 50px"><div class="kick">Anker Andersen A/S · Tørring · siden 1945 · ejet af RVM Systems AB siden 2020</div>
+<h2 style="font-size:36px;margin-bottom:16px">Porteføljen: to maskinfamilier – én dataplatform.</h2>
+<div class="ig">
+ <div class="ig-p"><small>Maskine · tælle- og sorteringsanlæg</small><h3>HLZ®</h3>
+  <div class="ig-n"><b>100–300</b><span>emballager/min.</span></div>
+  <ul><li>≥ 99,5 % registreringsnøjagtighed</li><li>4 basismoduler: bulk feeder, inliner, scanner, sortering</li><li>Op til 32 sorteringsstationer</li><li>CE-mærket og UL-, CSA- eller SAA-godkendt</li></ul></div>
+ <div class="ig-p hot"><small>Maskine · containerløsning</small><h3>PanoptiCash®</h3>
+  <div class="ig-n"><b>650–670</b><span>emballager/min.</span></div>
+  <ul><li>Panoptic® vision – 360° aflæsning af stregkoder</li><li>Standard 40-fods container, semi-mobil</li><li>Op til 200.000 flade dåser internt lager</li><li>Batch på ca. 10–15 sek. · PET, alu og glas</li></ul></div>
+ <div class="ig-p data"><small>Software · dataplatform</small><h3>AAnalytics</h3>
+  <div class="ig-n"><b>Data</b><span>fra maskine til forretning</span></div>
+  <ul><li>Indsamler, validerer og fordeler transaktionsdata</li><li>API og webhooks til ERP og økonomi</li><li>Logning og sporbarhed</li><li>NIS2 og IEC 62443</li></ul></div>
+</div>
+<div class="ig-bars"><small>Kapacitet, emballager i minuttet</small>
+ <div><span>HLZ®</span><i><em style="left:0;width:42.9%"></em></i><b>op til 300</b></div>
+ <div><span>PanoptiCash®</span><i><em class="h" style="left:0;width:95.7%"></em></i><b>op til 670</b></div>
+</div>
+<div class="ig-flow"><small>Sådan hænger de sammen</small><div>
+<span class="m">HLZ®-anlæg</span><span class="m">PanoptiCash®</span><em>→ transaktionsdata →</em><span class="d">AAnalytics</span><em>→ API og webhooks →</em><span class="k">Kundens ERP og økonomi</span><em>+</em><span class="k">Service: fjerndiagnose og softwareopdateringer</span></div></div>
+<div class="ig-more"><b>Også i porteføljen:</b> Count only · Tælle og sortering efter materiale · Scannerbaseret genkendelse · Bottle depots og redemption centers · MRF og tællecentre · Tilbehør &nbsp;|&nbsp; <b>Service:</b> After Sales Care, reservedele, fjerndiagnose, softwareopdateringer, After Sales Academy</div>
+<div class="foot"><span>Kilde: anker-andersen.dk (produkter, PanoptiCash, AAnalytics, HLZ og virksomheden), læst 22. dec. 2026</span><span></span></div>
+<aside class="notes" hidden>Sådan ser jeg porteføljen: to maskinfamilier og én dataplatform. HLZ er de modulære tælle- og sorteringsanlæg med 100 til 300 emballager i minuttet. PanoptiCash er containerløsningen med Panoptic-teknologi og 650 til 670 i minuttet – mere end dobbelt så hurtig som den hurtigste HLZ. AAnalytics er den digitale rygrad, der sender data fra maskinerne videre til kundens forretningssystemer. Det er der, jeg ser mest potentiale for nye digitale løsninger.</aside></section>
+
+<!-- 4 Den røde tråd -->
+<section class="ps" data-title="Den røde tråd"><div class="kick">Sådan er casen bygget <span class="tag">fiktivt eksempel · mit skøn</span></div>
+<h2>Ét initiativ – fulgt gennem alle otte opgaver.</h2>
+<div class="init"><b>Initiativet:</b> Driftsalarmer i AAnalytics – PanoptiCash giver selv besked, før kapacitet, oppetid eller ukendte emballager bliver et problem for kunden.</div>
+<div class="loop">
+<div><small>1</small><b>Strategi &amp; roadmap</b><p>Hvorfor passer det til positioneringen – og hvor ligger det på roadmappet?</p></div>
+<div><small>2</small><b>Indsigt → prioritering</b><p>Hvilke signaler fra Sales, Service og data peger på behovet?</p></div>
+<div><small>3</small><b>Backlog</b><p>Slår det de andre idéer på jeres fire kriterier?</p></div>
+<div><small>4</small><b>Krav &amp; accept</b><p>Hvad skal det kunne – og hvornår er det færdigt?</p></div>
+<div><small>5</small><b>Business case</b><p>Hvad koster det, hvad giver det, og hvornår er det tjent hjem?</p></div>
+<div><small>6</small><b>Produktøkonomi</b><p>Hvilke tal følger vi efter lancering?</p></div>
+<div><small>7</small><b>Standardisering</b><p>Byg det én gang – brug det på PanoptiCash, HLZ og centre.</p></div>
+<div><small>8</small><b>På tværs</b><p>Hvem ejer hvad fra idé til drift?</p></div>
+</div>
+<div class="foot"><span>Initiativet er mit eget eksempel – ikke Anker Andersens backlog</span><span></span></div>
+<aside class="notes" hidden>I stedet for otte løse eksempler følger jeg ét initiativ hele vejen igennem: driftsalarmer i AAnalytics. Det er mit eget eksempel, bygget på offentlige oplysninger – ikke noget, I har bedt om. Pointen er metoden: hvordan en idé bliver til et produkt, der tjener penge, og hvordan læringen går tilbage til start.</aside></section>
+
+<!-- 5 Case 1 Strategi -->
+<section class="ps" data-title="1 · Strategi & roadmap"><div class="kick"><span class="n">1</span>Strategi &amp; roadmap <span class="tag">mit skøn</span></div>
+<h2>Fra maskine til pantdrift.</h2>
+<p class="quote">Fra jobopslaget: "bidrage til at udvikle og drive produktstrategi, positionering og roadmap for din produktportefølje"</p>
+<div class="cs"><div>
+<div class="pos"><small>Positionering – mit udkast (STP, Kotler)</small>For pantsystemer og operatører med meget store mængder er PanoptiCash den løsning, der tæller hurtigst – og som kan stilles op udendørs, flyttes og sættes i drift uden en ny bygning.</div>
+<div class="seg">
+<div><small>Segment 1</small><b>Nye pantsystemer</b><p>Klar til drift i en container – uden byggeri.</p></div>
+<div><small>Segment 2</small><b>Tællecentre &amp; operatører</b><p>Højeste kapacitet pr. m² og data i AAnalytics.</p></div>
+<div><small>Segment 3</small><b>Bulk-returpunkter</b><p>Hele batches på sekunder.</p></div></div>
+<div class="rm">
+<div><b>Nu · Bevis</b>Første installationer med målte tal og cases til salget</div>
+<div><b>Næste · Pakker</b>Faste konfigurationer pr. segment og marked</div>
+<div class="hl"><b>Senere · Data &amp; service ← initiativet</b>AAnalytics som grundlag for serviceaftaler og fjernsupport</div></div>
+</div>
+<div class="done"><small>Det har jeg gjort</small><p>Ejet roadmappet for appen Tank &amp; Betal hos OK, for ordreappen Travel-order og webshoppen hos Design Eyewear Group og for kundeklubben til Supermen.</p><p>Hos Plast-Line drev jeg lanceringen af nye produkter – fra positionering til produktdata og salgsmaterialer.</p><a class="more" style="margin-top:14px" href="../panopticash/#t1" target="_blank" rel="noopener">Se mere i mit bud →</a></div></div>
+<div class="foot"><span>Case 1 af 8 · Driftsalarmer i AAnalytics</span><span></span></div>
+<aside class="notes" hidden>Kunderne køber ikke et tælleanlæg – de køber hurtig, sikker og retvisende håndtering af pant. Derfor ville jeg positionere PanoptiCash på drift og økonomi først og teknik bagefter, og placere den tydeligt ved siden af HLZ. Driftsalarmerne hører hjemme i sporet "Data og service", fordi de understøtter løftet om drift. Det svarer til, hvordan jeg har ejet roadmaps for Tank &amp; Betal, Travel-order og webshoppen hos Design Eyewear Group.</aside></section>
+
+<!-- 6 Case 2 Indsigt -->
+<section class="ps" data-title="2 · Indsigt → prioritering"><div class="kick"><span class="n">2</span>Indsigt → prioritering <span class="tag">fiktive signaler</span></div>
+<h2>Kundens stemme bliver til en prioritering.</h2>
+<p class="quote">Fra jobopslaget: "indsamle og omsætte kunde-, markeds- og konkurrentindsigt til konkrete produktprioriteringer"</p>
+<div class="cs"><div>
+<div class="flow">
+<div><small>Indsamle</small><b>Kilder</b><p>Sales, Service, AAnalytics-data, tabte tilbud, messer og nye pantregler</p></div>
+<div><small>Sortere</small><b>Mønstre</b><p>Hvad går igen på tværs af markeder? AI hjælper med store mængder feedback</p></div>
+<div><small>Vurdere</small><b>Værdi</b><p>Hvad betyder det for kunden – og for Anker Andersen?</p></div>
+<div><small>Prioritere</small><b>Backlog</b><p>Ind i én fælles backlog med en score, alle kan se</p></div></div>
+<div class="sig">
+<div><span>Service</span>Sager, hvor kunden først opdager et stop, når køen er lang</div>
+<div><span>Sales</span>Operatører spørger til oppetid og driftstal i tilbudsfasen</div>
+<div><span>AAnalytics</span>Andelen af ukendte emballager svinger mellem anlæg</div></div>
+<div class="res"><b>Mønster:</b>Kunderne opdager driftsproblemer for sent → kandidat til backloggen</div>
+</div>
+<div class="done"><small>Det har jeg gjort</small><p>Hos Plast-Line gav jeg kundernes feedback videre til produktion og R&amp;D, og det førte til konkrete ændringer i produkterne.</p><p>Hos OK brugte jeg kundedata og splittests til at vælge, hvad vi byggede næste gang.</p><a class="more" style="margin-top:14px" href="../panopticash/#t2" target="_blank" rel="noopener">Se mere i mit bud →</a></div></div>
+<div class="foot"><span>Case 2 af 8 · Driftsalarmer i AAnalytics</span><span></span></div>
+<aside class="notes" hidden>Indsigt er der nok af – hos Sales og Service, i tabte tilbud og i AAnalytics-data fra maskinerne. Opgaven er at samle den ét sted, så mønstrene bliver synlige. Signalerne her er fiktive – de viser metoden. Hos Plast-Line gav jeg kundernes feedback videre til R&amp;D, og det førte til konkrete ændringer i produkterne.</aside></section>
+
+<!-- 7 Case 3 Backlog -->
+<section class="ps" data-title="3 · Backlog"><div class="kick"><span class="n">3</span>Backlog <span class="tag">mine egne eksempler</span></div>
+<h2>Én backlog – prioriteret på jeres fire kriterier.</h2>
+<p class="quote">Fra jobopslaget: "skabe og prioritere en produktbacklog ud fra kundeværdi, forretningspotentiale, omkostninger og teknisk kompleksitet". Prøv selv: tryk + og −.</p>
+<div class="cs" style="grid-template-columns:1fr 300px"><div>
+<div class="bl" id="backlog" aria-label="Interaktiv backlog-prioritering"></div>
+<p class="formula">Model: værdi mod indsats (inspireret af WSJF og RICE). Score = (kundeværdi + forretning) ÷ (omkostning + kompleksitet). Modellen beslutter ikke – den gør samtalen mellem Sales, CTO, R&amp;D og PMO konkret.</p>
+</div>
+<div class="done"><small>Det har jeg gjort</small><p>Ejet backlogs for apps, webshops og kundeklubber og prioriteret dem sammen med udviklere og bureauer – med ROI på alle aktiviteter.</p><p>Det sværeste er at sige nej til det gode for at få plads til det bedste.</p></div></div>
+<div class="foot"><span>Case 3 af 8 · Driftsalarmer i AAnalytics</span><span></span></div>
+<aside class="notes" hidden>Jeg har bygget en lille prioriteringsmodel med præcis de fire kriterier fra opslaget. Driftsalarmerne kommer øverst, fordi de giver høj kundeværdi for lav indsats. Punkterne er mine egne eksempler – ikke jeres backlog. Jeg kan ændre en værdi live, så I kan se, hvordan rækkefølgen flytter sig.</aside></section>
+
+<!-- 8 Case 4 Krav -->
+<section class="ps" data-title="4 · Krav & accept"><div class="kick"><span class="n">4</span>Krav &amp; acceptkriterier <span class="tag">fiktivt krav</span></div>
+<h2>Fra kundeønske til testbart krav.</h2>
+<p class="quote">Fra jobopslaget: "omsætte kommercielle behov til tydelige produktkrav og acceptkriterier"</p>
+<div class="cs"><div>
+<div class="story"><small>Produktkrav (user story)</small>"Som driftsleder for et pantsystem vil jeg se kapacitet, oppetid og antal ukendte emballager pr. PanoptiCash i AAnalytics – så jeg kan reagere, før køen bliver lang."</div>
+<div class="acc">
+<div><small>Accept 1</small><b>Givet · Når · Så</b><p>Givet en maskine i drift, når driftslederen åbner AAnalytics, så vises kapacitet og oppetid for i dag og de sidste 30 dage.</p></div>
+<div><small>Accept 2</small><b>Grænse</b><p>Når andelen af ukendte emballager overstiger en grænse, som kunden selv sætter, sendes en besked.</p></div>
+<div><small>Accept 3</small><b>Måling</b><p>Tallene stemmer med maskinens egne optællinger – med samme nøjagtighed som registreringen.</p></div></div>
+<div class="split"><div><b>Hvad &amp; hvorfor</b> – Product Manager</div><div><b>Hvordan</b> – CTO, R&amp;D og Software</div></div>
+</div>
+<div class="done"><small>Det har jeg gjort</small><p>Skrevet krav og testet leverancer i alle mine job – fra nye funktioner i Tank &amp; Betal og Travel-order til datamapping og test ved ERP-ændringer hos Plast-Line.</p><p>Teknikken forstår jeg godt nok til at være en stærk sparringspartner for R&amp;D og Software.</p></div></div>
+<div class="foot"><span>Case 4 af 8 · Driftsalarmer i AAnalytics</span><span></span></div>
+<aside class="notes" hidden>Et godt krav siger, hvem der har behovet, hvad de skal kunne og hvorfor – og hvordan vi ved, at det virker. "Hvordan" overlader jeg til CTO, R&amp;D og Software. Kravet er fiktivt. Jeg har skrevet krav og testet leverancer i alle mine job, fra Tank &amp; Betal og Travel-order til ERP-ændringer hos Plast-Line.</aside></section>
+
+<!-- 9 Case 5 Business case -->
+<section class="ps" data-title="5 · Business case"><div class="kick"><span class="n">5</span>Business case <span class="tag">egne tal – illustration</span></div>
+<h2>Gevinst, omkostning og risiko på én side.</h2>
+<p class="quote">Fra jobopslaget: "udarbejde business cases og beslutningsoplæg for større udviklingsinitiativer". Prøv selv: flyt på tallene.</p>
+<div class="cs"><div>
+<div class="calc">
+<div>
+<label>Udviklingsomkostning (mio. kr.) <output id="o-dev"></output></label><input type="range" id="dev" min="0.2" max="3" step="0.1" value="0.8" aria-label="Udviklingsomkostning">
+<label>Anlæg i drift med serviceaftale <output id="o-units"></output></label><input type="range" id="units" min="2" max="40" step="1" value="10" aria-label="Anlæg i drift">
+<label>Merpris på serviceaftale pr. anlæg/år (kr.) <output id="o-svc"></output></label><input type="range" id="svc" min="0" max="150000" step="5000" value="60000" aria-label="Merpris pr. anlæg">
+<label>Sparede udrykninger pr. anlæg/år (kr.) <output id="o-save"></output></label><input type="range" id="save" min="0" max="100000" step="5000" value="20000" aria-label="Sparede udrykninger">
+</div>
+<div class="pay"><small>Tilbagebetalingstid</small><b id="pb"></b><p id="pb2"></p></div></div>
+<div class="gates">
+<div><b>Idé &amp; indsigt</b>Sales, Service, data</div><i>G1</i><div><b>Business case</b>Holder casen?</div><i>G2</i><div><b>Udvikling</b>Teknisk klar?</div><i>G3</i><div><b>Pilot</b>Hos en kunde</div><i>G4</i><div><b>Lancering</b>Sales &amp; Service</div></div>
+</div>
+<div class="done"><small>Det har jeg gjort</small><p>Lavet business cases og salgspræsentationer for B2B-kunder i alle mine job og haft budgetansvar hos Design Eyewear Group og Plast-Line.</p><p>Beregneren her har jeg selv bygget med vibe coding.</p></div></div>
+<div class="foot"><span>Case 5 af 8 · Model: Stage-Gate (Robert G. Cooper)</span><span></span></div>
+<aside class="notes" hidden>Før der bruges mange udviklingstimer, skal gevinsten, omkostningen og risikoen stå på én side. Tallene er mine egne – en illustration, ikke jeres data. Jeg ville bruge Stage-Gate sammen med PMO: ved hver gate beslutter vi sammen, om vi fortsætter, retter til eller stopper. Mit bidrag er at bringe kundens behov og forretningscasen ind ved hver beslutning.</aside></section>
+
+<!-- 10 Case 6 Produktøkonomi -->
+<section class="ps" data-title="6 · Produktøkonomi"><div class="kick"><span class="n">6</span>Produktøkonomi <span class="tag">mit skøn</span></div>
+<h2>Følg tallene – hele livscyklussen.</h2>
+<p class="quote">Fra jobopslaget: "følge produktøkonomi og performance gennem produktets livscyklus"</p>
+<div class="cs"><div>
+<div class="plc"><svg viewBox="0 0 800 190" role="img" aria-label="Produktlivscyklus med PanoptiCash i introduktion og HLZ i modenhed">
+<line x1="20" y1="170" x2="790" y2="170" stroke="#CFD8DC" stroke-width="2"/>
+<path d="M20 165 C 160 160, 220 120, 320 70 S 520 20, 600 30 S 740 90, 790 120" fill="none" stroke="#306980" stroke-width="4"/>
+<g font-family="Manrope,Arial" font-size="15" font-weight="700" fill="#55606A"><text x="40" y="188">Introduktion</text><text x="250" y="188">Vækst</text><text x="470" y="188">Modenhed</text><text x="650" y="188">Fornyelse</text></g>
+<circle cx="120" cy="158" r="9" fill="#1F4555"/><text x="140" y="140" font-family="Manrope,Arial" font-size="16" font-weight="800" fill="#1F4555">PanoptiCash – nu</text>
+<circle cx="560" cy="24" r="9" fill="#306980"/><text x="440" y="58" font-family="Manrope,Arial" font-size="16" font-weight="800" fill="#306980">HLZ (mit skøn)</text>
+</svg></div>
+<div class="kpis">
+<div><small>Salg</small><b>Serviceaftaler</b><p>Andel nye anlæg solgt med alarmer og serviceaftale</p></div>
+<div><small>Økonomi</small><b>Dækningsbidrag</b><p>Margin pr. anlæg – også efter service</p></div>
+<div><small>Drift</small><b>Kapacitet &amp; oppetid</b><p>Fra AAnalytics: emballager pr. minut og stop</p></div>
+<div><small>Kunden</small><b>Færre udrykninger</b><p>Servicesager og kundetilfredshed</p></div></div>
+</div>
+<div class="done"><small>Det har jeg gjort</small><p>Hos OK byggede jeg dashboards i Klipfolio og Power BI, der gjorde salget synligt for ledelse og kolleger.</p><p>Jeg måler altid på ROI og bruger tallene til at beslutte, hvad der skal videreudvikles, og hvad der skal udfases.</p></div></div>
+<div class="foot"><span>Case 6 af 8 · Model: Produktlivscyklussen (PLC)</span><span></span></div>
+<aside class="notes" hidden>PanoptiCash er i introduktionsfasen, mens HLZ efter mit skøn er i modenhedsfasen. De skal styres forskelligt. For driftsalarmerne følger vi fire tal: salg af serviceaftaler, dækningsbidrag, kapacitet og oppetid fra AAnalytics og antal udrykninger. Jeg ville bygge ét fælles dashboard, så Sales, Service, R&amp;D og ledelsen ser de samme tal – ligesom jeg gjorde hos OK.</aside></section>
+
+<!-- 11 Case 7 Standardisering -->
+<section class="ps" data-title="7 · Standardisering"><div class="kick"><span class="n">7</span>Standardisering &amp; modularisering <span class="tag">mit skøn</span></div>
+<h2>Byg det én gang – brug det overalt.</h2>
+<p class="quote">Fra jobopslaget: "drive arbejdet med øget standardisering, modularisering og skalerbarhed"</p>
+<div class="cs"><div>
+<div class="mods">
+<div class="col base"><small>Fælles platform</small><div>Panoptic vision &amp; stregkodeaflæsning</div><div>Styring &amp; sikkerhed</div><div class="hl">AAnalytics + driftsalarmer</div><div>Sortering &amp; komprimering</div></div>
+<div class="ar">→</div>
+<div class="col"><small>Valgfrie moduler</small><div>Indføring: bulk eller kundestation</div><div>Fraktioner: PET, metal, glas</div><div>Godkendelser: CE, UL/CSA</div><div>Kabinet: bygning eller container</div></div>
+<div class="ar">→</div>
+<div class="col out"><small>Løsninger</small><div>PanoptiCash</div><div>HLZ-anlæg</div><div>Turnkey-centre</div></div></div>
+<p class="formula" style="margin-top:14px">Når alarmerne ligger i den fælles platform, får alle tre løsninger dem – uden et nyt projekt pr. kunde. Modulerne er mit skøn ud fra offentlige oplysninger, ikke jeres faktiske arkitektur.</p>
+</div>
+<div class="done"><small>Det har jeg gjort</small><p>Standarder er mit fag. Hos Plast-Line byggede jeg strukturer, workflows og datamodeller for 25.000 produkter og hos Design Eyewear Group et masterdata-setup til alle brands og markeder.</p><p>Det er de samme principper: fælles byggeklodser og klare regler for varianter.</p></div></div>
+<div class="foot"><span>Case 7 af 8 · Driftsalarmer i AAnalytics</span><span></span></div>
+<aside class="notes" hidden>PanoptiCash er allerede bygget med en modulær opbygning. Næste skridt er at gøre modulerne til en fælles platform på tværs af porteføljen, så hver ny kunde bliver en konfiguration – ikke et nyt projekt. Bygger vi alarmerne ind i den fælles AAnalytics-platform, får både PanoptiCash, HLZ og turnkey-centrene dem. Det er de samme principper, jeg har brugt i masterdata: fælles byggeklodser, klare regler for varianter og én sandhed.</aside></section>
+
+<!-- 12 Case 8 På tværs -->
+<section class="ps" data-title="8 · På tværs"><div class="kick"><span class="n">8</span>På tværs <span class="tag">mit forslag</span></div>
+<h2>Hvem ejer hvad – fra idé til drift?</h2>
+<p class="quote">Fra jobopslaget: "sikre tæt afstemning mellem Sales, Service, CTO, R&amp;D, Software, Operations og PMO" – med struktur, retning og følgeskab uden personaleansvar.</p>
+<div class="cs"><div>
+<table class="raci"><thead><tr><th></th><th>Hvorfor</th><th>Hvad</th><th>Hvordan</th><th>Hvornår</th></tr></thead><tbody>
+<tr><td>Sales &amp; Service</td><td><span class="b">Bidrager</span></td><td><span class="b">Bidrager</span></td><td></td><td></td></tr>
+<tr><td>Product Manager</td><td><span class="e">Ejer</span></td><td><span class="e">Ejer</span></td><td><span class="b">Bidrager</span></td><td><span class="b">Bidrager</span></td></tr>
+<tr><td>CTO, R&amp;D &amp; Software</td><td><span class="b">Bidrager</span></td><td><span class="b">Bidrager</span></td><td><span class="e">Ejer</span></td><td><span class="b">Bidrager</span></td></tr>
+<tr><td>Operations</td><td></td><td><span class="b">Bidrager</span></td><td><span class="b">Bidrager</span></td><td><span class="b">Bidrager</span></td></tr>
+<tr><td>PMO</td><td></td><td></td><td></td><td><span class="e">Ejer</span></td></tr>
+</tbody></table>
+<div class="rhythm"><div><b>Hver uge</b>Backlog-møde med R&amp;D og Software</div><div><b>Hver måned</b>Indsigt fra Sales og Service på én side</div><div><b>Ved hver gate</b>Beslutning sammen med PMO</div></div>
+</div>
+<div class="done"><small>Det har jeg gjort</small><p>Jeg har altid været bindeleddet mellem salg, marketing, IT, produktion og drift – og har haft både personale- og budgetansvar.</p><p>Min tidligere chef hos OK beskrev mig som en med "et helt enestående drive", der smitter af på omgivelserne.</p></div></div>
+<div class="foot"><span>Case 8 af 8 · Driftsalarmer i AAnalytics</span><span></span></div>
+<aside class="notes" hidden>I en ny rolle er det vigtigste at gøre ansvaret tydeligt. Det her er mit forslag til, hvordan vi kunne dele det – som udgangspunkt for en snak, ikke en færdig model. Product Manageren ejer hvorfor og hvad, CTO, R&amp;D og Software ejer hvordan, og PMO ejer hvornår. Rytmen under tabellen er mit forslag.</aside></section>
+
+<!-- 13 AI -->
+<section class="ps dark" data-title="AI & AAnalytics"><div class="kick">På tværs af alle otte</div>
+<h2>AI er en naturlig del af min hverdag.</h2>
+<p class="quote">I ansøgningen skrev jeg, at jeg vil bringe et kommercielt blik og drive til at få nye digitale og AI-baserede løsninger ud over rampen – på PanoptiCash og AAnalytics.</p>
+<div class="ai">
+<div><small>Indsigt</small><p>Sortere kundefeedback og servicesager, så mønstrene bliver synlige</p></div>
+<div><small>Marked</small><p>Overvåge konkurrenter og nye pantregler i nye lande</p></div>
+<div><small>Krav</small><p>Skrive udkast til krav og acceptkriterier, som teamet retter til</p></div>
+<div><small>Prototyper</small><p>Bygge hurtige prototyper, så idéer kan testes før de koster udviklingstimer</p></div></div>
+<div class="proof"><a class="more" href="../panopticash/" target="_blank" rel="noopener">Mit bud på PanoptiCash →</a><a class="more" href="../" target="_blank" rel="noopener">Min side til Anker Andersen →</a></div>
+<p class="quote" style="margin-top:16px">Med vibe coding i Claude og Codex har jeg selv bygget denne præsentation, beregnerne, hjemmesiden, en kundeklub til MEN i Horsens og en ESG-beregner til CO2-aftryk hos Plast-Line.</p>
+<div class="foot"><span>Thomas Schou Hansen × Anker Andersen</span><span></span></div>
+<aside class="notes" hidden>AI er en naturlig del af min hverdag. Backlog-modellen og beregnerne byggede jeg selv med vibe coding i Claude og Codex. På samme måde kan AI hjælpe med at sortere kundefeedback, overvåge konkurrenter og nye pantregler, skrive udkast til krav og lave hurtige prototyper – så tiden går til kunderne og kollegerne. Jeg ved, hvordan man får AI-værktøjer fra idé til noget, folk rent faktisk bruger.</aside></section>
+
+<!-- 14 90 dage -->
+<section class="ps" data-title="De første 90 dage"><div class="kick">Hvis I vælger mig</div>
+<h2>Mine første 90 dage hos Anker Andersen.</h2>
+<div class="plan">
+<div><div class="nn">1</div><small>Dag 1–30</small><h3>Lyt og lær maskinerne</h3><p>Jeg lærer HLZ, Panoptic og AAnalytics at kende, tager med Sales og Service ud til kunder og taler med CTO, R&amp;D, Software og Operations om, hvor skoen trykker.</p></div>
+<div><div class="nn">2</div><small>Dag 31–60</small><h3>Én fælles backlog</h3><p>Ønsker og idéer samles ét sted og prioriteres efter kundeværdi, forretning, omkostning og kompleksitet – med en fælles model, som alle kan se.</p></div>
+<div><div class="nn">3</div><small>Dag 61–90</small><h3>Roadmap og rytme</h3><p>Et første roadmap for min portefølje og en fast rytme med PMO for, hvordan større initiativer får en business case, før de sættes i gang.</p></div></div>
+<div class="foot"><span>Thomas Schou Hansen × Anker Andersen</span><span></span></div>
+<aside class="notes" hidden>Først lytter jeg og lærer maskinerne at kende – sammen med Sales og Service ude hos kunderne. Så samler vi ønsker og idéer i én fælles backlog. Og efter 90 dage er der et første roadmap og en fast rytme med PMO.</aside></section>
+
+<!-- 15 Tak -->
+<section class="ps dark" data-title="Tak"><div class="kick">Opsummering</div>
+<h2>Fra kundebehov til produktvalg.</h2>
+<div class="end"><ol>
+<li><span>1</span><div><b>Kunden først</b><p>Positionering på drift og økonomi – teknik bagefter.</p></div></li>
+<li><span>2</span><div><b>Én backlog, fire kriterier</b><p>Kundeværdi, forretning, omkostning og kompleksitet – synligt for alle.</p></div></li>
+<li><span>3</span><div><b>Tal hele vejen</b><p>Business case før udvikling, målte tal efter lancering.</p></div></li>
+<li><span>4</span><div><b>Byg én gang, brug overalt</b><p>Fælles moduler på tværs af porteføljen.</p></div></li></ol>
+<div class="links"><small>Se det hele online</small><a href="../" target="_blank" rel="noopener">Min side til Anker Andersen →</a><a href="../panopticash/" target="_blank" rel="noopener">Mit bud: PanoptiCash →</a><a href="../oversigt/" target="_blank" rel="noopener">Oversigt til samtalen →</a><p style="font-size:13px;color:#55606A;margin-top:6px">schou29@gmail.com · +45 24 25 25 27</p></div></div>
+<div class="thanks">Tak. Spørgsmål?</div>
+<aside class="notes" hidden>Det her er mit eget bud udefra, bygget på offentlige oplysninger. Jeg glæder mig til at høre, hvor det rammer – og hvor I ser det anderledes.</aside></section>
+
+</div></div>
+<div id="notes" aria-live="polite"><b>Noter</b><span></span></div>
+<div id="bar">
+  <button id="prev" aria-label="Forrige skærm">←</button><button id="next" aria-label="Næste skærm">→</button>
+  <span class="case" id="caseL"></span><span id="count"></span>
+  <div class="prog"><div id="progB"></div></div>
+  <button id="gridB" title="Alle skærme (G)">Alle</button><button id="notesB" title="Noter (N)">Noter</button><button id="fsB" title="Fuld skærm (F)">Fuld skærm</button>
+  <a href="../oversigt/">Oversigt</a>
+</div>
+<script>
+(function(){
+  var sl=[].slice.call(document.querySelectorAll('.ps')), st=document.getElementById('stage'), cur=0, N=sl.length;
+  function fit(){ if(document.body.classList.contains('grid')) return; var k=Math.min(innerWidth/1280,(innerHeight-44)/720); st.style.transform='translate(-50%,-50%) scale('+k+')'; }
+  function show(i){
+    cur=Math.max(0,Math.min(N-1,i));
+    sl.forEach(function(s,k){s.classList.toggle('on',k===cur);});
+    document.getElementById('count').textContent=(cur+1)+' / '+N;
+    document.getElementById('caseL').textContent=sl[cur].dataset.title;
+    document.getElementById('progB').style.width=((cur+1)/N*100)+'%';
+    var n=sl[cur].querySelector('.notes'); document.querySelector('#notes span').textContent=n?n.textContent:'';
+    var f=sl[cur].querySelector('.foot span:last-child'); if(f) f.textContent=(cur+1)+' / '+N;
+    if(location.hash!=='#'+(cur+1)) history.replaceState(null,'','#'+(cur+1));
+  }
+  function grid(on){
+    document.body.classList.toggle('grid',on);
+    if(on){ sl.forEach(function(s){ if(!s.parentNode.classList.contains('gwrap')){var w=document.createElement('div');w.className='gwrap';s.parentNode.insertBefore(w,s);w.appendChild(s);} }); st.style.transform='none'; }
+    else { sl.forEach(function(s){var w=s.parentNode; if(w.classList.contains('gwrap')){w.parentNode.insertBefore(s,w);w.remove();} }); fit(); }
+  }
+  sl.forEach(function(s,k){ s.setAttribute('aria-label','Skærm '+(k+1)+' af '+N+': '+s.dataset.title); s.addEventListener('click',function(ev){ if(document.body.classList.contains('grid')){ev.preventDefault();grid(false);show(k);} }); });
+  document.getElementById('prev').onclick=function(){show(cur-1);};
+  document.getElementById('next').onclick=function(){show(cur+1);};
+  document.getElementById('gridB').onclick=function(){grid(!document.body.classList.contains('grid'));};
+  document.getElementById('notesB').onclick=function(){document.getElementById('notes').classList.toggle('on');};
+  document.getElementById('fsB').onclick=function(){ if(document.fullscreenElement) document.exitFullscreen(); else document.documentElement.requestFullscreen&&document.documentElement.requestFullscreen(); };
+  addEventListener('keydown',function(ev){
+    if(ev.target.closest&&ev.target.closest('input,textarea,button')&&(ev.key===' '||ev.key==='Enter')) return;
+    if(ev.target.closest&&ev.target.closest('input')) return;
+    var k=ev.key;
+    if(k==='ArrowRight'||k==='PageDown'||k===' '){ev.preventDefault();show(cur+1);}
+    else if(k==='ArrowLeft'||k==='PageUp'){ev.preventDefault();show(cur-1);}
+    else if(k==='Home'){show(0);} else if(k==='End'){show(N-1);}
+    else if(k==='n'||k==='N'){document.getElementById('notes').classList.toggle('on');}
+    else if(k==='g'||k==='G'){grid(!document.body.classList.contains('grid'));}
+    else if(k==='f'||k==='F'){document.getElementById('fsB').click();}
+    else if(k==='Escape'&&document.body.classList.contains('grid')){grid(false);}
+  });
+  addEventListener('resize',fit);
+  addEventListener('hashchange',function(){var h=parseInt(location.hash.slice(1),10); if(!isNaN(h)&&h-1!==cur) show(h-1);});
+  var h=parseInt(location.hash.slice(1),10); fit(); show(isNaN(h)?0:h-1);
+})();
+(function(){
+  var nf=function(n,d){d=d==null?1:d;return n.toLocaleString('da-DK',{minimumFractionDigits:d,maximumFractionDigits:d});};
+  var items=[
+    {t:'Driftsalarmer i AAnalytics',v:4,b:3,c:1,k:2},
+    {t:'Ny indføring til endnu større batches',v:4,b:4,c:4,k:4},
+    {t:'Fast konfiguration til nye pantmarkeder',v:3,b:5,c:2,k:2},
+    {t:'Fjernopdatering af software',v:3,b:3,c:2,k:3},
+    {t:'Aflæsning af nye emballageformater',v:5,b:4,c:3,k:5}];
+  var crit=[['v','Kundeværdi'],['b','Forretning'],['c','Omkostning'],['k','Kompleksitet']];
+  var bl=document.getElementById('backlog');
+  function score(i){return (i.v+i.b)/(i.c+i.k);}
+  function render(){
+    var s=items.slice().sort(function(a,b){return score(b)-score(a);});
+    bl.innerHTML='<div class="bl-row bl-head"><span>#</span><span>Backlog-punkt (eksempel)</span>'+crit.map(function(c){return '<span style="text-align:center">'+c[1]+'</span>';}).join('')+'<span style="text-align:right">Score</span></div>'+
+      s.map(function(it,n){return '<div class="bl-row'+(n===0?' top':'')+'"><span class="bn">'+(n+1)+'</span><span>'+it.t+'</span>'+
+        crit.map(function(c){var i=items.indexOf(it);return '<span class="bc"><button type="button" data-i="'+i+'" data-f="'+c[0]+'" data-d="-1" aria-label="Sænk '+c[1]+'">−</button><b>'+it[c[0]]+'</b><button type="button" data-i="'+i+'" data-f="'+c[0]+'" data-d="1" aria-label="Hæv '+c[1]+'">+</button></span>';}).join('')+
+        '<span class="bs">'+nf(score(it),2)+'</span></div>';}).join('');
+  }
+  bl.addEventListener('click',function(e){var b=e.target.closest('button');if(!b)return;var it=items[+b.dataset.i];it[b.dataset.f]=Math.min(5,Math.max(1,it[b.dataset.f]+(+b.dataset.d)));render();});
+  render();
+  var g=function(id){return document.getElementById(id);};
+  function calc(){
+    var dev=+g('dev').value,u=+g('units').value,svc=+g('svc').value,sv=+g('save').value;
+    g('o-dev').textContent=nf(dev);g('o-units').textContent=u;g('o-svc').textContent=svc.toLocaleString('da-DK');g('o-save').textContent=sv.toLocaleString('da-DK');
+    var yearly=u*(svc+sv)/1e6; var pb=yearly>0?dev/yearly:Infinity;
+    g('pb').textContent=(pb>20?'over 20':nf(pb))+' år';
+    g('pb2').textContent='Gevinst ca. '+nf(yearly,2)+' mio. kr. om året. Egne tal – ikke Anker Andersens data.';
+  }
+  ['dev','units','svc','save'].forEach(function(id){g(id).addEventListener('input',calc);});calc();
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="da">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Oversigt til samtalen · Thomas Hansen × Anker Andersen</title>
+<meta name="robots" content="noindex, nofollow">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@500;600;700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--paper:#FFFFFF;--paper-2:#E6EEF1;--ink:#141414;--ink-2:#55606A;--line:#CFD8DC;--accent:#306980;--soft:#E1ECF0;--deep:#1F4555;--head:'Manrope',Arial,sans-serif;--body:'Inter',Arial,sans-serif}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:var(--body);color:var(--ink);background:var(--paper);-webkit-font-smoothing:antialiased;line-height:1.5}
+a{color:inherit}
+h1,h2,h3{font-family:var(--head);font-weight:800;line-height:1.1;letter-spacing:-.01em}
+.wrap{max-width:1120px;margin:0 auto;padding:0 24px}
+nav{position:sticky;top:0;background:rgba(255,255,255,.94);backdrop-filter:blur(6px);border-bottom:1px solid var(--line);z-index:5}
+nav .wrap{display:flex;justify-content:space-between;align-items:center;height:60px;gap:16px}
+nav b{font-family:var(--head)}
+nav ul{list-style:none;display:flex;gap:18px;font-size:14px;font-weight:600}
+nav ul a{text-decoration:none;color:var(--ink-2)}
+nav ul a:hover{color:var(--accent)}
+.hero{background:var(--deep);color:#fff;padding:64px 0 56px}
+.kick{font-family:var(--head);font-weight:700;font-size:13px;letter-spacing:.14em;text-transform:uppercase;color:#9fc6d6;margin-bottom:10px}
+.hero h1{font-size:clamp(36px,6vw,64px);margin-bottom:16px}
+.hero p{font-size:19px;color:#dbe9ef;max-width:680px}
+.btns{display:flex;gap:12px;flex-wrap:wrap;margin-top:26px}
+.btn{display:inline-flex;align-items:center;gap:8px;font-family:var(--head);font-weight:700;font-size:15px;text-decoration:none;padding:12px 20px;border-radius:8px;background:#fff;color:var(--deep)}
+.btn.ghost{background:transparent;color:#fff;border:1.5px solid rgba(255,255,255,.6)}
+.btn:hover{opacity:.9}
+.meta{margin-top:22px;font-size:14px;color:#9fb5bf}
+section{padding:56px 0}
+section h2{font-size:clamp(28px,4vw,40px);margin-bottom:8px}
+.lead{color:var(--ink-2);font-size:17px;max-width:760px;margin-bottom:26px}
+.sk{font-family:var(--head);font-weight:700;font-size:13px;letter-spacing:.14em;text-transform:uppercase;color:var(--accent);margin-bottom:8px}
+.tag{display:inline-block;font-size:12px;font-style:italic;color:var(--ink-2);border:1px solid var(--line);background:var(--soft);padding:1px 9px;border-radius:10px;font-weight:400;vertical-align:middle}
+/* program */
+.prog{list-style:none;display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:12px}
+.prog a{display:grid;grid-template-columns:40px 1fr;gap:12px;align-items:start;text-decoration:none;background:var(--paper-2);border-radius:10px;padding:14px 16px;height:100%;transition:background .15s}
+.prog a:hover{background:var(--soft)}
+.prog span{width:36px;height:36px;border-radius:50%;background:var(--accent);color:#fff;display:grid;place-items:center;font-family:var(--head);font-weight:800;font-size:14px}
+.prog b{display:block;font-family:var(--head);font-size:16px}
+.prog small{color:var(--ink-2);font-size:13.5px}
+.prog li.start a{background:var(--deep);color:#fff}.prog li.start small{color:#c4d7df}.prog li.start span{background:#9fc6d6;color:var(--deep)}
+/* infografik */
+.ig{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.ig-p{border:1.5px solid var(--line);border-radius:12px;padding:18px 20px;background:#fff}
+.ig-p.hot{border-color:var(--accent);box-shadow:0 0 0 3px var(--soft)}
+.ig-p.data{background:var(--deep);color:#fff;border-color:var(--deep)}
+.ig-p small{font-size:11px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--accent)}
+.ig-p.data small{color:#9fc6d6}
+.ig-p h3{font-size:26px;margin:2px 0 8px}
+.ig-n{display:flex;align-items:baseline;gap:8px;flex-wrap:wrap;border-bottom:1px solid var(--line);padding-bottom:8px;margin-bottom:10px}
+.ig-p.data .ig-n{border-color:rgba(255,255,255,.2)}
+.ig-n b{font-family:var(--head);font-weight:800;font-size:36px;color:var(--accent);line-height:1}
+.ig-p.data .ig-n b{color:#fff}
+.ig-n span{font-size:13px;color:var(--ink-2)}
+.ig-p.data .ig-n span{color:#c4d7df}
+.ig-p ul{list-style:none;display:grid;gap:6px;font-size:14.5px;line-height:1.4}
+.ig-p li{padding-left:16px;position:relative}
+.ig-p li::before{content:"";position:absolute;left:0;top:7px;width:7px;height:7px;border-radius:50%;background:var(--accent)}
+.ig-p.data li::before{background:#9fc6d6}
+.ig-bars{margin-top:20px;display:grid;gap:8px}
+.ig-bars>small,.ig-flow>small{font-size:11px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--ink-2)}
+.ig-bars div{display:grid;grid-template-columns:120px 1fr 90px;gap:12px;align-items:center;font-size:14px}
+.ig-bars span{font-family:var(--head);font-weight:700}
+.ig-bars i{position:relative;height:16px;background:var(--paper-2);border-radius:8px;overflow:hidden;display:block}
+.ig-bars em{position:absolute;top:0;bottom:0;left:0;background:var(--accent);opacity:.55;border-radius:8px}
+.ig-bars em.h{background:var(--deep);opacity:1}
+.ig-bars b{font-family:var(--head);font-weight:800;color:var(--accent)}
+.ig-flow{margin-top:20px}
+.ig-flow div{display:flex;align-items:center;gap:10px;margin-top:8px;flex-wrap:wrap}
+.ig-flow span{border-radius:8px;padding:9px 14px;font-family:var(--head);font-weight:700;font-size:14px}
+.ig-flow .m{background:var(--soft);color:var(--accent);border:1.5px solid var(--accent)}
+.ig-flow .d{background:var(--deep);color:#fff}
+.ig-flow .k{background:var(--paper-2)}
+.ig-flow em{font-style:normal;color:var(--accent);font-weight:700;font-size:13px}
+.ig-more{margin-top:16px;font-size:14px;color:var(--ink-2)}
+.ig-more b{color:var(--ink)}
+.src{margin-top:12px;font-size:12.5px;color:#8b979e}
+/* links */
+.cards{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.card{display:block;text-decoration:none;border:1.5px solid var(--line);border-radius:12px;padding:22px;transition:border-color .15s}
+.card:hover{border-color:var(--accent)}
+.card small{font-size:11px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--accent)}
+.card h3{font-size:21px;margin:6px 0 8px}
+.card p{font-size:14.5px;color:var(--ink-2)}
+.card b{display:inline-block;margin-top:12px;font-family:var(--head);color:var(--accent)}
+.card.dk{background:var(--deep);border-color:var(--deep);color:#fff}.card.dk p{color:#c4d7df}.card.dk small,.card.dk b{color:#9fc6d6}
+footer{border-top:1px solid var(--line);padding:26px 0 40px;font-size:13px;color:var(--ink-2)}
+footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
+@media (max-width:860px){.ig,.cards{grid-template-columns:1fr}nav ul{display:none}}
+@media (max-width:520px){.ig-bars div{grid-template-columns:90px 1fr 70px;font-size:12.5px}}
+</style>
+<script defer src="/analytics.js"></script>
+</head>
+<body>
+<nav><div class="wrap"><b>Thomas Hansen × Anker Andersen</b>
+<ul><li><a href="#program">Programmet</a></li><li><a href="#produkter">Produkterne</a></li><li><a href="#sider">Siderne</a></li><li><a href="../">Min side</a></li></ul></div></nav>
+
+<header class="hero"><div class="wrap">
+<div class="kick">Teknisk Product Manager · 1. samtale</div>
+<h1>Otte opgaver. Én case.</h1>
+<p>De otte opgaver fra jobopslaget, i samme rækkefølge, vist på ét initiativ: driftsalarmer i AAnalytics til PanoptiCash. Mit eget bud udefra, bygget på offentlige oplysninger.</p>
+<div class="btns"><a class="btn" href="../praesentation/">Start præsentationen →</a><a class="btn ghost" href="../panopticash/">Mit bud: PanoptiCash</a><a class="btn ghost" href="../">Min side til jer</a></div>
+<div class="meta">6. januar 2027 · kl. 12.45–13.45 · Thomas Schou Hansen</div>
+</div></header>
+
+<section id="program"><div class="wrap">
+<div class="sk">Programmet</div><h2>Fra produkterne til de første 90 dage.</h2>
+<p class="lead">Klik på et punkt for at gå direkte til skærmen i præsentationen. I præsentationen bladrer piletasterne, N viser noter, G viser alle skærme, og F giver fuld skærm.</p>
+<ol class="prog">
+<li class="start"><a href="../praesentation/#1"><span>▶</span><div><b>Start</b><small>Otte opgaver. Én case.</small></div></a></li>
+<li><a href="../praesentation/#4"><span>i</span><div><b>Produkterne</b><small>HLZ, PanoptiCash og AAnalytics</small></div></a></li>
+<li><a href="../praesentation/#5"><span>→</span><div><b>Den røde tråd</b><small>Driftsalarmer i AAnalytics</small></div></a></li>
+<li><a href="../praesentation/#6"><span>1</span><div><b>Strategi &amp; roadmap</b><small>Fra maskine til pantdrift</small></div></a></li>
+<li><a href="../praesentation/#7"><span>2</span><div><b>Indsigt → prioritering</b><small>Kundens stemme bliver til en prioritering</small></div></a></li>
+<li><a href="../praesentation/#8"><span>3</span><div><b>Backlog</b><small>Prioriteret på jeres fire kriterier</small></div></a></li>
+<li><a href="../praesentation/#9"><span>4</span><div><b>Krav &amp; accept</b><small>Fra kundeønske til testbart krav</small></div></a></li>
+<li><a href="../praesentation/#10"><span>5</span><div><b>Business case</b><small>Beregner til tilbagebetalingstid</small></div></a></li>
+<li><a href="../praesentation/#11"><span>6</span><div><b>Produktøkonomi</b><small>Tallene gennem livscyklussen</small></div></a></li>
+<li><a href="../praesentation/#12"><span>7</span><div><b>Standardisering</b><small>Byg det én gang – brug det overalt</small></div></a></li>
+<li><a href="../praesentation/#13"><span>8</span><div><b>På tværs</b><small>Hvem ejer hvad – fra idé til drift</small></div></a></li>
+<li><a href="../praesentation/#14"><span>AI</span><div><b>AI &amp; AAnalytics</b><small>På tværs af alle otte</small></div></a></li>
+<li><a href="../praesentation/#15"><span>90</span><div><b>De første 90 dage</b><small>Lyt, saml, sæt retning</small></div></a></li>
+</ol>
+</div></section>
+
+<section id="produkter" style="background:var(--paper-2)"><div class="wrap">
+<div class="sk">Anker Andersen A/S · Tørring · siden 1945 · ejet af RVM Systems AB siden 2020</div>
+<h2>Porteføljen: to maskinfamilier – én dataplatform.</h2>
+<p class="lead">Sådan læser jeg jeres produkter ud fra anker-andersen.dk.</p>
+<div class="ig">
+ <div class="ig-p"><small>Maskine · tælle- og sorteringsanlæg</small><h3>HLZ®</h3>
+  <div class="ig-n"><b>100–300</b><span>emballager/min.</span></div>
+  <ul><li>≥ 99,5 % registreringsnøjagtighed</li><li>4 basismoduler: bulk feeder, inliner, scanner, sortering</li><li>Op til 32 sorteringsstationer</li><li>CE-mærket og UL-, CSA- eller SAA-godkendt</li></ul></div>
+ <div class="ig-p hot"><small>Maskine · containerløsning</small><h3>PanoptiCash®</h3>
+  <div class="ig-n"><b>650–670</b><span>emballager/min.</span></div>
+  <ul><li>Panoptic® vision – 360° aflæsning af stregkoder</li><li>Standard 40-fods container, semi-mobil</li><li>Op til 200.000 flade dåser internt lager</li><li>Batch på ca. 10–15 sek. · PET, alu og glas</li></ul></div>
+ <div class="ig-p data"><small>Software · dataplatform</small><h3>AAnalytics</h3>
+  <div class="ig-n"><b>Data</b><span>fra maskine til forretning</span></div>
+  <ul><li>Indsamler, validerer og fordeler transaktionsdata</li><li>API og webhooks til ERP og økonomi</li><li>Logning og sporbarhed</li><li>NIS2 og IEC 62443</li></ul></div>
+</div>
+<div class="ig-bars"><small>Kapacitet, emballager i minuttet</small>
+ <div><span>HLZ®</span><i><em style="width:42.9%"></em></i><b>op til 300</b></div>
+ <div><span>PanoptiCash®</span><i><em class="h" style="width:95.7%"></em></i><b>op til 670</b></div>
+</div>
+<div class="ig-flow"><small>Sådan hænger de sammen</small><div>
+<span class="m">HLZ®-anlæg</span><span class="m">PanoptiCash®</span><em>→ transaktionsdata →</em><span class="d">AAnalytics</span><em>→ API og webhooks →</em><span class="k">Kundens ERP og økonomi</span><em>+</em><span class="k">Service: fjerndiagnose og softwareopdateringer</span></div></div>
+<div class="ig-more"><b>Også i porteføljen:</b> Count only · Tælle og sortering efter materiale · Scannerbaseret genkendelse · Bottle depots og redemption centers · MRF og tællecentre · Tilbehør. <b>Service:</b> After Sales Care, reservedele, fjerndiagnose, softwareopdateringer, After Sales Academy.</div>
+<p class="src">Kilde: anker-andersen.dk (produkter, PanoptiCash, AAnalytics, HLZ og virksomheden), læst 22. december 2026.</p>
+</div></section>
+
+<section id="sider"><div class="wrap">
+<div class="sk">Siderne</div><h2>Alt, jeg har lavet til jer.</h2>
+<div class="cards" style="margin-top:20px">
+<a class="card dk" href="../praesentation/"><small>Til samtalen</small><h3>Præsentationen</h3><p>16 skærme: produkterne, den røde tråd, de otte cases, AI og de første 90 dage. Med interaktiv backlog og beregner.</p><b>Start →</b></a>
+<a class="card" href="../panopticash/"><small>Mit bud</small><h3>Sådan ville jeg arbejde med PanoptiCash</h3><p>De otte opgaver fra opslaget anvendt på PanoptiCash, med modeller og beregner.</p><b>Åbn →</b></a>
+<a class="card" href="../"><small>Online CV</small><h3>Min side til Anker Andersen</h3><p>Erfaring, projekter og anbefalinger – bygget ud fra jeres opslag.</p><b>Åbn →</b></a>
+</div>
+</div></section>
+
+<footer><div class="wrap"><span>© 2026 Thomas Hansen · Lavet på eget initiativ – ikke udarbejdet for eller af Anker Andersen</span><span>schou29@gmail.com · +45 24 25 25 27</span></div></footer>
+</body>
+</html>

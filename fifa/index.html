@@ -1,0 +1,330 @@
+<!DOCTYPE html>
+<html lang="da">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#0b5a3a">
+<title>FIFA-turnering – alle mod alle</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700;800&family=Barlow:wght@400;500;600;700&display=swap" rel="stylesheet">
+<script>
+/* Et delelink har stillingen efter #s=. Den flyttes ud af adressen, før tracking indlæses, så navnene ikke følger med. */
+(function(){var m=location.hash.match(/^#s=(.+)$/);if(m){window.SHARED=m[1];try{sessionStorage.setItem('fifa-delt',m[1])}catch(e){}history.replaceState(null,'','#delt')}
+else if(location.hash==='#delt'){try{window.SHARED=sessionStorage.getItem('fifa-delt')}catch(e){}}})();
+</script>
+<style>
+:root{--grass:#0b5a3a;--grass2:#0e6643;--night:#06291b;--card:#fff;--ink:#0c2118;--mute:#52665c;--line:#d8e2dc;--soft:#eef4f0;--yellow:#ffd21f;--red:#d42a2a;--num:'Barlow Condensed','Arial Narrow',Arial,sans-serif}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;min-height:100vh;color:var(--ink);font:17px/1.45 Barlow,system-ui,sans-serif;background:repeating-linear-gradient(90deg,var(--grass) 0 140px,var(--grass2) 140px 280px)}
+h1,h2,h3{font-family:var(--num);font-weight:800;line-height:1;margin:0}
+button,input{font:inherit;color:inherit}
+button{cursor:pointer}
+:focus-visible{outline:3px solid var(--yellow);outline-offset:2px;box-shadow:0 0 0 6px var(--night)}
+[hidden]{display:none!important}
+.wrap{max-width:1180px;margin:0 auto;padding:24px 18px 56px}
+.top{display:flex;justify-content:space-between;align-items:flex-end;gap:16px 24px;flex-wrap:wrap;color:#fff;margin-bottom:20px}
+.top h1{font-size:clamp(40px,8vw,68px)}
+.top p{margin:6px 0 0;font-size:18px}
+.acts{display:flex;gap:8px;flex-wrap:wrap}
+.btn{min-height:46px;padding:9px 18px;border-radius:8px;border:2px solid transparent;background:var(--yellow);color:var(--night);font-weight:700}
+.btn:hover{background:#ffdf5c}
+.btn.line{background:transparent;color:#fff;border-color:rgba(255,255,255,.65)}
+.btn.line:hover{background:rgba(255,255,255,.14)}
+.btn.soft{background:var(--soft);color:var(--ink)}
+.btn.soft:hover{background:var(--line)}
+.btn.red{background:var(--red);color:#fff}
+.btn:disabled{opacity:.45;cursor:not-allowed}
+.card{background:var(--card);border-radius:12px;padding:20px}
+.card h2{font-size:30px}
+/* opsætning */
+.setup{max-width:640px}
+.add{display:flex;gap:8px;margin:16px 0 6px}
+.add input{flex:1;min-height:50px;padding:8px 14px;border:2px solid var(--mute);border-radius:8px;background:#fff;font-size:18px}
+.err{color:var(--red);font-weight:600;min-height:1.45em;margin:0 0 6px}
+.plist{list-style:none;margin:0;padding:0}
+.plist li{display:flex;align-items:center;gap:12px;padding:6px 0;border-top:1px solid var(--line);font-weight:600;font-size:19px}
+.plist li span:nth-child(2){flex:1;overflow-wrap:anywhere}
+.no{font-family:var(--num);font-weight:800;font-size:22px;width:28px;color:var(--mute)}
+.x{width:44px;height:44px;border:0;border-radius:8px;background:none;font-size:22px;color:var(--mute)}
+.x:hover{background:var(--soft);color:var(--red)}
+fieldset{border:0;padding:0;margin:18px 0}
+legend{font-weight:700;margin-bottom:8px;padding:0}
+.seg{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.seg label{display:block;border:2px solid var(--line);border-radius:8px;padding:10px 14px;cursor:pointer;font-weight:600}
+.seg label:has(:checked){border-color:var(--grass);background:var(--soft)}
+.seg input{accent-color:var(--grass);margin-right:6px}
+.info{color:var(--mute);margin:0 0 14px}
+/* spil */
+.play{display:grid;gap:16px;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);grid-template-areas:"now table" "sched table";grid-template-rows:auto 1fr;align-items:start}
+#now{grid-area:now}#tablebox{grid-area:table;position:sticky;top:16px}#sched{grid-area:sched}
+@media(max-width:940px){.play{grid-template-columns:minmax(0,1fr);grid-template-areas:"now" "table" "sched";grid-template-rows:none}#tablebox{position:static}}
+.head{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:10px}
+.live{display:inline-flex;align-items:center;gap:7px;background:var(--red);color:#fff;font-weight:700;font-size:14px;padding:3px 10px;border-radius:5px}
+.live::before{content:"";width:8px;height:8px;border-radius:50%;background:#fff;animation:b 1.4s infinite}
+@keyframes b{50%{opacity:.25}}
+.prog{color:var(--mute);font-weight:600;font-size:15px}
+.big{background:var(--night);color:#fff;border-radius:12px;padding:18px;margin-top:10px}
+.big:first-of-type{margin-top:0}
+.duel{display:grid;grid-template-columns:1fr 1fr;gap:12px;text-align:center}
+.duel .nm{font-weight:700;font-size:20px;overflow-wrap:anywhere;min-height:1.45em}
+.duel .goal{font-family:var(--num);font-weight:800;font-size:84px;line-height:1;font-variant-numeric:tabular-nums}
+.pm{display:flex;justify-content:center;gap:8px;margin-top:6px}
+.pm button{width:58px;height:52px;border-radius:8px;border:0;font-size:26px;font-weight:700;background:#fff;color:var(--night)}
+.pm button:first-child{background:transparent;color:#fff;border:2px solid rgba(255,255,255,.5)}
+.pm button:disabled{opacity:.35;cursor:not-allowed}
+.big .foot{display:flex;justify-content:center;gap:8px;margin-top:16px;flex-wrap:wrap}
+.next{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
+.next b{font-size:20px;overflow-wrap:anywhere}
+.scroll{overflow-x:auto}
+table{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums}
+th{white-space:nowrap;font-size:14px;color:var(--mute);font-weight:600;padding:6px 5px;text-align:center}
+td{padding:10px 5px;text-align:center;border-top:1px solid var(--line)}
+th:nth-child(2),td:nth-child(2){text-align:left;width:99%}
+td:nth-child(2){font-weight:700;font-size:18px;overflow-wrap:anywhere;min-width:84px}
+td:first-child{font-family:var(--num);font-weight:800;font-size:22px;color:var(--mute)}
+td.pt{font-family:var(--num);font-weight:800;font-size:27px;line-height:1}
+tr.lead td{background:#fff6cc}tr.lead td:first-child{color:var(--ink)}
+.dot{display:inline-block;width:9px;height:9px;border-radius:50%;background:var(--red);margin-left:7px}
+@media(max-width:480px){.hid{display:none}.card{padding:16px 14px}}
+.rules{font-size:14.5px;color:var(--mute);margin:12px 0 0}
+.rnd{margin-top:16px}
+.rnd h3{font-size:19px;color:var(--mute);margin-bottom:4px}
+.m{display:grid;grid-template-columns:1fr auto 1fr auto;gap:10px;align-items:center;padding:7px 0;border-top:1px solid var(--line)}
+.m .a{text-align:right}.m .a,.m .c{font-weight:600;overflow-wrap:anywhere}
+.m .s{font-family:var(--num);font-weight:800;font-size:23px;min-width:62px;text-align:center;font-variant-numeric:tabular-nums;border-radius:6px;background:var(--soft);padding:3px 6px}
+.m .s.on{background:var(--red);color:#fff}
+.m .s.wait{color:var(--mute);font-size:18px;background:none}
+.m button{min-height:44px;min-width:66px;padding:4px 10px;border-radius:8px;border:2px solid var(--line);background:#fff;font-weight:600}
+.m button:hover{border-color:var(--grass)}
+.win{font-weight:700}
+.bye{color:var(--mute);font-size:15px;margin:4px 0 0}
+.champ{background:var(--yellow);border-radius:12px;padding:22px;text-align:center}
+.champ h2{font-size:clamp(36px,7vw,56px);overflow-wrap:anywhere}
+.champ p{margin:0 0 6px;font-weight:700}
+details.card summary{font-weight:700;cursor:pointer;min-height:32px}
+.manage{margin-top:16px}
+.msg{width:max-content;position:fixed;left:50%;bottom:20px;transform:translateX(-50%);background:var(--night);color:#fff;padding:12px 20px;border-radius:8px;border:2px solid var(--yellow);font-weight:600;max-width:92vw;z-index:9}
+dialog{border:0;border-radius:12px;padding:24px;max-width:420px;width:calc(100% - 32px);color:var(--ink)}
+dialog::backdrop{background:rgba(6,41,27,.75)}
+dialog p{margin:10px 0 18px}
+dialog div{display:flex;gap:8px;justify-content:flex-end;flex-wrap:wrap}
+/* storskærm */
+.tv .wrap{max-width:1500px}.tv .play{grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr)}
+.tv #tablebox td{padding-block:14px}.tv td:nth-child(2){font-size:26px}.tv td{font-size:21px}.tv td.pt{font-size:40px}.tv td:first-child{font-size:30px}.tv .duel .goal{font-size:120px}
+@media(max-width:940px){.tv .play{grid-template-columns:minmax(0,1fr)}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important}}
+</style>
+<script defer src="/analytics.js"></script>
+</head>
+<body>
+<div class="wrap">
+  <header class="top"><div><h1>FIFA-turnering</h1><p id="sub"></p></div><div class="acts" id="acts"></div></header>
+  <main id="app"></main>
+</div>
+<dialog id="dlg" aria-labelledby="dlgT"><h2 id="dlgT"></h2><p id="dlgP"></p><div><button class="btn soft" id="dlgN">Fortryd</button><button class="btn red" id="dlgY"></button></div></dialog>
+<div class="msg" id="msg" role="status" hidden></div>
+<script>
+(function(){
+'use strict';
+var KEY='fifa-turnering-v1', MAX=16;
+var $=function(s){return document.querySelector(s)}, app=$('#app');
+var esc=function(s){return String(s).replace(/[&<>"']/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]})};
+var fresh=function(){return{on:false,legs:1,seq:1,p:[],m:[]}};
+var int=function(v,d){v=parseInt(v,10);return isFinite(v)?v:d};
+
+/* p: {id,n}   m: {r:runde, h, a, hs, as, st:0 venter, 1 i gang, 2 slut} */
+function clean(o){
+  var s=fresh();
+  if(!o||!Array.isArray(o.p)||!Array.isArray(o.m)) return null;
+  s.legs=o.legs===2?2:1; s.on=!!o.on;
+  o.p.slice(0,MAX).forEach(function(x){s.p.push({id:int(x.id,0),n:String(x.n).slice(0,24)})});
+  var ids=s.p.map(function(x){return x.id});
+  o.m.slice(0,400).forEach(function(x){
+    var h=int(x.h,-1),a=int(x.a,-1); if(ids.indexOf(h)<0||ids.indexOf(a)<0||h===a) return;
+    s.m.push({r:int(x.r,1),h:h,a:a,hs:Math.max(0,int(x.hs,0)),as:Math.max(0,int(x.as,0)),st:Math.min(2,Math.max(0,int(x.st,0)))});
+  });
+  s.seq=Math.max.apply(null,[int(o.seq,1),0].concat(ids.map(function(i){return i+1})));
+  return s;
+}
+function load(){try{return clean(JSON.parse(localStorage.getItem(KEY)))||fresh()}catch(e){return fresh()}}
+function save(){try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){toast('Kunne ikke gemme på denne enhed. Hold siden åben.')}}
+function pack(s){
+  var j=JSON.stringify([s.legs,s.p.map(function(x){return[x.id,x.n]}),s.m.map(function(x){return[x.r,x.h,x.a,x.hs,x.as,x.st]}),Date.now()]);
+  var b='';new TextEncoder().encode(j).forEach(function(c){b+=String.fromCharCode(c)});
+  return btoa(b).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,'');
+}
+function unpack(t){try{
+  var b=atob(t.replace(/-/g,'+').replace(/_/g,'/')),j=JSON.parse(new TextDecoder().decode(Uint8Array.from(b,function(c){return c.charCodeAt(0)})));
+  var s=clean({on:true,legs:j[0],p:j[1].map(function(x){return{id:x[0],n:x[1]}}),m:j[2].map(function(x){return{r:x[0],h:x[1],a:x[2],hs:x[3],as:x[4],st:x[5]}})});
+  if(s) s.t=int(j[3],0); return s;
+}catch(e){return null}}
+
+var shared=window.SHARED?unpack(window.SHARED):null, badLink=!!window.SHARED&&!shared;
+var tv=location.hash==='#storskaerm', ro=tv||!!shared;
+var S=shared||load();
+if(tv) document.body.classList.add('tv');
+
+/* Alle mod alle (cirkelmetoden): hver spiller møder alle andre én gang pr. omgang */
+function schedule(ids,legs){
+  var a=ids.slice(),out=[]; if(a.length%2) a.push(null);
+  var n=a.length,R=n-1;
+  for(var r=0;r<R;r++){
+    for(var i=0;i<n/2;i++){
+      var x=a[i],y=a[n-1-i]; if(x===null||y===null) continue;
+      if(i===0?r%2:i%2){var t=x;x=y;y=t}
+      out.push({r:r+1,h:x,a:y,hs:0,as:0,st:0});
+    }
+    a.splice(1,0,a.pop());
+  }
+  if(legs===2) out=out.concat(out.map(function(m){return{r:m.r+R,h:m.a,a:m.h,hs:0,as:0,st:0}}));
+  return out;
+}
+function shuffle(a){a=a.slice();for(var i=a.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1)),t=a[i];a[i]=a[j];a[j]=t}return a}
+
+function standings(s){
+  function tally(ids){
+    var T={};ids.forEach(function(i){T[i]={id:i,k:0,v:0,u:0,t:0,f:0,i:0,p:0,live:false}});
+    s.m.forEach(function(m){
+      if(!m.st||!T[m.h]||!T[m.a]) return; var h=T[m.h],a=T[m.a];
+      h.k++;a.k++;h.f+=m.hs;h.i+=m.as;a.f+=m.as;a.i+=m.hs;
+      if(m.st===1) h.live=a.live=true;
+      if(m.hs>m.as){h.v++;a.t++;h.p+=3}else if(m.hs<m.as){a.v++;h.t++;a.p+=3}else{h.u++;a.u++;h.p++;a.p++}
+    });
+    return T;
+  }
+  var ids=s.p.map(function(x){return x.id}),T=tally(ids);
+  var rows=ids.map(function(i){var r=T[i];r.n=name(i,s);r.d=r.f-r.i;r.x=0;return r});
+  var same=function(a,b){return a.p===b.p&&a.d===b.d&&a.f===b.f};
+  /* Står flere helt lige, afgør point i deres indbyrdes kampe */
+  rows.forEach(function(r){var g=rows.filter(function(q){return same(r,q)});if(g.length>1)r.x=tally(g.map(function(q){return q.id}))[r.id].p});
+  rows.sort(function(a,b){return b.p-a.p||b.d-a.d||b.f-a.f||b.x-a.x||a.n.localeCompare(b.n,'da')});
+  rows.forEach(function(r,i){var q=rows[i-1];r.pos=q&&same(q,r)&&q.x===r.x?q.pos:i+1});
+  return rows;
+}
+function name(id,s){var x=(s||S).p.find(function(p){return p.id===id});return x?x.n:'?'}
+
+var tt;function toast(t){var m=$('#msg');m.textContent=t;m.hidden=false;clearTimeout(tt);tt=setTimeout(function(){m.hidden=true},3500)}
+function ask(t,p,y,fn){var d=$('#dlg');$('#dlgT').textContent=t;$('#dlgP').textContent=p;$('#dlgY').textContent=y;$('#dlgY').onclick=function(){d.close();fn()};$('#dlgN').onclick=function(){d.close()};d.showModal();$('#dlgN').focus()}
+function b(act,label,cls,extra){return '<button type="button" data-act="'+act+'" class="'+(cls||'')+'" '+(extra||'')+'>'+label+'</button>'}
+
+/* ---------- visning ---------- */
+function setupView(){
+  var n=S.p.length,k=n*(n-1)/2*S.legs;
+  $('#sub').textContent='Tilføj spillerne, og start alle mod alle.'; $('#acts').innerHTML='';
+  app.innerHTML='<section class="card setup"><h2>Spillere</h2>'+addForm()+
+    '<ol class="plist">'+S.p.map(function(p,i){return '<li><span class="no">'+(i+1)+'</span><span>'+esc(p.n)+'</span>'+b('del','×','x','data-id="'+p.id+'" aria-label="Fjern '+esc(p.n)+'"')+'</li>'}).join('')+'</ol>'+
+    '<fieldset><legend>Hvor mange gange mødes I?</legend><div class="seg">'+
+    [[1,'Én gang'],[2,'To gange']].map(function(o){return '<label><input type="radio" name="legs" value="'+o[0]+'"'+(S.legs===o[0]?' checked':'')+'>'+o[1]+'</label>'}).join('')+'</div></fieldset>'+
+    '<p class="info">'+(n<2?'Tilføj mindst to spillere for at starte.':n+' spillere giver '+k+(k===1?' kamp':' kampe')+'. Rækkefølgen trækkes tilfældigt.')+'</p>'+
+    b('start','Start turneringen','btn',n<2?'disabled':'')+'</section>';
+}
+function addForm(){return '<form class="add" id="addF"><input id="nm" maxlength="24" autocomplete="off" placeholder="Navn" aria-label="Spillerens navn" aria-describedby="err"><button class="btn soft">Tilføj</button></form><p class="err" id="err" role="alert"></p>'}
+
+function bigMatch(m,i){
+  function side(id,g,k){return '<div><div class="nm">'+esc(name(id))+'</div><div class="goal">'+g+'</div>'+(ro?'':'<div class="pm">'+b('g','−','','data-i="'+i+'" data-k="'+k+'" data-d="-1" aria-label="Fjern et mål fra '+esc(name(id))+'"'+(g?'':' disabled'))+b('g','+','','data-i="'+i+'" data-k="'+k+'" data-d="1" aria-label="Mål til '+esc(name(id))+'"')+'</div>')+'</div>'}
+  return '<div class="big"><div class="duel">'+side(m.h,m.hs,'hs')+side(m.a,m.as,'as')+'</div>'+(ro?'':'<div class="foot">'+b('end','Slutfløjt','btn','data-i="'+i+'"')+b('undo','Annullér kampen','btn line','data-i="'+i+'"')+'</div>')+'</div>';
+}
+function playView(){
+  var rows=standings(S),done=S.m.filter(function(m){return m.st===2}).length,live=S.m.filter(function(m){return m.st===1}).length,all=S.m.length>0&&done===S.m.length;
+  $('#sub').textContent=shared?'Stillingen, som den så ud '+new Date(shared.t).toLocaleString('da-DK',{day:'numeric',month:'long',hour:'2-digit',minute:'2-digit'})+'.':S.p.length+' spillere, alle mod alle'+(S.legs===2?', to gange':'')+'.';
+  $('#acts').innerHTML=shared?b('own','Lav din egen turnering','btn line'):tv?'':b('tv','Åbn storskærm','btn line')+b('share','Del stillingen','btn');
+  var now='';
+  if(all){
+    var w=rows.filter(function(r){return r.pos===1});
+    now='<div class="champ"><p>'+(w.length>1?'Delt førsteplads':'Vinder af turneringen')+'</p><h2>'+w.map(function(r){return esc(r.n)}).join(' og ')+'</h2></div>';
+  }else{
+    S.m.forEach(function(m,i){if(m.st===1)now+=bigMatch(m,i)});
+    var busy={};S.m.forEach(function(m){if(m.st===1)busy[m.h]=busy[m.a]=1});
+    var ni=S.m.findIndex(function(m){return !m.st&&!busy[m.h]&&!busy[m.a]});
+    if(ni>=0){var x=S.m[ni];now+='<div class="card next"'+(live?' style="margin-top:10px"':'')+'><div><span class="prog">Næste kamp</span><br><b>'+esc(name(x.h))+' – '+esc(name(x.a))+'</b></div>'+(ro?'':b('go','Start kampen','btn','data-i="'+ni+'"'))+'</div>'}
+  }
+  var table='<div class="head"><h2>'+(all?'Slutstilling':'Stilling')+'</h2>'+(live?'<span class="live">Live</span>':'<span class="prog">'+done+' af '+S.m.length+' kampe spillet</span>')+'</div>'+
+    '<div class="scroll"><table><thead><tr><th><span aria-label="Placering">#</span></th><th>Spiller</th><th><abbr title="Kampe">K</abbr></th><th class="hid"><abbr title="Vundet">V</abbr></th><th class="hid"><abbr title="Uafgjort">U</abbr></th><th class="hid"><abbr title="Tabt">T</abbr></th><th>Mål</th><th><abbr title="Målforskel">+/−</abbr></th><th>Point</th></tr></thead><tbody>'+
+    rows.map(function(r){return '<tr'+(r.pos===1&&r.k?' class="lead"':'')+'><td>'+r.pos+'</td><td>'+esc(r.n)+(r.live?'<span class="dot" role="img" aria-label="Spiller nu"></span>':'')+'</td><td>'+r.k+'</td><td class="hid">'+r.v+'</td><td class="hid">'+r.u+'</td><td class="hid">'+r.t+'</td><td style="white-space:nowrap">'+r.f+'–'+r.i+'</td><td>'+(r.d>0?'+':r.d<0?'−':'')+Math.abs(r.d)+'</td><td class="pt">'+r.p+'</td></tr>'}).join('')+
+    '</tbody></table></div><p class="rules">Sejr giver 3 point, uafgjort 1. Ved pointlighed tæller målforskel, scorede mål og til sidst indbyrdes kampe.'+(live?' Kampe i gang er regnet med.':'')+'</p>';
+  var rounds={};S.m.forEach(function(m,i){(rounds[m.r]=rounds[m.r]||[]).push(i)});
+  var sched='<h2>Kampe</h2>'+Object.keys(rounds).map(Number).sort(function(a,c){return a-c}).map(function(r){
+    var inR={};
+    var h=rounds[r].map(function(i){var m=S.m[i];inR[m.h]=inR[m.a]=1;
+      return '<div class="m"><span class="a'+(m.st===2&&m.hs>m.as?' win':'')+'">'+esc(name(m.h))+'</span><span class="s '+['wait','on',''][m.st]+'">'+(m.st?m.hs+'–'+m.as:'mod')+'</span><span class="c'+(m.st===2&&m.as>m.hs?' win':'')+'">'+esc(name(m.a))+'</span>'+
+        (ro?'<span></span>':m.st===0?b('go','Start','','data-i="'+i+'" aria-label="Start '+esc(name(m.h))+' mod '+esc(name(m.a))+'"'):m.st===2?b('fix','Ret','','data-i="'+i+'" aria-label="Ret '+esc(name(m.h))+' mod '+esc(name(m.a))+'"'):'<span class="prog">I gang</span>')+'</div>'}).join('');
+    var off=S.p.filter(function(p){return !inR[p.id]});
+    return '<div class="rnd"><h3>Runde '+r+'</h3>'+h+(off.length===1&&S.p.length>2?'<p class="bye">'+esc(off[0].n)+' sidder over.</p>':'')+'</div>'}).join('');
+  var open=$('#man')&&$('#man').open;
+  app.innerHTML='<div class="play"><section id="now" aria-label="Aktuel kamp">'+now+'</section><section id="tablebox" class="card">'+table+'</section>'+
+    (tv?'':'<div id="sched"><section class="card">'+sched+'</section>'+(ro?'':'<details class="card manage" id="man"'+(open?' open':'')+'><summary>Spillere og ny turnering</summary>'+
+      '<p class="info" style="margin-top:12px">En ny spiller får kampe mod alle, og resultaterne bliver stående. Fjerner du en spiller, slettes spillerens kampe.</p>'+addForm()+
+      '<ol class="plist">'+S.p.map(function(p,i){return '<li><span class="no">'+(i+1)+'</span><span>'+esc(p.n)+'</span>'+b('del','×','x','data-id="'+p.id+'" aria-label="Fjern '+esc(p.n)+'"')+'</li>'}).join('')+'</ol><br>'+b('reset','Ny turnering','btn soft')+'</details>')+'</div>')+'</div>';
+}
+function render(){
+  var f=document.activeElement,k=f&&f.dataset&&f.dataset.act?['act','i','k','d','id'].filter(function(x){return f.dataset[x]!=null}).map(function(x){return '[data-'+x+'="'+f.dataset[x]+'"]'}).join(''):'';
+  if(badLink){$('#sub').textContent='';app.innerHTML='<section class="card setup"><h2>Linket virker ikke</h2><p>Det er måske ikke kopieret helt med. Bed om at få det sendt igen.</p>'+b('own','Lav din egen turnering','btn')+'</section>';return}
+  if(tv&&!S.on){$('#sub').textContent='Venter på, at turneringen starter i det andet vindue.';app.innerHTML='';return}
+  S.on?playView():setupView();
+  if(k){var e=app.querySelector(k);if(e)e.focus({preventScroll:true})}
+}
+function commit(){save();render()}
+
+/* ---------- handlinger ---------- */
+app.addEventListener('submit',function(e){
+  e.preventDefault();if(ro)return;
+  var v=$('#nm').value.trim().replace(/\s+/g,' '),er=$('#err');
+  if(!v){er.textContent='Skriv et navn først.';$('#nm').focus();return}
+  if(S.p.some(function(p){return p.n.toLowerCase()===v.toLowerCase()})){er.textContent=v+' er allerede med.';$('#nm').focus();return}
+  if(S.p.length>=MAX){er.textContent='Der er plads til højst '+MAX+' spillere.';return}
+  var id=S.seq++;
+  if(S.on){
+    var r=S.m.reduce(function(a,m){return Math.max(a,m.r)},0);
+    for(var l=0;l<S.legs;l++) S.p.forEach(function(p,i){var home=(i+l)%2;S.m.push({r:++r,h:home?id:p.id,a:home?p.id:id,hs:0,as:0,st:0})});
+    toast(v+' er med og har fået '+S.p.length*S.legs+' kampe.');
+  }
+  S.p.push({id:id,n:v});commit();$('#nm').focus();
+});
+app.addEventListener('change',function(e){if(e.target.name==='legs'&&!ro){S.legs=+e.target.value;commit();var r=app.querySelector('[name=legs]:checked');if(r)r.focus()}});
+function onAct(e){
+  var t=e.target.closest('[data-act]');if(!t)return;var a=t.dataset.act,m=S.m[+t.dataset.i];
+  if(a==='own'){location.href=location.pathname;return}
+  if(ro)return;
+  if(a==='start'){S.m=schedule(shuffle(S.p.map(function(p){return p.id})),S.legs);S.on=true;commit();scrollTo(0,0)}
+  else if(a==='del'){
+    var id=+t.dataset.id,rm=function(){S.p=S.p.filter(function(p){return p.id!==id});S.m=S.m.filter(function(x){return x.h!==id&&x.a!==id});
+      var rs=S.m.map(function(x){return x.r}).filter(function(x,i,l){return l.indexOf(x)===i}).sort(function(x,y){return x-y});S.m.forEach(function(x){x.r=rs.indexOf(x.r)+1});commit()};
+    if(!S.on) rm();
+    else if(S.p.length<=2) toast('Der skal være mindst to spillere. Start en ny turnering i stedet.');
+    else ask('Fjern '+name(id)+'?','Alle kampe med '+name(id)+' slettes, også dem der er spillet. Det kan ikke fortrydes.','Fjern spilleren',rm);
+  }
+  else if(a==='go'){
+    if(S.m.some(function(x){return x.st===1&&[x.h,x.a].some(function(i){return i===m.h||i===m.a})})){toast('En af spillerne er i gang med en anden kamp.');return}
+    m.st=1;m.hs=m.as=0;commit();$('#now').scrollIntoView({block:'nearest'});
+  }
+  else if(a==='fix'){
+    if(S.m.some(function(x){return x.st===1&&[x.h,x.a].some(function(i){return i===m.h||i===m.a})})){toast('En af spillerne er i gang med en anden kamp.');return}
+    m.st=1;commit();$('#now').scrollIntoView({block:'nearest'});
+  }
+  else if(a==='g'){m[t.dataset.k]=Math.min(99,Math.max(0,m[t.dataset.k]+ +t.dataset.d));commit()}
+  else if(a==='end'){m.st=2;commit()}
+  else if(a==='undo'){
+    var un=function(){m.st=0;m.hs=m.as=0;commit()};
+    m.hs||m.as?ask('Annullér kampen?','Stillingen '+m.hs+'–'+m.as+' slettes, og kampen skal spilles igen.','Annullér kampen',un):un();
+  }
+  else if(a==='reset') ask('Start en ny turnering?','Alle kampe og resultater slettes. Spillerne bliver stående.','Slet resultaterne',function(){S.on=false;S.m=[];commit();scrollTo(0,0)});
+  else if(a==='tv'){if(!window.open(location.pathname+'#storskaerm','fifa-tv')) toast('Browseren blokerede vinduet. Tillad pop op-vinduer, og prøv igen.')}
+  else if(a==='share'){
+    var url=location.origin+location.pathname+'#s='+pack(S);
+    var copy=function(){(navigator.clipboard?navigator.clipboard.writeText(url):Promise.reject()).then(function(){toast('Linket er kopieret. Det viser stillingen lige nu.')},function(){prompt('Kopiér linket:',url)})};
+    if(navigator.share&&matchMedia('(pointer:coarse)').matches) navigator.share({title:'FIFA-turnering: stillingen',url:url}).catch(function(e){if(e.name!=='AbortError')copy()});
+    else copy();
+  }
+}
+app.addEventListener('click',onAct);$('#acts').addEventListener('click',onAct);
+/* Andre vinduer på samme enhed (fx storskærmen) følger med med det samme */
+addEventListener('storage',function(e){if(!shared&&(e.key===KEY||e.key===null)){S=load();render()}});
+addEventListener('hashchange',function(){location.reload()});
+render();
+window.__t={schedule:schedule,standings:standings,pack:pack,unpack:unpack};
+})();
+</script>
+</body>
+</html>

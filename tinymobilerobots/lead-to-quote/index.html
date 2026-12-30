@@ -1,0 +1,283 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>My take: from first click to signed quote – Thomas Schou Hansen</title>
+<meta name="description" content="How I would run CRM and revenue operations at TinyMobileRobots. An initiative of my own.">
+<meta name="robots" content="noindex, nofollow">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{--deep:#083500;--mid:#1A5600;--grass:#206A00;--lime:#8DDD5A;--bg:#E8EAE7;--sage:#D2D7D1;--white:#fff;--ink:#083500;--text:#33452E;--line:#C3CABF}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;scroll-padding-top:80px}
+body{background:var(--bg);color:var(--text);font:17px/1.6 Inter,system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+.wrap{max-width:1160px;margin:0 auto;padding:0 28px}
+h1,h2,h3{font-family:'Space Grotesk',Inter,sans-serif;font-weight:400;letter-spacing:-.03em;line-height:1.1;color:var(--ink);text-wrap:balance}
+h3{font-size:22px;font-weight:500;letter-spacing:-.015em;line-height:1.25}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--grass);outline-offset:3px}
+.skip{position:absolute;left:-999px}.skip:focus{left:12px;top:12px;background:#fff;padding:10px;z-index:50}
+nav{position:sticky;top:0;z-index:20;background:var(--bg);border-bottom:1px solid var(--line)}
+nav .wrap{display:flex;align-items:center;justify-content:space-between;gap:20px;height:68px}
+.me{font-family:'Space Grotesk';font-weight:500;font-size:18px;text-decoration:none;color:var(--ink);white-space:nowrap}
+nav ul{display:flex;gap:26px;list-style:none;font-size:15px}
+nav ul a{text-decoration:none}nav ul a:hover{text-decoration:underline;text-underline-offset:5px}
+.btn{display:inline-block;font-family:'Space Grotesk';font-size:16px;font-weight:500;text-decoration:none;color:var(--deep);background:var(--lime);border-radius:99px;padding:9px 20px;white-space:nowrap}
+.btn:hover{background:#A2E876}
+@media(max-width:860px){nav ul{display:none}}
+.hero{background:linear-gradient(135deg,var(--deep),var(--mid) 60%,var(--grass));border-radius:20px;margin:16px;color:#fff;overflow:hidden}
+.hero .wrap{padding-top:72px;padding-bottom:56px}
+.hero h1{color:#fff;font-size:clamp(40px,6.6vw,80px);max-width:900px}
+.hero .lead{font-size:19px;max-width:680px;margin:24px 0 0;color:#E4EEDD}
+.hero .own{margin-top:16px;font-size:15px;color:#C5DAB8;max-width:680px}
+.pitch{margin-top:44px;width:100%;height:auto;display:block}
+.pitch .mark{fill:none;stroke:#fff;stroke-width:4;stroke-opacity:.92}
+.pitch .faint{fill:none;stroke:#fff;stroke-width:3;stroke-opacity:.28}
+.pitch text{font-family:'Space Grotesk';fill:#fff;font-size:22px;font-weight:500}
+.pitch .run{stroke-dasharray:1100;animation:run 3.2s ease-out both}
+.bot{animation:go 3.2s ease-out both}
+@keyframes run{from{stroke-dashoffset:1100}to{stroke-dashoffset:0}}
+@keyframes go{from{transform:translateX(-1020px)}to{transform:none}}
+@media(prefers-reduced-motion:reduce){.run,.bot{animation:none!important}html{scroll-behavior:auto}}
+.stages{display:none;list-style:none;margin-top:28px;border-left:3px solid #fff;padding-left:18px}
+.stages li{padding:5px 0;font-family:'Space Grotesk';font-size:18px}
+@media(max-width:700px){.pitch{display:none}.stages{display:block}.hero .wrap{padding-top:48px;padding-bottom:40px}}
+section{padding:80px 0}
+section+section{border-top:1px solid var(--line)}
+.head{display:grid;grid-template-columns:72px 1fr;gap:0 20px;margin-bottom:34px;max-width:900px}
+.num{font-family:'Space Grotesk';font-size:34px;color:var(--grass);line-height:1.2}
+.head h2{font-size:clamp(30px,4.2vw,46px)}
+.head p{grid-column:2;margin-top:14px;font-size:18px;max-width:700px}
+@media(max-width:700px){section{padding:56px 0}.head{grid-template-columns:1fr}.head p{grid-column:1}.wrap{padding:0 20px}.hero{margin:8px}}
+.card{background:var(--white);border-radius:16px;padding:26px}
+.card p{margin-top:8px;font-size:16px}
+.g3{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}.g2{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+@media(max-width:900px){.g3,.g2{grid-template-columns:1fr}}
+.done{margin-top:18px;background:var(--sage);border-radius:16px;padding:20px 26px;font-size:16px}
+.done b{color:var(--ink)}
+.model{display:grid;grid-template-columns:repeat(5,1fr);gap:28px}
+.obj{background:var(--white);border-radius:16px;padding:20px;position:relative}
+.obj:not(:last-child)::after{content:"";position:absolute;left:100%;top:36px;width:28px;border-top:4px solid var(--grass)}
+.obj.hl{background:var(--deep);color:#DDEAD5}.obj.hl h3{color:#fff}
+.obj p{font-size:15px;margin-top:8px;line-height:1.5}
+@media(max-width:980px){.model{grid-template-columns:1fr;gap:18px}.obj:not(:last-child)::after{left:36px;top:100%;width:0;height:18px;border-top:0;border-left:4px solid var(--grass)}}
+.tbl{overflow-x:auto;background:var(--white);border-radius:16px}
+table{border-collapse:collapse;width:100%;min-width:640px;font-size:16px}
+th,td{text-align:left;padding:15px 22px;vertical-align:top;border-bottom:1px solid var(--bg)}
+thead th{background:var(--sage);color:var(--ink);font-weight:600}
+tbody th{color:var(--ink);font-weight:600}
+tr:last-child>*{border-bottom:0}
+.tool{display:grid;grid-template-columns:1fr 1.1fr;border-radius:20px;overflow:hidden;background:var(--white)}
+.tool form{padding:32px}
+.tool .out{background:linear-gradient(135deg,var(--deep),var(--mid));color:#E4EEDD;padding:32px}
+@media(max-width:900px){.tool{grid-template-columns:1fr}.tool form,.tool .out{padding:24px}}
+label{display:block;font-size:15px;font-weight:600;color:var(--ink);margin-bottom:18px}
+select{display:block;width:100%;margin-top:7px;font:400 16px Inter,sans-serif;color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:8px;padding:12px}
+label.ck{display:flex;gap:12px;align-items:flex-start;font-weight:500;margin-bottom:0}
+.ck input{width:20px;height:20px;accent-color:var(--grass);flex:none;margin-top:2px}
+input[type=range]{display:block;width:100%;margin-top:10px;accent-color:var(--grass);height:26px}
+label output{float:right;font-variant-numeric:tabular-nums}
+.big{font-family:'Space Grotesk';font-size:clamp(34px,4.6vw,52px);color:#fff;line-height:1.1;letter-spacing:-.03em}
+.out dl{margin-top:22px}.out dt{font-size:14px;color:#B9D3A9;margin-top:14px}.out dd{font-size:17px;color:#fff}
+.meter{height:10px;border-radius:9px;background:rgba(255,255,255,.18);margin-top:16px;overflow:hidden}
+.meter i{display:block;height:100%;background:var(--lime);transition:width .25s}
+.note{font-size:15px;margin-top:14px;max-width:760px}
+.flow{list-style:none;display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
+.flow li{background:var(--white);border-radius:16px;padding:22px}
+.flow b{display:block;font-family:'Space Grotesk';font-weight:500;font-size:20px;color:var(--ink);margin-bottom:6px}
+.flow li{font-size:16px}
+@media(max-width:900px){.flow{grid-template-columns:1fr 1fr}}@media(max-width:560px){.flow{grid-template-columns:1fr}}
+.doc{background:var(--white);border-radius:16px;padding:30px;max-width:780px}
+.doc dl{display:grid;grid-template-columns:170px 1fr;margin-top:16px;font-size:16px}
+.doc dt,.doc dd{padding:11px 0;border-top:1px solid var(--sage)}.doc dt{font-weight:600;color:var(--ink)}
+@media(max-width:600px){.doc dl{grid-template-columns:1fr}.doc dd{border:0;padding-top:0}.doc dt{padding-bottom:2px}.doc{padding:22px}}
+@media(max-width:700px){table{min-width:0}thead{display:none}tr{display:block;padding:16px 20px;border-bottom:1px solid var(--sage)}tr:last-child{border:0}th,td{display:block;padding:0;border:0}tbody th{font-size:18px}td{margin-top:8px}td::before{content:attr(data-l);display:block;font-size:14px;font-weight:600;color:var(--ink)}}
+footer{background:linear-gradient(135deg,var(--deep),var(--grass));color:#E4EEDD;border-radius:20px;margin:16px;padding:64px 0}
+footer h2{color:#fff;font-size:clamp(32px,5vw,56px);max-width:760px}
+footer p{margin-top:18px;max-width:640px}
+footer .row{display:flex;flex-wrap:wrap;gap:22px;align-items:center;margin-top:28px}
+footer small{display:block;margin-top:40px;font-size:14px;color:#C5DAB8;max-width:720px}
+</style>
+<script defer src="/analytics.js"></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<nav aria-label="Page"><div class="wrap">
+<a class="me" href="/en/">Thomas Schou Hansen</a>
+<ul><li><a href="#model">Data model</a></li><li><a href="#router">Lead router</a></li><li><a href="#ai">AI</a></li><li><a href="#plan">90 days</a></li></ul>
+<a class="btn" href="mailto:schou29@gmail.com">Contact me</a>
+</div></nav>
+
+<header class="hero"><div class="wrap">
+<h1>From first click to signed quote</h1>
+<p class="lead">Your robots draw perfect lines on the pitch. This is how I would draw the line through HubSpot, so every lead moves from the first click to a signed quote without a gap.</p>
+<p class="own">I made this on my own initiative from your job posting and your public website. I have not seen your HubSpot setup, so the models, rules and example numbers are my own assumptions.</p>
+<svg class="pitch" viewBox="0 0 1100 250" role="img" aria-label="A football pitch where a robot draws one line through five stages: first click, qualified, demo, quote and signed">
+<rect class="faint" x="10" y="10" width="1080" height="230"/><path class="faint" d="M550 10V240M10 65H130V185H10M1090 65H970V185H1090"/><circle class="faint" cx="550" cy="125" r="58"/>
+<path class="mark run" d="M20 125H1040"/>
+<g fill="#8DDD5A"><circle cx="70" cy="125" r="11"/><circle cx="300" cy="125" r="11"/><circle cx="550" cy="125" r="11"/><circle cx="790" cy="125" r="11"/></g>
+<g text-anchor="middle"><text x="75" y="95">First click</text><text x="300" y="95">Qualified</text><text x="550" y="95">Demo</text><text x="790" y="95">Quote</text><text x="1020" y="85">Signed</text></g>
+<g class="bot"><rect x="1000" y="105" width="50" height="40" rx="10" fill="#fff"/><circle cx="1012" cy="148" r="9" fill="#052E02"/><circle cx="1040" cy="148" r="9" fill="#052E02"/><circle cx="1025" cy="122" r="6" fill="#8DDD5A"/></g>
+</svg>
+<ol class="stages"><li>First click</li><li>Qualified</li><li>Demo</li><li>Quote</li><li>Signed</li></ol>
+</div></header>
+
+<main id="main">
+<section id="model"><div class="wrap">
+<div class="head"><span class="num">1</span><h2>One data model for every market</h2><p>Clubs, schools and municipalities buy differently, but they should look the same in the CRM. I would keep the core small and let each market add only what it really needs.</p></div>
+<div class="model">
+<div class="obj"><h3>Company</h3><p>Club, school, municipality or distributor. Market and number of pitches.</p></div>
+<div class="obj"><h3>Contact</h3><p>Role, language and consent. One person, one record.</p></div>
+<div class="obj"><h3>Deal</h3><p>Same stages in all markets, with clear rules for moving on.</p></div>
+<div class="obj"><h3>Quote</h3><p>Robot, templates and add-ons from one product list.</p></div>
+<div class="obj hl"><h3>Robot</h3><p>Model, delivery date and owner. The starting point for service and the next sale.</p></div>
+</div>
+<div class="done"><b>Where I have done it before:</b> At Design Eyewear Group I brought master data from four systems into one setup that all markets could use.</div>
+</div></section>
+
+<section><div class="wrap">
+<div class="head"><span class="num">2</span><h2>Daily support with clear priorities</h2><p>Requests come through your ticket system. A simple, visible rule makes it easier to help quickly, and easier to say no.</p></div>
+<div class="tbl"><table><thead><tr><th>Priority</th><th>What it covers</th><th>Example</th><th>My target</th></tr></thead><tbody>
+<tr><th>Stops a sale</th><td data-l="What it covers">A lead, quote or customer is stuck</td><td data-l="Example">A form no longer creates contacts</td><td data-l="My target">Same day</td></tr>
+<tr><th>Slows the team</th><td data-l="What it covers">Work is possible, but takes longer</td><td data-l="Example">A salesperson lacks the right view</td><td data-l="My target">Within the week</td></tr>
+<tr><th>Improves the platform</th><td data-l="What it covers">A new idea or wish</td><td data-l="Example">A new field or report</td><td data-l="My target">Monthly review with Sales and Marketing</td></tr>
+</tbody></table></div>
+<div class="done"><b>Where I have done it before:</b> At Plast-Line I am the link between production, purchasing, warehouse, sales and IT. I have worked in both Azure DevOps and Jira.</div>
+</div></section>
+
+<section id="router"><div class="wrap">
+<div class="head"><span class="num">3</span><h2>The right lead to the right person</h2><p>Your contact page says that you prioritise inquiries from your primary focus markets. The routing should do that automatically. Try it with a lead.</p></div>
+<div class="tool">
+<form id="lead" onsubmit="return false">
+<label>Where is the lead?<select id="m"><option value="US">United States</option><option value="DK">Denmark</option><option value="DE">Germany</option><option value="UK">United Kingdom</option><option value="NL">The Netherlands</option><option value="FR">France</option><option value="AU">Australia</option><option value="X">Another country</option></select></label>
+<label>Who is asking?<select id="t"><option value="club">Sports club</option><option value="school">School or university</option><option value="muni">Municipality</option></select></label>
+<label>What do they need to mark?<select id="s"><option value="one">One sport</option><option value="many">Several sports</option></select></label>
+<label>What did they do?<select id="a"><option value="demo">Asked for a demo</option><option value="price">Asked for a price</option><option value="guide">Downloaded a guide</option></select></label>
+<label class="ck"><input type="checkbox" id="c" checked><span>Has given consent to marketing</span></label>
+</form>
+<div class="out" aria-live="polite">
+<div class="big" id="r1"></div><div class="meter" aria-hidden="true"><i id="bar"></i></div>
+<dl><dt>Goes to</dt><dd id="r2"></dd><dt>Next step</dt><dd id="r3"></dd><dt>Robot to start the conversation with</dt><dd id="r4"></dd><dt>Marketing emails</dt><dd id="r5"></dd></dl>
+</div></div>
+<p class="note">The points and response times are my own examples. I would set the real ones with Sales, based on which leads have become customers. The robot suggestion uses your public comparison: PRO X includes all sports, SPORT includes one full sports template.</p>
+<div class="done"><b>Where I have done it before:</b> I was responsible for Travel-order, the iOS app that the sales team at Design Eyewear Group used to take orders at customer visits.</div>
+</div></section>
+
+<section><div class="wrap">
+<div class="head"><span class="num">4</span><h2>Marketing that knows when to stop</h2><p>A flow is only helpful if it ends at the right time. I would build three flows first, and let consent decide who can enter them.</p></div>
+<div class="g3">
+<div class="card"><h3>Guide downloaded</h3><p>Three short emails: a customer story, the robot comparison and an invitation to a demo.</p><p><b>Stops when</b> the lead books a demo or talks to Sales.</p></div>
+<div class="card"><h3>Quote sent</h3><p>The salesperson gets a reminder and a draft follow-up. The customer hears from a person.</p><p><b>Stops when</b> the customer replies.</p></div>
+<div class="card"><h3>Season on the way</h3><p>Pitches are marked in seasons, and seasons differ by market and sport. Timing follows the customer’s calendar.</p><p><b>Stops when</b> a deal is open.</p></div>
+</div>
+<div class="done"><b>Where I have done it before:</b> At OK I built the flows myself, including abandoned cart and one-click-buy. Conversion rose by 3%.</div>
+</div></section>
+
+<section><div class="wrap">
+<div class="head"><span class="num">5</span><h2>Integrations that say when they fail</h2><p>The worst integration error is the one nobody sees. Each connection gets one owner, one source of truth and one alarm.</p></div>
+<ul class="flow">
+<li><b>Website</b>Forms create or update a contact. Alarm if a normally busy form goes quiet.</li>
+<li><b>Lead ads</b>Leads arrive with campaign and consent. Alarm if a field is missing.</li>
+<li><b>HubSpot</b>Owns contacts, deals and quotes. Checks for duplicates before anything is created.</li>
+<li><b>ERP</b>Owns products, prices and invoices. A won deal becomes an order without retyping.</li>
+</ul>
+<div class="done"><b>Where I have done it before:</b> At Plast-Line I was responsible for data mapping, testing and validation when master data moved from ERP to Struct PIM.</div>
+</div></section>
+
+<section><div class="wrap">
+<div class="head"><span class="num">6</span><h2>Dashboards that lead to a decision</h2><p>Three audiences, three questions. If a number does not help answer one of them, it stays off the dashboard.</p></div>
+<div class="tbl"><table><thead><tr><th>Audience</th><th>The question</th><th>What they see</th></tr></thead><tbody>
+<tr><th>Management</th><td data-l="The question">Will we reach the target?</td><td data-l="What they see">Pipeline and forecast by market, win rate, time from lead to signed quote</td></tr>
+<tr><th>Sales leaders</th><td data-l="The question">Where do deals get stuck?</td><td data-l="What they see">Time in each stage, quotes without follow-up, response time to new leads</td></tr>
+<tr><th>Marketing</th><td data-l="The question">Which activities create customers?</td><td data-l="What they see">Leads, demos and won deals by source and campaign</td></tr>
+</tbody></table></div>
+<div class="done"><b>Where I have done it before:</b> My dashboards in Klipfolio and Power BI made digital sales visible to management and colleagues at OK.</div>
+</div></section>
+
+<section id="ai"><div class="wrap">
+<div class="head"><span class="num">7</span><h2>AI for the work around the sale</h2><p>I would start with three tasks that take time from customers. AI prepares, and a person decides.</p></div>
+<div class="g3" style="margin-bottom:14px">
+<div class="card"><h3>Before the meeting</h3><p>One page with the customer’s history, sports, open questions and last contact.</p></div>
+<div class="card"><h3>After the meeting</h3><p>Notes become a draft follow-up and suggested CRM updates, ready to approve.</p></div>
+<div class="card"><h3>Every morning</h3><p>A short list of quotes and leads that have waited too long, with the reason why.</p></div>
+</div>
+<div class="tool">
+<form onsubmit="return false">
+<label>Salespeople <output id="o1"></output><input type="range" id="p" min="5" max="60" value="20"></label>
+<label>Customer meetings per person per week <output id="o2"></output><input type="range" id="q" min="1" max="20" value="8"></label>
+<label>Minutes of preparation and notes today <output id="o3"></output><input type="range" id="b" min="10" max="90" step="5" value="40"></label>
+<label>Minutes with AI and a human check <output id="o4"></output><input type="range" id="n" min="5" max="60" step="5" value="15"></label>
+</form>
+<div class="out" aria-live="polite"><div class="big" id="h"></div><p style="margin-top:14px" id="h2"></p></div>
+</div>
+<p class="note">All four starting values are examples I have chosen. The year is counted as 44 working weeks.</p>
+<div class="done"><b>Where I have done it before:</b> With vibe coding in Claude and Codex I built a <a href="/mensclub/">digital customer club</a> for the menswear store MEN in Horsens, with a small CRM for the staff.</div>
+</div></section>
+
+<section><div class="wrap">
+<div class="head"><span class="num">8</span><h2>Mentors who can teach it themselves</h2><p>Your HubSpot Mentors are closest to the daily work. I would give them a ready-made start for new colleagues, and meet them regularly to hear what gets in the way.</p></div>
+<div class="g3">
+<div class="card"><h3>Day 1</h3><p>Find your customers, your tasks and your pipeline. Log one real activity.</p></div>
+<div class="card"><h3>Week 1</h3><p>Take a lead from first contact to a quote, together with a mentor.</p></div>
+<div class="card"><h3>Month 1</h3><p>Review your own pipeline with the mentor. Send one suggestion for improvement.</p></div>
+</div>
+<div class="done"><b>Where I have done it before:</b> I have trained salespeople in CRM, and I trained the users at Plast-Line when we moved to Struct PIM.</div>
+</div></section>
+
+<section><div class="wrap">
+<div class="head"><span class="num">9</span><h2>Documentation people will read</h2><p>One page per workflow, always in the same format. Here is the lead router from above.</p></div>
+<div class="doc"><h3>Workflow: route new lead</h3><dl>
+<dt>Purpose</dt><dd>Every new lead gets one owner and one next step.</dd>
+<dt>Starts when</dt><dd>A form is submitted or a lead ad comes in.</dd>
+<dt>Rules</dt><dd>Market, customer type, sports and action.</dd>
+<dt>Owner</dt><dd>CRM & Revenue Operations Manager</dd>
+<dt>If it fails</dt><dd>The lead goes to a shared queue, and the owner gets an alert.</dd>
+<dt>Last checked</dt><dd>Date and name. Reviewed every quarter.</dd></dl></div>
+<div class="done"><b>Where I have done it before:</b> I developed the guidelines and workflows for product, supplier and material data at Plast-Line.</div>
+</div></section>
+
+<section id="plan"><div class="wrap">
+<div class="head"><span class="num">→</span><h2>My first 90 days</h2><p>Listen first, fix what hurts, then build.</p></div>
+<div class="g3">
+<div class="card"><h3>Day 1–30: Listen</h3><p>Sit with Sales and Marketing in the markets. Map data, workflows and integrations with IT, the AI team and your partner agency.</p></div>
+<div class="card"><h3>Day 31–60: Fix</h3><p>Clean up the errors that cost the most time. Agree on lead routing, stages and priorities.</p></div>
+<div class="card"><h3>Day 61–90: Build</h3><p>Launch the first management dashboard and one AI assistant with a small sales team. Measure, adjust and plan the next step.</p></div>
+</div>
+</div></section>
+</main>
+
+<footer><div class="wrap">
+<h2>Shall we walk the line together?</h2>
+<p>I would like to hear what I got right, and what looks different from the inside.</p>
+<div class="row"><a class="btn" href="mailto:schou29@gmail.com">schou29@gmail.com</a><a href="tel:+4524252527">+45 24 25 25 27</a><a href="/en/">See my experience</a></div>
+<small>Made by Thomas Schou Hansen, December 2026. Not commissioned by or affiliated with TinyMobileRobots. Product facts come from tinymobilerobots.com.</small>
+</div></footer>
+<script>
+const $=i=>document.getElementById(i);
+const names={US:'United States',DK:'Denmark',DE:'Germany',UK:'United Kingdom',NL:'Netherlands',FR:'France',AU:'Australia'};
+function route(){
+ const m=$('m').value,a=$('a').value,s=$('s').value,t=$('t').value;
+ const pts=(m==='X'?10:35)+({demo:40,price:35,guide:10})[a]+(s==='many'?15:10)+(t==='club'?5:10);
+ const hot=pts>=75&&m!=='X',warm=pts>=50;
+ $('r1').textContent=(hot?'Call today':warm?'Contact within two days':'Nurture first')+' · '+pts+' points';
+ $('bar').style.width=pts+'%';
+ $('r2').textContent=m==='X'?'International queue: check for a local distributor first':'Sales team, '+names[m];
+ $('r3').textContent=a==='demo'?'Offer two times for a demo':a==='price'?'Ask about pitches and sports, then send a quote':$('c').checked?'Send the guide, then follow with a customer story':'Send the guide they asked for, and nothing more';
+ $('r4').textContent=s==='many'?'TinyLineMarker PRO X':'TinyLineMarker SPORT';
+ $('r5').textContent=$('c').checked?'Yes, until they book a demo or talk to Sales':'No. Only a reply to what they asked for';
+}
+function calc(){
+ const p=+$('p').value,q=+$('q').value,b=+$('b').value,n=+$('n').value,h=Math.round(p*q*(b-n)*44/60);
+ $('o1').textContent=p;$('o2').textContent=q;$('o3').textContent=b;$('o4').textContent=n;
+ $('h').textContent=h>0?h.toLocaleString('en-GB')+' hours a year':'No time saved';
+ $('h2').textContent=h>0?'That is '+(p?(h/p/44).toFixed(1):0)+' hours per salesperson per week for customers instead of admin.':'With these numbers, AI is not worth it for this task. Then we should pick another one.';
+}
+['m','t','s','a','c'].forEach(i=>$(i).addEventListener('change',route));
+['p','q','b','n'].forEach(i=>$(i).addEventListener('input',calc));
+route();calc();
+</script>
+</body>
+</html>

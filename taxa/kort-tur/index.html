@@ -50,15 +50,15 @@ h3{font-size:clamp(22px,1.9vw,26px);margin-bottom:12px;letter-spacing:-.04em}
 .extra summary{cursor:pointer;list-style:none;padding:20px;display:block;font-size:22px;font-weight:700;letter-spacing:-.04em}
 .extra summary:focus-visible{outline-offset:-5px}
 .extra summary::-webkit-details-marker{display:none}
-.veil{position:relative;display:grid;place-items:center;overflow:hidden;margin-top:14px;height:136px;border-radius:15px;background:linear-gradient(120deg,#e6f4ee,#b6dcd0)}
-.veil i{position:absolute;inset:12px 6%;filter:blur(5px);opacity:.62;background:linear-gradient(#173c36 0 0) 0 4px/37% 10px,linear-gradient(#69847b 0 0) 0 20px/56% 6px,linear-gradient(#173c36 0 0) 100% 10px/13% 11px;background-repeat:no-repeat;box-shadow:0 40px 0 transparent}
-.veil i:nth-child(2){transform:translateY(40px);left:6%;background-size:50% 10px,62% 6px,13% 11px}
-.veil i:nth-child(3){transform:translateY(80px)}
-.veil:after{content:'';position:absolute;inset:0;background:linear-gradient(175deg,#ffffff22,#eaf7f0b0 62%,#d1ebdfed)}
+.veil{position:relative;display:grid;justify-items:center;align-content:start;gap:8px;overflow:hidden;margin-top:14px;height:184px;padding:14px 16px;border-radius:15px;background:linear-gradient(120deg,#e6f4ee,#b6dcd0)}
+.veil i{display:flex;align-items:center;width:100%;height:25px;white-space:nowrap;letter-spacing:-.02em;font:600 16px/1.5 system-ui,sans-serif;mask-image:linear-gradient(90deg,black 62px,transparent 111px)}
+.veil:before{content:'';position:absolute;inset:14px 16px auto 88px;height:97px;filter:blur(4px);opacity:.48;background:linear-gradient(#173c36 0 0) 0 7px/52% 10px,linear-gradient(#173c36 0 0) 0 40px/40% 10px,linear-gradient(#173c36 0 0) 0 73px/62% 10px,repeating-linear-gradient(transparent 0 7px,#173c36 7px 17px,transparent 17px 33px) right top/17% 100%;background-repeat:no-repeat;mask-image:linear-gradient(90deg,transparent,#000 22px)}
+.veil:after{content:'';position:absolute;inset:0;background:linear-gradient(95deg,transparent 65px,#eaf7f06b 135px,#d1ebdf99)}
+.extra[open] .veil i{visibility:hidden}
 .reveal{position:relative;z-index:1;display:flex;align-items:center;gap:9px;padding:13px 22px;background:var(--ink);color:white;border-radius:40px;font-size:16px;letter-spacing:0;font-weight:600}
 .extra[open] .reveal{visibility:hidden}
 .extra:not([open]) p{display:none}
-.extra p{position:absolute;bottom:20px;left:20px;right:20px;height:136px;display:grid;place-items:center;text-align:center;padding:12px;background:#e2f2ebcf;border-radius:15px;pointer-events:none;font-size:20px;font-weight:700;letter-spacing:-.03em}
+.extra p{position:absolute;bottom:20px;left:20px;right:20px;height:184px;display:grid;place-items:center;text-align:center;padding:12px;background:#e2f2ebcf;border-radius:15px;pointer-events:none;font-size:20px;font-weight:700;letter-spacing:-.03em}
 .extra[open] summary:before{content:'×';float:right;font-size:24px;line-height:1.3}
 @media(min-width:741px){.extra summary{padding:24px}.extra p{bottom:24px;left:24px;right:24px}}
 footer{border-top:1px solid var(--line);padding:24px 0;gap:12px;font-size:13px;color:var(--muted)}
@@ -127,7 +127,7 @@ footer{display:block}footer p{margin-top:8px}}
 </svg></div></div>
 <section><div class="bar"><h2>Hvad har du brug for?</h2>
 <nav aria-label="Vælg ydelse"><button aria-pressed="true">Taxa</button><button aria-pressed="false">Massage</button></nav></div>
-<div id="menu" aria-live="polite"></div><details class="extra"><summary>Sexuelle ydelser<span class="veil"><i></i><i></i><i></i><span class="reveal"><svg width="17" height="19" viewBox="0 0 18 20" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="2" y="8" width="14" height="10" rx="3"/><path d="M5 8V6a4 4 0 0 1 8 0v2M9 12v2"/></svg>Vis ydelser</span></span></summary><p>Det kunne du godt tænke dig at vide 😉</p></details></section>
+<div id="menu" aria-live="polite"></div><details class="extra"><summary>Sexuelle ydelser<span class="veil"><i aria-hidden="true">En fræk overraskelse</i><i aria-hidden="true">To varme hænder</i><i aria-hidden="true">Den lange omvej</i><span class="reveal"><svg width="17" height="19" viewBox="0 0 18 20" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="2" y="8" width="14" height="10" rx="3"/><path d="M5 8V6a4 4 0 0 1 8 0v2M9 12v2"/></svg>Vis ydelser</span></span></summary><p>Det kunne du godt tænke dig at vide 😉</p></details></section>
 </main>
 <footer><b>Kør &amp; Ælt</b><p>Det hele er for sjov. Priserne er opdigtede, og du kan ikke bestille noget i virkeligheden.</p></footer>
 <dialog aria-labelledby="heading"><div class="check"></div><h2 id="heading">Din kvittering</h2><strong id="line"></strong><p id="joke"></p><small>Fiktiv bestilling · Du betaler 0 kr.</small><form method="dialog"><button>Luk kvitteringen</button></form></dialog>

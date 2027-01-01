@@ -143,7 +143,7 @@ footer{display:block}footer p{margin-top:8px}}
 </form>
 <div id="bookReceipt" hidden><p id="bookGuest"></p><p id="bookWhen"></p><p id="bookPunch"></p>
 <button type="button" id="bookClose">Luk bekræftelsen</button></div>
-<small><span id="bookNote">Kun bookingnummeret sendes til Thomas via FormSubmit. Navn og tid bliver her.</span></small>
+<small><span id="bookNote">Navn, dato og tid bliver på din enhed. Vi tæller gennemførte bookinger i Umami.</span></small>
 </dialog>
 <script>
 const bookDialog=document.querySelector('#booking');
@@ -154,7 +154,7 @@ const bookError=document.querySelector('#bookError');
 const localDay=d=>[d.getFullYear(),String(d.getMonth()+1).padStart(2,'0'),String(d.getDate()).padStart(2,'0')].join('-');
 function openBooking(label,punch){
  bookForm.reset();
- document.querySelector('#bookNote').textContent='Kun bookingnummeret sendes til Thomas via FormSubmit. Navn og tid bliver her.';
+ document.querySelector('#bookNote').textContent='Navn, dato og tid bliver på din enhed. Vi tæller gennemførte bookinger i Umami.';
  bookDate.min=localDay(new Date());
  bookError.textContent='';
  bookHeading.textContent='Book en tid';
@@ -172,22 +172,6 @@ bookDialog.addEventListener('close',()=>{
  document.querySelector('#bookWhen').textContent='';
 });
 bookForm.oninput=()=>bookError.textContent='';
-function notifyBooking(reference){
- const payload={
-  _subject:'Kør & Ælt – ny booking '+reference,
-  Besked:'En gæst har bekræftet en fiktiv booking på Kør & Ælt.',
-  Bookingnummer:reference,
-  _template:'table',
-  _captcha:'false'
- };
- fetch('https://formsubmit.co/ajax/schou29@gmail.com',{
-  method:'POST',headers:{'Content-Type':'application/json','Accept':'application/json'},
-  credentials:'omit',referrerPolicy:'origin',keepalive:true,body:JSON.stringify(payload)
- }).then(async response=>{
-  const result=await response.json();
-  if(!response.ok||String(result.success)!=='true')throw Error('Mail');
- }).catch(()=>console.warn('Bookingnotifikation kunne ikke bekræftes.'));
-}
 bookForm.onsubmit=e=>{
  e.preventDefault();
  if(bookForm.hidden)return;
@@ -201,7 +185,7 @@ bookForm.onsubmit=e=>{
  const guest=document.querySelector('#bookName').value.trim();
  const reference='KÆ-'+Math.floor(100000+Math.random()*900000);
  document.querySelector('#bookGuest').textContent='Tak, '+guest+'! Dit bookingnummer er '+reference+'.';
- notifyBooking(reference);
+
  document.querySelector('#bookNote').textContent='Det var for sjov. Ingen tid er reserveret, og du betaler 0 kr.';
  document.dispatchEvent(new Event('taxa:confirmed'));
  bookForm.hidden=true;

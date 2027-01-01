@@ -1,0 +1,174 @@
+<!doctype html>
+<html lang="da">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="icon" href="/taxa/ikon.svg" type="image/svg+xml">
+<title>Kør & Ælt · Taxa og massage for alle</title>
+<meta name="description" content="En fiktiv taxacentral med massage, skæve priser og plads til alle.">
+<meta name="robots" content="noindex">
+<style>
+*{box-sizing:border-box}
+:root{--ink:#112f2c;--paper:#fff9ea;--gold:#ffbf26;--mint:#bce5d8}
+body{margin:0;color:var(--ink);background:var(--paper);font:17px/1.45 Arial,sans-serif}
+header,section,footer,.hero{width:min(1120px,90%);margin:auto}
+header,footer,.row,.hero,nav{display:flex;align-items:center;justify-content:space-between}
+header{padding:18px 0}
+.logo,h1,h2,h3{margin:0;line-height:1;letter-spacing:-.055em;font-weight:1000}
+.logo{width:min(49%,218px);height:auto}
+.check{background:repeating-conic-gradient(var(--ink) 0 25%,transparent 0 50%) 0 0/20px 20px;height:20px}
+
+small,.tag{font:bold 13px/1.4 'Courier New',monospace;text-transform:uppercase;letter-spacing:.07em}
+.banner{background:var(--mint);border-block:2px solid}
+.hero{padding:38px 0;gap:12px}
+.copy{width:50%}
+h1{font-size:clamp(52px,6.45vw,88px);line-height:.96;margin:16px 0 20px}
+h1 em{font-family:Georgia,serif;letter-spacing:-.065em;font-weight:bold}
+p{margin:0}
+.copy p{max-width:415px;font-size:19px}
+svg{width:49%;overflow:visible}
+section{padding:40px 0 55px}
+h2{font-size:clamp(32px,4vw,47px)}
+nav{justify-content:start;gap:8px;margin:24px 0}
+button{color:inherit;background:transparent;font:inherit;font-weight:bold;cursor:pointer;border:2px solid var(--ink);border-radius:50px;padding:12px 22px}
+button:focus-visible{outline:3px solid #b04027;outline-offset:3px}
+button:hover{background:#ffdf89}
+button[aria-pressed=true]{background:var(--ink);color:var(--paper)}
+.row{gap:20px;padding:22px 0;border-top:1px solid #112f2c55}
+h3{font-size:25px;letter-spacing:-.035em;margin-bottom:7px}
+.row div{flex:1}
+.row strong{font-size:23px;white-space:nowrap;letter-spacing:-.04em}
+.row button,dialog button{background:var(--gold);box-shadow:2px 3px var(--ink)}
+.row button:hover,dialog button:hover{transform:translateY(-2px)}
+footer{border-top:2px solid;padding:24px 0;gap:12px;font-size:14px}
+dialog{background:var(--paper);color:inherit;border:2px solid;padding:30px;width:min(410px,92%);box-shadow:7px 7px var(--ink);text-align:center}
+dialog::backdrop{background:#102e2bc9}
+dialog h2{font-size:34px;margin:25px 0 12px}
+dialog p{margin:15px 0}
+dialog strong{display:block;border-block:2px dashed;padding:14px 0}
+dialog button{margin:22px 0 0}
+@media(max-width:740px){
+.hero{flex-direction:column;padding:27px 0 10px;gap:0}
+.copy{width:100%}h1{font-size:clamp(46px,12vw,70px);margin:10px 0 13px}
+.copy p{font-size:16px}svg{width:min(100%,410px)}
+
+small,.tag{font-size:11px}header small{text-align:right}
+section{padding:26px 0}nav{flex-wrap:wrap;gap:5px;margin:18px 0}
+button{font-size:clamp(12px,3.55vw,16px);padding:11px 2.5vw}
+.row{display:grid;grid-template-columns:1fr auto;gap:12px;padding:18px 0}
+.row div{grid-column:1/-1}.row p{font-size:16px}.row button{padding:10px 21px}
+footer{display:block}footer p{margin-top:8px}}
+.extra{border-top:1px solid #112f2c55;font-size:15px}
+.extra summary{cursor:pointer;list-style:none;padding:15px 0;width:fit-content;color:#45605a;text-decoration:underline;text-underline-offset:4px}
+.extra summary::-webkit-details-marker{display:none}
+.extra summary:hover{color:var(--ink)}
+.extra:not([open]) p{display:none}
+.extra p{font-weight:bold;font-size:18px}
+</style>
+<script defer src="/analytics.js"></script>
+</head>
+<body>
+<header><img class="logo" src="/taxa/logo.svg" alt="Kør &amp; Ælt" width="348" height="86"><small>Fiktiv taxacentral</small></header>
+<main>
+<div class="banner"><div class="hero">
+<div class="copy"><span class="tag">Taxa &amp; massage for alle</span>
+<h1>Vi kører dig.<br><em>Vi ælter dig.</em></h1>
+<p>Skal du hjem fra byen eller bare af med en knude i nakken? Vi klarer begge dele. Bilen holder stille imens.</p></div>
+<svg viewBox="0 0 600 380" role="img" aria-label="Gul retrotaxa med en stak bløde håndklæder på taget">
+<defs>
+<pattern id="tiles" width="24" height="24" patternUnits="userSpaceOnUse"><path fill="#112f2c" d="M0 0h12v12H0zM12 12h12v12H12z"/></pattern>
+<g id="wheel" stroke="#112f2c" stroke-width="5"><circle r="49" fill="#112f2c"/><circle r="34" fill="#fff9ea"/><circle r="21" fill="#85b8ad"/><circle r="9" fill="#fff9ea"/><path d="M-36 -14Q-31 -32 -12 -38" fill="none" stroke="#55716a"/></g>
+<path id="spark" d="M0 -24Q3 -3 19 0Q3 3 0 24Q-3 3 -19 0Q-3 -3 0 -24" fill="#fff9ea" stroke="#112f2c" stroke-width="3"/>
+</defs>
+<circle cx="305" cy="188" r="165" fill="#ffefbf"/>
+<ellipse cx="309" cy="331" rx="265" ry="15" fill="#112f2c"/>
+<use href="#spark" x="85" y="130"/><use href="#spark" x="479" y="66"/>
+<g stroke="#112f2c" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" fill="none">
+<path d="M21 221h67M6 240h42M22 275h47"/>
+<g transform="rotate(-3 300 250)">
+<rect x="187" y="86" width="172" height="37" rx="17" fill="#fff9ea"/>
+<rect x="202" y="49" width="146" height="37" rx="17" fill="#fa906c"/>
+<path d="M330 68H221q-10 0 -6 9M338 104H209q-11 0 -7 10" stroke-width="3"/>
+<path d="M240 48v74m65 -74v74"/>
+<path fill="#ffbf26" d="M60 282v-54q0 -21 21 -25l44 -6 64 -69q9 -10 28 -10h139q22 0 36 16l60 70 82 17q23 6 23 32v36H60Z"/>
+<path d="M64 269H554v19H64" fill="#ed8529" stroke="none"/>
+<path fill="#eefaf4" d="M157 197l49 -59h64v59ZM289 138h68q10 0 18 11l43 48H289Z"/>
+<path d="M212 186l28 -36m-8 36 26 -33m62 33 27 -36" stroke="#bce5d8" stroke-width="9"/>
+<path d="M70 216h379v24H70z" fill="url(#tiles)" stroke="none"/>
+<path d="M279 202v71h118l34 -67M302 252h21" stroke-width="3"/>
+<path d="M363 118l8 -33h56l9 33Z" fill="#fff9ea"/>
+<text x="399" y="109" text-anchor="middle" fill="#112f2c" stroke="none" font-family="Arial" font-weight="900" font-size="19">TAXA</text>
+<rect x="48" y="270" width="522" height="22" rx="10" fill="#fff9ea"/>
+<rect x="531" y="235" width="26" height="25" rx="9" fill="#fff9ea"/>
+<use href="#wheel" x="161" y="280"/><use href="#wheel" x="456" y="280"/>
+</g></g><use href="#spark" x="543" y="164"/>
+</svg></div></div>
+<section><h2>Hvad har du brug for?</h2>
+<nav aria-label="Vælg ydelse"><button aria-pressed="true">Taxa</button><button aria-pressed="false">Massage</button></nav>
+<div id="menu" aria-live="polite"></div><details class="extra"><summary>Sexuelle ydelser</summary><p>Det kunne du godt tænke dig at vide 😉</p></details></section>
+</main>
+<footer><b>Kør &amp; Ælt</b><p>Det hele er for sjov. Priserne er opdigtede, og du kan ikke bestille noget i virkeligheden.</p></footer>
+<dialog aria-labelledby="heading"><div class="check"></div><h2 id="heading">Din kvittering</h2><strong id="line"></strong><p id="joke"></p><small>Fiktiv bestilling · Du betaler 0 kr.</small><form method="dialog"><button>Luk kvitteringen</button></form></dialog>
+<script>
+const data=[
+[['Den korte tur',49,'Fra sofaen til køleskabet. Vi venter, mens du kigger.','Chaufføren står i entreen. Har du også en cola til ham?'],
+['Hjem fra byen',199,'Vi stopper ved grillbaren og lader dig styre musikken.','Du har valgt den samme sang fire gange. Chaufføren kan nu omkvædet.'],
+['Den store pakke – Kør & Ælt',349,'En tur hjem og 60 minutters full body massage. Vi parkerer først.','Vi har fundet en ledig tid. Nu mangler vi bare en parkeringsplads.']],
+[['Kontornakken',149,'15 minutter til dig, der har haft skuldrene oppe om ørerne siden mandag.','Dine skuldre er tilbage på deres oprindelige adresse.'],
+['Full body massage',299,'60 minutters massage fra nakke til tæer. Vælg mellem bløde hænder og surdejsmetoden.','Du er færdigæltet. Hæv lunt under et viskestykke i 45 minutter.'],
+['Den store pakke – Kør & Ælt',349,'En tur hjem og 60 minutters full body massage. Vi parkerer først.','Vi har fundet en ledig tid. Nu mangler vi bare en parkeringsplads.']]
+];
+const tabs=document.querySelectorAll('nav button'), menu=document.querySelector('#menu'), ticket=document.querySelector('dialog');
+const extra=document.querySelector('.extra');
+const views=['koersel','massage'];
+const services=[['kort-tur','hjem','stor-pakke'],['kontornakken','full-body','stor-pakke']];
+let current=0;
+function navigate(view){
+ const path='/taxa/'+view+'/';
+ if(location.pathname!==path) history.pushState({tab:current},'',path);
+}
+function selectTab(i){
+ current=i;
+ document.querySelector('.extra').open=false;
+ tabs.forEach((b,j)=>b.setAttribute('aria-pressed',String(i===j)));
+ menu.replaceChildren();
+ for(const [index,[name,price,desc,joke]] of data[i].entries()){
+ const item=document.createElement('article');
+ item.className='row';
+ item.innerHTML='<div><h3>'+name+'</h3><p>'+desc+'</p></div><strong>'+price+' kr.</strong><button>Bestil for sjov ↗</button>';
+ const order=item.querySelector('button');
+ order.setAttribute('aria-label','Bestil for sjov – '+name);
+ order.onclick=()=>{
+ extra.open=false;
+ navigate(services[i][index]);
+ document.querySelector('#line').textContent=name+' · '+price+' kr.';
+ document.querySelector('#joke').textContent=joke;
+ ticket.showModal();
+ };
+ menu.append(item);
+ }
+}
+tabs.forEach((b,i)=>b.onclick=()=>{selectTab(i);navigate(views[i]);});
+function route(){return location.pathname.split('/')[2]||'';}
+extra.addEventListener('toggle',()=>{
+ if(extra.open)navigate('ekstra');
+ else if(route()==='ekstra')navigate(views[current]);
+});
+ticket.addEventListener('close',()=>{
+ if(!ticket.open && services[current].includes(route()))navigate(views[current]);
+});
+function restore(){
+ const view=route();
+ if(ticket.open)ticket.close();
+ let i=views.indexOf(view);
+ if(i<0)i=services[1].includes(view)&&!services[0].includes(view)?1:
+   (view==='ekstra'||view==='stor-pakke')&&history.state?.tab===1?1:0;
+ selectTab(i);
+ const index=services[i].indexOf(view);
+ if(index>=0)menu.querySelectorAll('button')[index].click();
+ if(view==='ekstra')extra.open=true;
+}
+window.addEventListener('popstate',restore);
+restore();
+</script>
+</body></html>

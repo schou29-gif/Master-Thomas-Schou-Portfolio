@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<link rel="icon" href="ikon.svg" type="image/svg+xml">
+<link rel="icon" href="/taxa/ikon.svg" type="image/svg+xml">
 <title>Kør & Ælt · Taxa og massage for alle</title>
 <meta name="description" content="En fiktiv taxacentral med massage, skæve priser og plads til alle.">
 <meta name="robots" content="noindex">
@@ -68,7 +68,7 @@ footer{display:block}footer p{margin-top:8px}}
 <script defer src="/analytics.js"></script>
 </head>
 <body>
-<header><img class="logo" src="logo.svg" alt="Kør &amp; Ælt" width="348" height="86"><small>Fiktiv taxacentral</small></header>
+<header><img class="logo" src="/taxa/logo.svg" alt="Kør &amp; Ælt" width="348" height="86"><small>Fiktiv taxacentral</small></header>
 <main>
 <div class="banner"><div class="hero">
 <div class="copy"><span class="tag">Taxa &amp; massage for alle</span>
@@ -113,23 +113,34 @@ footer{display:block}footer p{margin-top:8px}}
 const data=[
 [['Den korte tur',49,'Fra sofaen til køleskabet. Vi venter, mens du kigger.','Chaufføren står i entreen. Har du også en cola til ham?'],
 ['Hjem fra byen',199,'Vi stopper ved grillbaren og lader dig styre musikken.','Du har valgt den samme sang fire gange. Chaufføren kan nu omkvædet.'],
-['Kør & Ælt',349,'En tur hjem og 20 minutters skuldermassage efter parkering.','Vi har fundet en ledig tid. Nu mangler vi bare en parkeringsplads.']],
+['Den store pakke – Kør & Ælt',349,'En tur hjem og 60 minutters full body massage. Vi parkerer først.','Vi har fundet en ledig tid. Nu mangler vi bare en parkeringsplads.']],
 [['Kontornakken',149,'15 minutter til dig, der har haft skuldrene oppe om ørerne siden mandag.','Dine skuldre er tilbage på deres oprindelige adresse.'],
-['Den store æltetur',299,'30 minutters rygmassage. Vælg mellem bløde hænder og surdejsmetoden.','Du er færdigæltet. Hæv lunt under et viskestykke i 45 minutter.'],
-['Kør & Ælt',349,'En tur hjem og 20 minutters skuldermassage efter parkering.','Vi har fundet en ledig tid. Nu mangler vi bare en parkeringsplads.']]
+['Full body massage',299,'60 minutters massage fra nakke til tæer. Vælg mellem bløde hænder og surdejsmetoden.','Du er færdigæltet. Hæv lunt under et viskestykke i 45 minutter.'],
+['Den store pakke – Kør & Ælt',349,'En tur hjem og 60 minutters full body massage. Vi parkerer først.','Vi har fundet en ledig tid. Nu mangler vi bare en parkeringsplads.']]
 ];
 const tabs=document.querySelectorAll('nav button'), menu=document.querySelector('#menu'), ticket=document.querySelector('dialog');
+const extra=document.querySelector('.extra');
+const views=['koersel','massage'];
+const services=[['kort-tur','hjem','stor-pakke'],['kontornakken','full-body','stor-pakke']];
+let current=0;
+function navigate(view){
+ const path='/taxa/'+view+'/';
+ if(location.pathname!==path) history.pushState({tab:current},'',path);
+}
 function selectTab(i){
+ current=i;
  document.querySelector('.extra').open=false;
  tabs.forEach((b,j)=>b.setAttribute('aria-pressed',String(i===j)));
  menu.replaceChildren();
- for(const [name,price,desc,joke] of data[i]){
+ for(const [index,[name,price,desc,joke]] of data[i].entries()){
  const item=document.createElement('article');
  item.className='row';
  item.innerHTML='<div><h3>'+name+'</h3><p>'+desc+'</p></div><strong>'+price+' kr.</strong><button>Bestil for sjov ↗</button>';
  const order=item.querySelector('button');
  order.setAttribute('aria-label','Bestil for sjov – '+name);
  order.onclick=()=>{
+ extra.open=false;
+ navigate(services[i][index]);
  document.querySelector('#line').textContent=name+' · '+price+' kr.';
  document.querySelector('#joke').textContent=joke;
  ticket.showModal();
@@ -137,6 +148,27 @@ function selectTab(i){
  menu.append(item);
  }
 }
-tabs.forEach((b,i)=>b.onclick=()=>selectTab(i));selectTab(0);
+tabs.forEach((b,i)=>b.onclick=()=>{selectTab(i);navigate(views[i]);});
+function route(){return location.pathname.split('/')[2]||'';}
+extra.addEventListener('toggle',()=>{
+ if(extra.open)navigate('ekstra');
+ else if(route()==='ekstra')navigate(views[current]);
+});
+ticket.addEventListener('close',()=>{
+ if(!ticket.open && services[current].includes(route()))navigate(views[current]);
+});
+function restore(){
+ const view=route();
+ if(ticket.open)ticket.close();
+ let i=views.indexOf(view);
+ if(i<0)i=services[1].includes(view)&&!services[0].includes(view)?1:
+   (view==='ekstra'||view==='stor-pakke')&&history.state?.tab===1?1:0;
+ selectTab(i);
+ const index=services[i].indexOf(view);
+ if(index>=0)menu.querySelectorAll('button')[index].click();
+ if(view==='ekstra')extra.open=true;
+}
+window.addEventListener('popstate',restore);
+restore();
 </script>
 </body></html>

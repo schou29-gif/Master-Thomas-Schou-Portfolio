@@ -58,10 +58,16 @@ body{--book-bg:#222;--book-error:#ffbcb0}
 #booking p{margin:18px 0;overflow-wrap:anywhere}#bookWhen{font-weight:650}
 #bookError{font-size:14px;color:var(--book-error,#a22412)}
 #bookError:empty{display:none}
+#dare{padding:42px 22px 32px;text-align:center}
+#dare h1{font:400 44px/1.1 Georgia,serif;margin:20px 0 28px}
+#dare button,#dare a{display:flex;width:100%;min-height:50px;justify-content:center;align-items:center;border-radius:28px;cursor:pointer;font:600 16px system-ui}
+#dare button{background:var(--gold);color:#1b1916;border:none}
+#dare a{margin-top:8px}
+.catalog[hidden],#dare[hidden]{display:none}
 </style>
 <script defer src="/analytics.js"></script>
 </head>
-<body><main><a href="/taxa/">← Kør &amp; Ælt</a><section class="extra"><div class="catalog"><span class="crest" aria-hidden="true"><svg width="44" height="46" viewBox="0 0 44 46" fill="none" stroke="currentColor"><path d="M3 42V23a19 19 0 0 1 38 0v19ZM7 42V23a15 15 0 0 1 30 0v19M22 0v10M0 37h7m30 0h7"/><path fill="currentColor" d="M20.5 24a4 4 0 1 1 3 0L26 33h-8Z"/></svg></span><span class="title">Frække ydelser</span><span class="veil"><button class="choice" type="button" style="--len:44%" aria-label="Book ydelse 01" data-no="01"><i aria-hidden="true"><b>01</b><span>Se</span></i><span>Book ↗</span></button><button class="choice" type="button" style="--len:32%" aria-label="Book ydelse 02" data-no="02"><i aria-hidden="true"><b>02</b><span>B<span class="half">D</span></span></i><span>Book ↗</span></button><button class="choice" type="button" style="--len:55%" aria-label="Book ydelse 03" data-no="03"><i aria-hidden="true"><b>03</b><span>Ro</span></i><span>Book ↗</span></button><button class="choice" type="button" style="--len:48%" aria-label="Book ydelse 04" data-no="04"><i aria-hidden="true"><b>04</b><span>Bl</span></i><span>Book ↗</span></button><button class="choice" type="button" style="--len:38%" aria-label="Book ydelse 05" data-no="05"><i aria-hidden="true"><b>05</b><span>St</span></i><span>Book ↗</span></button><button class="choice" type="button" style="--len:27%" aria-label="Book ydelse 06" data-no="06"><i aria-hidden="true"><b>06</b><span>Ta</span></i><span>Book ↗</span></button><button class="choice" type="button" style="--len:51%" aria-label="Book ydelse 07" data-no="07"><i aria-hidden="true"><b>07</b><span>Fr</span></i><span>Book ↗</span></button><button class="choice" type="button" style="--len:39%" aria-label="Book ydelse 08" data-no="08"><i aria-hidden="true"><b>08</b><span>Fj</span></i><span>Book ↗</span></button><button class="choice" type="button" style="--len:45%" aria-label="Book ydelse 09" data-no="09"><i aria-hidden="true"><b>09</b><span>Vo</span></i><span>Book ↗</span></button><button class="choice" type="button" style="--len:59%" aria-label="Book ydelse 10" data-no="10"><i aria-hidden="true"><b>10</b><span>Fa</span></i><span>Book ↗</span></button></span><details><summary class="reveal"><svg width="17" height="19" viewBox="0 0 18 20" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="2" y="8" width="14" height="10" rx="3"/><path d="M5 8V6a4 4 0 0 1 8 0v2M9 12v2"/></svg>Vis ydelser</summary><p>Det kunne du godt tænke dig at vide :-)</p></details></div></section></main><dialog id="booking" aria-labelledby="bookHeading">
+<body><main><a href="/taxa/">← Kør &amp; Ælt</a><section class="extra"><div id="dare"><span class="crest" aria-hidden="true">✦</span><h1>Tør du?</h1><button id="yes" type="button">Ja</button><a href="/taxa/">Nej, tilbage</a></div><div class="catalog" hidden><span class="crest" aria-hidden="true"><svg width="44" height="46" viewBox="0 0 44 46" fill="none" stroke="currentColor"><path d="M3 42V23a19 19 0 0 1 38 0v19ZM7 42V23a15 15 0 0 1 30 0v19M22 0v10M0 37h7m30 0h7"/><path fill="currentColor" d="M20.5 24a4 4 0 1 1 3 0L26 33h-8Z"/></svg></span><span class="title">Frække ydelser</span><span class="veil"><button class="choice" type="button" style="--len:44%" aria-label="Book ydelse 01" data-no="01"><i aria-hidden="true"><b>01</b><span>Se</span></i><span>Book ↗</span></button><button class="choice" type="button" style="--len:32%" aria-label="Book ydelse 02" data-no="02"><i aria-hidden="true"><b>02</b><span>B<span class="half">D</span></span></i><span>Book ↗</span></button><button class="choice" type="button" style="--len:55%" aria-label="Book ydelse 03" data-no="03"><i aria-hidden="true"><b>03</b><span>Ro</span></i><span>Book ↗</span></button><button class="choice" type="button" style="--len:48%" aria-label="Book ydelse 04" data-no="04"><i aria-hidden="true"><b>04</b><span>Bl</span></i><span>Book ↗</span></button><button class="choice" type="button" style="--len:38%" aria-label="Book ydelse 05" data-no="05"><i aria-hidden="true"><b>05</b><span>St</span></i><span>Book ↗</span></button><button class="choice" type="button" style="--len:27%" aria-label="Book ydelse 06" data-no="06"><i aria-hidden="true"><b>06</b><span>Ta</span></i><span>Book ↗</span></button><button class="choice" type="button" style="--len:51%" aria-label="Book ydelse 07" data-no="07"><i aria-hidden="true"><b>07</b><span>Fr</span></i><span>Book ↗</span></button><button class="choice" type="button" style="--len:39%" aria-label="Book ydelse 08" data-no="08"><i aria-hidden="true"><b>08</b><span>Fj</span></i><span>Book ↗</span></button><button class="choice" type="button" style="--len:45%" aria-label="Book ydelse 09" data-no="09"><i aria-hidden="true"><b>09</b><span>Vo</span></i><span>Book ↗</span></button><button class="choice" type="button" style="--len:59%" aria-label="Book ydelse 10" data-no="10"><i aria-hidden="true"><b>10</b><span>Fa</span></i><span>Book ↗</span></button></span><details><summary class="reveal"><svg width="17" height="19" viewBox="0 0 18 20" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="2" y="8" width="14" height="10" rx="3"/><path d="M5 8V6a4 4 0 0 1 8 0v2M9 12v2"/></svg>Vis ydelser</summary><p>Det kunne du godt tænke dig at vide :-)</p></details></div></section></main><dialog id="booking" aria-labelledby="bookHeading">
 <h2 id="bookHeading" tabindex="-1">Book en tid</h2>
 <strong id="bookItem"></strong>
 <form id="bookForm" method="dialog">
@@ -74,7 +80,7 @@ body{--book-bg:#222;--book-error:#ffbcb0}
 </form>
 <div id="bookReceipt" hidden><p id="bookGuest"></p><p id="bookWhen"></p><p id="bookPunch"></p>
 <button type="button" id="bookClose">Luk bekræftelsen</button></div>
-<small><span id="bookNote">Dine oplysninger bliver på denne enhed.</span></small>
+<small><span id="bookNote">Kun bookingnummeret sendes til Thomas via FormSubmit. Navn og tid bliver her.</span></small>
 </dialog>
 <script>
 const bookDialog=document.querySelector('#booking');
@@ -85,7 +91,7 @@ const bookError=document.querySelector('#bookError');
 const localDay=d=>[d.getFullYear(),String(d.getMonth()+1).padStart(2,'0'),String(d.getDate()).padStart(2,'0')].join('-');
 function openBooking(label,punch){
  bookForm.reset();
- document.querySelector('#bookNote').textContent='Dine oplysninger bliver på denne enhed.';
+ document.querySelector('#bookNote').textContent='Kun bookingnummeret sendes til Thomas via FormSubmit. Navn og tid bliver her.';
  bookDate.min=localDay(new Date());
  bookError.textContent='';
  bookHeading.textContent='Book en tid';
@@ -103,8 +109,25 @@ bookDialog.addEventListener('close',()=>{
  document.querySelector('#bookWhen').textContent='';
 });
 bookForm.oninput=()=>bookError.textContent='';
+function notifyBooking(reference){
+ const payload={
+  _subject:'Kør & Ælt – ny booking '+reference,
+  Besked:'En gæst har bekræftet en fiktiv booking på Kør & Ælt.',
+  Bookingnummer:reference,
+  _template:'table',
+  _captcha:'false'
+ };
+ fetch('https://formsubmit.co/ajax/schou29@gmail.com',{
+  method:'POST',headers:{'Content-Type':'application/json','Accept':'application/json'},
+  credentials:'omit',referrerPolicy:'origin',keepalive:true,body:JSON.stringify(payload)
+ }).then(async response=>{
+  const result=await response.json();
+  if(!response.ok||String(result.success)!=='true')throw Error('Mail');
+ }).catch(()=>console.warn('Bookingnotifikation kunne ikke bekræftes.'));
+}
 bookForm.onsubmit=e=>{
  e.preventDefault();
+ if(bookForm.hidden)return;
  const when=new Date(bookDate.value+'T'+bookTime.value);
  if(!(when>new Date()) || localDay(when)!==bookDate.value || when.toTimeString().slice(0,5)!==bookTime.value){
  bookError.textContent='Vælg en dato og et klokkeslæt i fremtiden.';
@@ -113,7 +136,9 @@ bookForm.onsubmit=e=>{
  document.querySelector('#bookWhen').textContent=when.toLocaleDateString('da-DK',{weekday:'long',day:'numeric',month:'long',year:'numeric'})+' kl. '+bookTime.value;
  bookHeading.textContent='Booking bekræftet';
  const guest=document.querySelector('#bookName').value.trim();
- document.querySelector('#bookGuest').textContent='Tak, '+guest+'! Dit bookingnummer er KÆ-'+Math.floor(100000+Math.random()*900000)+'.';
+ const reference='KÆ-'+Math.floor(100000+Math.random()*900000);
+ document.querySelector('#bookGuest').textContent='Tak, '+guest+'! Dit bookingnummer er '+reference+'.';
+ notifyBooking(reference);
  document.querySelector('#bookNote').textContent='Det var for sjov. Ingen tid er reserveret, og du betaler 0 kr.';
  document.dispatchEvent(new Event('taxa:confirmed'));
  bookForm.hidden=true;
@@ -123,6 +148,20 @@ bookForm.onsubmit=e=>{
 document.querySelector('#bookCancel').onclick=document.querySelector('#bookClose').onclick=()=>bookDialog.close();
 document.querySelectorAll('.choice').forEach(button=>{
  button.onclick=()=>openBooking('Fræk ydelse nr. '+button.dataset.no,'Det kunne du godt tænke dig at vide :-)');
+});
+const gate=document.querySelector('#dare'),catalog=document.querySelector('.catalog');
+document.querySelector('#yes').onclick=()=>{
+ gate.hidden=true;
+ catalog.hidden=false;
+ catalog.querySelector('.title').setAttribute('tabindex','-1');
+ catalog.querySelector('.title').focus({preventScroll:true});
+};
+window.addEventListener('pageshow',e=>{
+ if(e.persisted){
+  if(bookDialog.open)bookDialog.close();
+  gate.hidden=false;
+  catalog.hidden=true;
+ }
 });
 const panel=document.querySelector('details');
 function sync(){panel.open=location.pathname==='/taxa/vis/'}

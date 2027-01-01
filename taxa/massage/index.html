@@ -72,6 +72,20 @@ nav{width:100%}nav button{flex:1;padding:10px}
 .row{grid-template-columns:1fr auto;gap:15px;padding:21px;border-radius:20px}
 .row div{grid-column:1/-1}h3{margin-bottom:7px}#menu{gap:12px}
 footer{display:block}footer p{margin-top:8px}}
+#booking{box-sizing:border-box;width:min(92%,410px);max-height:92dvh;overflow:auto;background:var(--book-bg,#fff);color:inherit;border:1px solid #8884;border-radius:26px;padding:24px;text-align:center;box-shadow:0 20px 70px #0005}
+#booking::backdrop{background:#091311bb;backdrop-filter:blur(5px)}
+#booking h2{font-size:28px;line-height:1.15;margin:6px 0 14px;outline:none}
+#booking strong{display:block;border-block:1px solid #8885;padding:12px 0}
+#booking form{display:grid;gap:12px;margin:18px 0 0;text-align:left}
+#booking [hidden]{display:none}
+#booking label{font-size:14px;font-weight:600;min-width:0}
+#booking input{display:block;min-width:0;width:100%;height:48px;margin-top:5px;border:1px solid #8889;border-radius:12px;padding:10px;font:16px system-ui;background:transparent;color:inherit}
+#booking button{display:block;cursor:pointer;margin:0;width:100%;border-radius:28px;border:none;padding:14px;font:600 16px system-ui;color:#17221e;background:var(--gold)}
+#booking .secondary{color:inherit;background:transparent;padding:10px}
+#booking small{display:block;font:12px/1.5 system-ui;opacity:.8;margin-top:12px}
+#booking p{margin:18px 0;overflow-wrap:anywhere}#bookWhen{font-weight:650}
+#bookError{font-size:14px;color:var(--book-error,#a22412)}
+#bookError:empty{display:none}
 </style>
 <script defer src="/analytics.js"></script>
 </head>
@@ -116,8 +130,66 @@ footer{display:block}footer p{margin-top:8px}}
 <div id="menu" aria-live="polite"></div><a class="night" href="/taxa/ekstra/">Frække ydelser <span aria-hidden="true">→</span></a></section>
 </main>
 <footer><b>Kør &amp; Ælt</b><p>Det hele er for sjov. Priserne er opdigtede, og du kan ikke bestille noget i virkeligheden.</p></footer>
-<dialog aria-labelledby="heading"><div class="check"></div><h2 id="heading">Din kvittering</h2><strong id="line"></strong><p id="joke"></p><small>Fiktiv bestilling · Du betaler 0 kr.</small><form method="dialog"><button>Luk kvitteringen</button></form></dialog>
+<dialog id="booking" aria-labelledby="bookHeading">
+<h2 id="bookHeading" tabindex="-1">Book en tid</h2>
+<strong id="bookItem"></strong>
+<form id="bookForm" method="dialog">
+<label>Navn<input id="bookName" autocomplete="given-name" placeholder="Dit navn" maxlength="50" required pattern=".*\S.*"></label>
+<label>Dato<input type="date" required id="bookDate"></label>
+<label>Klokkeslæt<input type="time" required id="bookTime"></label>
+<div role="alert" id="bookError"></div>
+<button type="submit">Bekræft booking</button>
+<button type="button" class="secondary" id="bookCancel">Annuller</button>
+</form>
+<div id="bookReceipt" hidden><p id="bookGuest"></p><p id="bookWhen"></p><p id="bookPunch"></p>
+<button type="button" id="bookClose">Luk bekræftelsen</button></div>
+<small><span id="bookNote">Dine oplysninger bliver på denne enhed.</span></small>
+</dialog>
 <script>
+const bookDialog=document.querySelector('#booking');
+const bookForm=document.querySelector('#bookForm');
+const bookDate=document.querySelector('#bookDate'),bookTime=document.querySelector('#bookTime');
+const bookReceipt=document.querySelector('#bookReceipt'),bookHeading=document.querySelector('#bookHeading');
+const bookError=document.querySelector('#bookError');
+const localDay=d=>[d.getFullYear(),String(d.getMonth()+1).padStart(2,'0'),String(d.getDate()).padStart(2,'0')].join('-');
+function openBooking(label,punch){
+ bookForm.reset();
+ document.querySelector('#bookNote').textContent='Dine oplysninger bliver på denne enhed.';
+ bookDate.min=localDay(new Date());
+ bookError.textContent='';
+ bookHeading.textContent='Book en tid';
+ document.querySelector('#bookItem').textContent=label;
+ document.querySelector('#bookPunch').textContent=punch;
+ bookForm.hidden=false;
+ bookReceipt.hidden=true;
+ bookDialog.showModal();
+ bookHeading.focus();
+}
+bookDialog.addEventListener('close',()=>{
+ if(bookDialog.open)return;
+ bookForm.reset();
+ document.querySelector('#bookGuest').textContent='';
+ document.querySelector('#bookWhen').textContent='';
+});
+bookForm.oninput=()=>bookError.textContent='';
+bookForm.onsubmit=e=>{
+ e.preventDefault();
+ const when=new Date(bookDate.value+'T'+bookTime.value);
+ if(!(when>new Date()) || localDay(when)!==bookDate.value || when.toTimeString().slice(0,5)!==bookTime.value){
+ bookError.textContent='Vælg en dato og et klokkeslæt i fremtiden.';
+ return;
+ }
+ document.querySelector('#bookWhen').textContent=when.toLocaleDateString('da-DK',{weekday:'long',day:'numeric',month:'long',year:'numeric'})+' kl. '+bookTime.value;
+ bookHeading.textContent='Booking bekræftet';
+ const guest=document.querySelector('#bookName').value.trim();
+ document.querySelector('#bookGuest').textContent='Tak, '+guest+'! Dit bookingnummer er KÆ-'+Math.floor(100000+Math.random()*900000)+'.';
+ document.querySelector('#bookNote').textContent='Det var for sjov. Ingen tid er reserveret, og du betaler 0 kr.';
+ document.dispatchEvent(new Event('taxa:confirmed'));
+ bookForm.hidden=true;
+ bookReceipt.hidden=false;
+ bookHeading.focus();
+};
+document.querySelector('#bookCancel').onclick=document.querySelector('#bookClose').onclick=()=>bookDialog.close();
 const data=[
 [['Den korte tur',49,'Fra sofaen til køleskabet. Vi venter, mens du kigger.','Chaufføren står i entreen. Har du også en cola til ham?'],
 ['Hjem fra byen',199,'Vi stopper ved grillbaren og lader dig styre musikken.','Du har valgt den samme sang fire gange. Chaufføren kan nu omkvædet.'],
@@ -149,9 +221,7 @@ function selectTab(i){
  order.onclick=()=>{
  
  navigate(services[i][index]);
- document.querySelector('#line').textContent=name+' · '+price+' kr.';
- document.querySelector('#joke').textContent=joke;
- ticket.showModal();
+ openBooking(name+' · '+price+' kr.',joke);
  };
  menu.append(item);
  }

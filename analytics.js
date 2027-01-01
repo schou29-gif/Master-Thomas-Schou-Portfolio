@@ -28,6 +28,9 @@
   document.head.appendChild(tracker);
 
   // Brug faste hændelsesnavne. Send aldrig formularværdier eller linktekster.
+  document.addEventListener('taxa:confirmed', function () {
+    if (location.pathname.startsWith('/taxa/') && window.umami) window.umami.track('Taxa - Bekræftet booking');
+  });
   document.addEventListener('click', function (e) {
     const el = e.target.closest && e.target.closest('a,button,summary');
     if (!el || !window.umami || el.hasAttribute('data-umami-event')) return;
@@ -40,7 +43,9 @@
         const service = el.closest('article').querySelector('h3').textContent.trim();
         name = ['Den korte tur','Hjem fra byen','Kontornakken','Full body massage','Den store pakke'].includes(service)
           ? 'Taxa - Bestil ' + service : 'Taxa - Bestil';
-      } else if (el.matches('dialog button')) name = 'Taxa - Luk kvittering';
+      } else if (el.matches('.choice')) name = 'Taxa - Åbn booking';
+      else if (el.matches('#bookCancel')) name = 'Taxa - Annuller booking';
+      else if (el.matches('#bookClose')) name = 'Taxa - Luk kvittering';
     }
     if (!name && el.matches('a[href]')) {
       if (el.protocol === 'mailto:') name = 'E-mail';

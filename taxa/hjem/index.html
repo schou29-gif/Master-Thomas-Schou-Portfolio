@@ -135,9 +135,9 @@ function selectTab(i){
  for(const [index,[name,price,desc,joke]] of data[i].entries()){
  const item=document.createElement('article');
  item.className='row';
- item.innerHTML='<div><h3>'+name+'</h3><p>'+desc+'</p></div><strong>'+price+' kr.</strong><button>Bestil for sjov ↗</button>';
+ item.innerHTML='<div><h3>'+name+'</h3><p>'+desc+'</p></div><strong>'+price+' kr.</strong><button>Bestil ↗</button>';
  const order=item.querySelector('button');
- order.setAttribute('aria-label','Bestil for sjov – '+name);
+ order.setAttribute('aria-label','Bestil – '+name);
  order.onclick=()=>{
  extra.open=false;
  navigate(services[i][index]);

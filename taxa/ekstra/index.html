@@ -9,61 +9,73 @@
 <meta name="robots" content="noindex">
 <style>
 *{box-sizing:border-box}
-:root{--ink:#112f2c;--paper:#fff9ea;--gold:#ffbf26;--mint:#bce5d8}
-body{margin:0;color:var(--ink);background:var(--paper);font:17px/1.45 Arial,sans-serif}
-header,section,footer,.hero{width:min(1120px,90%);margin:auto}
-header,footer,.row,.hero,nav{display:flex;align-items:center;justify-content:space-between}
-header{padding:18px 0}
-.logo,h1,h2,h3{margin:0;line-height:1;letter-spacing:-.055em;font-weight:1000}
-.logo{width:min(49%,218px);height:auto}
-.check{background:repeating-conic-gradient(var(--ink) 0 25%,transparent 0 50%) 0 0/20px 20px;height:20px}
-
-small,.tag{font:bold 13px/1.4 'Courier New',monospace;text-transform:uppercase;letter-spacing:.07em}
-.banner{background:var(--mint);border-block:2px solid}
-.hero{padding:38px 0;gap:12px}
-.copy{width:50%}
-h1{font-size:clamp(52px,6.45vw,88px);line-height:.96;margin:16px 0 20px}
-h1 em{font-family:Georgia,serif;letter-spacing:-.065em;font-weight:bold}
-p{margin:0}
-.copy p{max-width:415px;font-size:19px}
-svg{width:49%;overflow:visible}
-section{padding:40px 0 55px}
-h2{font-size:clamp(32px,4vw,47px)}
-nav{justify-content:start;gap:8px;margin:24px 0}
-button{color:inherit;background:transparent;font:inherit;font-weight:bold;cursor:pointer;border:2px solid var(--ink);border-radius:50px;padding:12px 22px}
-button:focus-visible{outline:3px solid #b04027;outline-offset:3px}
-button:hover{background:#ffdf89}
-button[aria-pressed=true]{background:var(--ink);color:var(--paper)}
-.row{gap:20px;padding:22px 0;border-top:1px solid #112f2c55}
-h3{font-size:25px;letter-spacing:-.035em;margin-bottom:7px}
-.row div{flex:1}
-.row strong{font-size:23px;white-space:nowrap;letter-spacing:-.04em}
-.row button,dialog button{background:var(--gold);box-shadow:2px 3px var(--ink)}
-.row button:hover,dialog button:hover{transform:translateY(-2px)}
-footer{border-top:2px solid;padding:24px 0;gap:12px;font-size:14px}
-dialog{background:var(--paper);color:inherit;border:2px solid;padding:30px;width:min(410px,92%);box-shadow:7px 7px var(--ink);text-align:center}
-dialog::backdrop{background:#102e2bc9}
-dialog h2{font-size:34px;margin:25px 0 12px}
-dialog p{margin:15px 0}
-dialog strong{display:block;border-block:2px dashed;padding:14px 0}
-dialog button{margin:22px 0 0}
-@media(max-width:740px){
-.hero{flex-direction:column;padding:27px 0 10px;gap:0}
-.copy{width:100%}h1{font-size:clamp(46px,12vw,70px);margin:10px 0 13px}
-.copy p{font-size:16px}svg{width:min(100%,410px)}
-
-small,.tag{font-size:11px}header small{text-align:right}
-section{padding:26px 0}nav{flex-wrap:wrap;gap:5px;margin:18px 0}
-button{font-size:clamp(12px,3.55vw,16px);padding:11px 2.5vw}
-.row{display:grid;grid-template-columns:1fr auto;gap:12px;padding:18px 0}
-.row div{grid-column:1/-1}.row p{font-size:16px}.row button{padding:10px 21px}
-footer{display:block}footer p{margin-top:8px}}
-.extra{border-top:1px solid #112f2c55;font-size:15px}
-.extra summary{cursor:pointer;list-style:none;padding:15px 0;width:fit-content;color:#45605a;text-decoration:underline;text-underline-offset:4px}
+:root{--ink:#102f2c;--gold:#ffbf26;--muted:#526660;--line:#dce5df}
+body{margin:0;background:#f7f9f6;color:var(--ink);font:16px/1.5 system-ui,sans-serif}
+header,section,footer,.banner{width:min(1160px,92%);margin:auto}
+header,footer,.hero,.bar,nav,dialog form{display:flex;align-items:center;justify-content:space-between}
+header{height:84px}
+.logo{width:clamp(135px,17vw,184px);height:auto}
+small,.tag{font-weight:600;font-size:13px}
+header small{color:var(--muted)}
+.banner{background:radial-gradient(ellipse at 87% 45%,#d1f6da 0%,transparent 53%),#dcefeb;border-radius:32px;overflow:hidden}
+.hero{padding:clamp(28px,4vw,60px);gap:10px}
+.copy{width:51%}
+.tag{display:inline-flex;align-items:center;gap:8px;letter-spacing:.01em}
+.tag:before{content:'';width:24px;height:12px;background:repeating-conic-gradient(var(--ink) 0 25%,transparent 0 50%) 0 0/12px 12px}
+h1,h2,h3,p{margin:0}
+h1,h2,h3{letter-spacing:-.055em;line-height:1.09}
+h1{font-size:clamp(46px,6.1vw,79px);margin:18px 0;line-height:1.02;font-weight:800;letter-spacing:-.07em}
+h1 em{font-style:normal;color:#14725c}
+.copy p{max-width:415px;font-size:clamp(16px,1.42vw,18px);color:#36544f}
+.hero svg{width:47%;overflow:visible}
+section{padding:44px 0 32px}
+h2{font-size:clamp(28px,3vw,39px)}
+.bar{margin-bottom:24px;gap:18px}
+nav{padding:5px;border-radius:40px;background:#e6ece7;gap:4px}
+button{color:inherit;background:transparent;font:inherit;font-weight:650;cursor:pointer;border:none;border-radius:40px;padding:11px 26px;transition:background .18s,transform .18s}
+:focus-visible{outline:3px solid #087759;outline-offset:3px}
+nav button:hover{background:#ffffffa8}
+button[aria-pressed=true]{background:var(--ink);color:white}
+#menu{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
+.row{display:grid;grid-template-columns:1fr auto;align-items:center;gap:24px 8px;padding:clamp(18px,2.1vw,30px);border:1px solid var(--line);border-radius:24px;background:white;box-shadow:0 6px 21px #102f2c05}
+.row div{grid-column:1/-1;align-self:start}
+.row:last-child{background:var(--ink);color:white;border-color:var(--ink)}
+h3{font-size:clamp(22px,1.9vw,26px);margin-bottom:12px;letter-spacing:-.04em}
+.row p{color:var(--muted);font-size:15px}
+.row:last-child p{color:#d5e6df}
+.row strong{font-size:clamp(22px,2.1vw,29px);white-space:nowrap;letter-spacing:-.05em;align-self:end;line-height:46px}
+.row button,dialog button{background:var(--gold);color:var(--ink);align-self:end;padding:12px 20px;font-size:15px}
+.row button:hover,dialog button:hover{background:#ffd264;transform:translateY(-2px)}
+.extra{margin-top:12px;font-size:14px}
+.extra summary{cursor:pointer;list-style:none;padding:14px 0;width:fit-content;color:var(--muted);text-decoration:underline;text-underline-offset:4px}
 .extra summary::-webkit-details-marker{display:none}
-.extra summary:hover{color:var(--ink)}
 .extra:not([open]) p{display:none}
-.extra p{font-weight:bold;font-size:18px}
+.extra p{font-weight:600;font-size:18px}
+footer{border-top:1px solid var(--line);padding:24px 0;gap:12px;font-size:13px;color:var(--muted)}
+dialog{background:white;color:inherit;border:0;border-radius:26px;padding:30px;width:min(410px,92%);box-shadow:0 20px 70px #112f2c33;text-align:center}
+dialog::backdrop{background:#102e2bb0;backdrop-filter:blur(5px)}
+dialog h2{font-size:31px;margin:10px 0 20px}
+dialog p{margin:16px 0}
+dialog strong{display:block;border-block:1px dashed #9ab5ad;padding:14px 0}
+dialog button{margin:22px auto 0}
+@media(max-width:900px){
+#menu{grid-template-columns:1fr}
+.row{grid-template-columns:1fr auto auto;gap:22px}
+.row div{grid-column:auto}
+.row strong,.row button{align-self:center}
+}
+@media(max-width:740px){
+header{height:66px}header small{font-size:11px}
+.hero,.bar{flex-direction:column;align-items:start}
+.hero{padding:24px 6% 6px;gap:0}
+.banner{border-radius:23px}
+.copy{width:100%}h1{font-size:clamp(37px,10.6vw,63px);margin:12px 0 14px}
+.copy p{font-size:15px}.hero svg{width:min(91%,340px);align-self:center}
+section{padding:28px 0 16px}.bar{margin-bottom:16px}
+nav{width:100%}nav button{flex:1;padding:10px}
+.row{grid-template-columns:1fr auto;gap:15px;padding:21px;border-radius:20px}
+.row div{grid-column:1/-1}h3{margin-bottom:7px}#menu{gap:12px}
+footer{display:block}footer p{margin-top:8px}}
 </style>
 <script defer src="/analytics.js"></script>
 </head>
@@ -103,8 +115,8 @@ footer{display:block}footer p{margin-top:8px}}
 <use href="#wheel" x="161" y="280"/><use href="#wheel" x="456" y="280"/>
 </g></g><use href="#spark" x="543" y="164"/>
 </svg></div></div>
-<section><h2>Hvad har du brug for?</h2>
-<nav aria-label="Vælg ydelse"><button aria-pressed="true">Taxa</button><button aria-pressed="false">Massage</button></nav>
+<section><div class="bar"><h2>Hvad har du brug for?</h2>
+<nav aria-label="Vælg ydelse"><button aria-pressed="true">Taxa</button><button aria-pressed="false">Massage</button></nav></div>
 <div id="menu" aria-live="polite"></div><details class="extra"><summary>Sexuelle ydelser</summary><p>Det kunne du godt tænke dig at vide 😉</p></details></section>
 </main>
 <footer><b>Kør &amp; Ælt</b><p>Det hele er for sjov. Priserne er opdigtede, og du kan ikke bestille noget i virkeligheden.</p></footer>
@@ -113,10 +125,10 @@ footer{display:block}footer p{margin-top:8px}}
 const data=[
 [['Den korte tur',49,'Fra sofaen til køleskabet. Vi venter, mens du kigger.','Chaufføren står i entreen. Har du også en cola til ham?'],
 ['Hjem fra byen',199,'Vi stopper ved grillbaren og lader dig styre musikken.','Du har valgt den samme sang fire gange. Chaufføren kan nu omkvædet.'],
-['Den store pakke – Kør & Ælt',349,'En tur hjem og 60 minutters full body massage. Vi parkerer først.','Vi har fundet en ledig tid. Nu mangler vi bare en parkeringsplads.']],
+['Den store pakke',349,'Hjemtur og 60 minutters full body massage. Vi parkerer først.','Vi har fundet en ledig tid. Nu mangler vi bare en parkeringsplads.']],
 [['Kontornakken',149,'15 minutter til dig, der har haft skuldrene oppe om ørerne siden mandag.','Dine skuldre er tilbage på deres oprindelige adresse.'],
 ['Full body massage',299,'60 minutters massage fra nakke til tæer. Vælg mellem bløde hænder og surdejsmetoden.','Du er færdigæltet. Hæv lunt under et viskestykke i 45 minutter.'],
-['Den store pakke – Kør & Ælt',349,'En tur hjem og 60 minutters full body massage. Vi parkerer først.','Vi har fundet en ledig tid. Nu mangler vi bare en parkeringsplads.']]
+['Den store pakke',349,'Hjemtur og 60 minutters full body massage. Vi parkerer først.','Vi har fundet en ledig tid. Nu mangler vi bare en parkeringsplads.']]
 ];
 const tabs=document.querySelectorAll('nav button'), menu=document.querySelector('#menu'), ticket=document.querySelector('dialog');
 const extra=document.querySelector('.extra');
